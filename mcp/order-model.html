@@ -150,7 +150,7 @@ table.pv td { padding: 7px 6px; border-bottom: 1px solid var(--border); font-fam
 <p class="lead">Follow one AED 100.00 order through PGW. Step through the HPP offer, the purchase in the customer's currency and the refunds that close the order. See which fields PGW writes at each step, how order totals stay in AED, and what the merchant and the processor see.</p>
 <div class="vp-meta">
 <span class="tag warn">Illustrative</span>
-<span class="tag grey">Reflects PGW stories v0.1 (25-Nov-2026)</span>
+<span class="tag grey">Reflects PGW stories v0.2 (01-Dec-2026)</span>
 <a href="docs/stories.html#s5-be-mcp-payment-and-transaction-record">Stories: S5 →</a>
 <a href="docs/stories.html#s6-be-mcp-refunds">S6 →</a>
 <a href="docs/stories.html#s7-be-merchant-facing-outputs-in-aed">S7 →</a>
@@ -234,7 +234,7 @@ table.pv td { padding: 7px 6px; border-bottom: 1px solid var(--border); font-fam
 <section class="card" id="c-chk">
 <header><span class="num">8</span><h2 id="checks-on-the-order">Checks on the order</h2><span class="who">S5 section 4 · S6 goal 2</span></header>
 <div class="in"><ul class="chk" id="chkOut"></ul>
-<div class="note"><b>Not on this page.</b> The same purchase and refunds as sent to APEX (<a href="docs/stories.html#s8-be-federation-to-apex-parked-waiting-on-p4">S8</a>) and in the enrichment file to Postilion (<a href="docs/stories.html#s9-be-enrichment-file-to-postilion-parked-waiting-on-p5">S9</a>): parked until APEX gives the field names and the enrichment format is agreed. Void and chargebacks: not covered here.</div>
+<div class="note"><b>Not on this page.</b> The same purchase and refunds as sent to APEX (<a href="docs/stories.html#s8-be-federation-to-apex-parked-waiting-on-p4">S8</a>) and in the enrichment file to Postilion (<a href="docs/stories.html#s9-be-enrichment-file-to-postilion">S9</a>) are on <a href="federation-enrichment.html">Federation and enrichment</a>. The real-time federation waits for APEX's field names. Void and chargebacks: not covered here.</div>
 </div>
 </section>
 </div>
@@ -359,8 +359,10 @@ function renderOrder(m) {
   h += '<tr><td class="fn">amount' + tg('t-ex', 'existing') + '</td>' + v('100.00', 'create') + '<td>Order amount. Not changed by MCP.</td></tr>';
   h += '<tr><td class="fn">currency' + tg('t-ex', 'existing') + '</td>' + v('AED', 'create') + '<td>Order currency.</td></tr>';
   h += '<tr><td class="fn">isMcpOffered' + tg('t-nw', 'new · internal') + '</td>' + v(at >= 1 ? 'true' : null, 'hpp') + '<td>Set when HPP loads. Never sent to the merchant.</td></tr>';
-  h += '<tr class="grp"><td colspan="3">HPP session (S4)</td></tr>';
-  h += '<tr><td class="fn">mcpCountry' + tg('t-nw', 'new') + '</td>' + v(at >= 1 ? m.country : null, 'hpp') + '<td>From the IP lookup. Kept for support.</td></tr>';
+  h += '<tr class="grp"><td colspan="3">HPP session (S3, S4)</td></tr>';
+  h += '<tr><td class="fn">mcpCustomerIp' + tg('t-nw', 'new') + '</td>' + v(at >= 1 ? '81.2.69.142' : null, 'hpp') + '<td>IP sent to MaxMind (dummy). Kept for support (S3).</td></tr>';
+  h += '<tr><td class="fn">mcpGeoResult' + tg('t-nw', 'new') + '</td>' + v(at >= 1 ? 'FOUND' : null, 'hpp') + '<td>FOUND, NO_COUNTRY, TIMEOUT, ERROR or NOT_CALLED (S3).</td></tr>';
+  h += '<tr><td class="fn">mcpCountry' + tg('t-nw', 'new') + '</td>' + v(at >= 1 ? m.country : null, 'hpp') + '<td>country.iso_code from the MaxMind web service, one lookup per session. Kept for support (S3).</td></tr>';
   h += '<tr><td class="fn">mcpProposedCurrency' + tg('t-nw', 'new') + '</td>' + v(at >= 1 ? m.proposed : null, 'hpp') + '<td>First currency shown on HPP.</td></tr>';
   h += '<tr><td class="fn">mcpQuotes[]' + tg('t-nw', 'new') + '</td>' + v(at >= 1 ? m.quotes.map(x => x.currency + ' ' + fm(x.amount) + ' @ ' + x.rate + ' (rateId ' + x.rateId + ')').join('<br>') : null, 'hpp') + '<td>One per offered currency. Fixed for the session. Each also holds <code>rateFileDate</code> ' + FILE.date + ', <code>rateFileVersion</code> ' + FILE.ver + '.</td></tr>';
   h += '</tbody>';
@@ -404,8 +406,10 @@ function renderJson(m) {
   const add = (ind, html, cls, f) => L.push('<div class="ln' + (cls ? ' ' + cls : '') + (f ? ' fr' : '') + '">' + '  '.repeat(ind) + html + '</div>');
   const kv = (ind, n, v, cls, f, last) => add(ind, k(n) + ': ' + v + (last ? '' : ','), cls, f);
   if (at >= 1) {
-    add(0, '// HPP session (S4): fixed when HPP first loads', 'cap');
+    add(0, '// HPP session (S3, S4): fixed when HPP first loads', 'cap');
     add(0, '{', '', at === 1);
+    kv(1, 'mcpCustomerIp', sv('"81.2.69.142"'), 'mcp', at === 1);
+    kv(1, 'mcpGeoResult', sv('"FOUND"'), 'mcp', at === 1);
     kv(1, 'mcpCountry', sv('"' + m.country + '"'), 'mcp', at === 1);
     kv(1, 'mcpProposedCurrency', sv('"' + m.proposed + '"'), 'mcp', at === 1);
     kv(1, 'isMcpOffered', sv('true'), 'mcp', at === 1);

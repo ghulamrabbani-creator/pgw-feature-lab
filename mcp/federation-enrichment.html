@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Federation and enrichment · PGW Feature Lab</title>
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.vp-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 20px; }
+.vp-meta a { font-size: 14px; margin-left: 4px; }
+.terms { font-size: 14px; color: var(--text-2); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; }
+.terms b { color: var(--ink); font-weight: 600; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; min-width: 0; margin-bottom: 20px; }
+.card > header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.card > header .num { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font: 500 12px/24px var(--mono); text-align: center; flex: none; }
+.card > header h2 { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink); }
+.card > header .who { font: 11px var(--mono); color: var(--muted); margin-left: auto; }
+.card .in { padding: 16px 18px; }
+.note { font-size: 13px; background: #FFFBEB; border-left: 3px solid var(--warn-fg); padding: 8px 12px; border-radius: 0 8px 8px 0; margin-top: 12px; color: var(--text); }
+.note b { color: var(--warn-fg); }
+.info { font-size: 13px; background: #EFF6FF; border-left: 3px solid #1D4ED8; padding: 8px 12px; border-radius: 0 8px 8px 0; margin-top: 12px; color: var(--text); }
+.hint { font-size: 13px; color: var(--text-2); margin: 0 0 10px; }
+.src { font-size: 12px; color: var(--muted); }
+.tw { overflow-x: auto; }
+table.rec { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.rec th { text-align: left; font: 500 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding: 8px; border-bottom: 1px solid var(--border-2); vertical-align: bottom; white-space: nowrap; }
+table.rec td { padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.rec td.fn { font-family: var(--mono); color: var(--ink); white-space: nowrap; }
+table.rec td.n { font-family: var(--mono); color: var(--muted); width: 28px; }
+table.rec td.v { font-family: var(--mono); white-space: nowrap; }
+table.rec td.e { color: var(--muted); font-style: italic; font-family: var(--sans); }
+table.rec tr.new td { background: var(--money-bg); }
+table.rec tr.id td.fn { color: var(--text-2); }
+.pill { display: inline-block; font: 500 10.5px var(--mono); padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+.pill.new { background: var(--money); color: #fff; }
+.pill.ud { background: #EFF6FF; color: #1D4ED8; }
+.pill.hold { background: var(--warn-bg); color: var(--warn-fg); }
+.routes { display: grid; gap: 14px; }
+.route { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.route .lbl { font: 600 12px var(--mono); color: var(--muted); width: 100%; }
+.box { border: 1px solid var(--border-2); border-radius: 10px; padding: 10px 12px; background: #fff; min-width: 150px; flex: 1 1 150px; }
+.box b { display: block; color: var(--ink); font-size: 14px; }
+.box span { font-size: 12.5px; color: var(--text-2); }
+.box.hold { border-style: dashed; border-color: var(--warn-fg); background: #FFFBEB; }
+.box.ok { border-color: var(--money); }
+.arr { align-self: center; color: var(--muted); font: 16px var(--mono); }
+@media (max-width: 720px) { .arr { transform: rotate(90deg); width: 100%; text-align: center; } }
+ul.open { margin: 0; padding-left: 18px; font-size: 14px; }
+ul.open li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<header class="lab-header"><div class="inner">
+<a class="lab-brand" href="../"><span>pgw/</span>Feature Lab</a>
+<nav class="lab-crumbs"><a href="./">MCP</a> / Federation and enrichment</nav>
+</div></header>
+<main class="wrap">
+<p class="eyebrow">mcp · visual page</p>
+<h1 class="page">Federation and enrichment: one MCP order on both routes into APEX</h1>
+<p class="lead">The same purchase and two refunds reach APEX twice: in real time from PGW, and at day end through Postilion's PTLF, built from PGW's enrichment file. Both must carry the same values. This page shows the enrichment record row by row and what APEX receives. The real-time federation is still waiting for APEX's field names.</p>
+<div class="vp-meta">
+<span class="tag warn">Illustrative</span>
+<span class="tag grey">Reflects solution requirements v3.1 and PGW stories v0.2 (01-Dec-2026)</span>
+<a href="docs/stories.html#s9-be-enrichment-file-to-postilion">Stories: S9 →</a>
+<a href="docs/stories.html#s8-be-federation-to-apex-parked-waiting-on-p4">S8 →</a>
+<a href="docs/requirements.html#postilion-musaad-haider">Requirements 8.4 →</a>
+<a href="end-to-end.html#loc=gb&rf=ok&pay=gbp&m=card&r=partial">End-to-end view</a>
+<a href="order-model.html">Order model</a>
+<a href="./">Back to MCP</a>
+</div>
+
+<div class="terms"><b>Terms.</b> <b>Order view</b>: <code>mcpBaseAmount</code> + <code>mcpBaseCurrency</code> (AED). <b>Transaction view</b>: <code>amount</code> + <code>currency</code> (what the customer paid, what the scheme clears). APEX calls the transaction currency the <i>cardholder currency</i>. The example: order AED 100.00 paid in GBP 21.37 at 0.2137000, merchant settled in SAR, refunded AED 60.00 then AED 40.00. MID, order ID, RRNs and authorization codes are dummy values.</div>
+
+<section class="card" id="c-routes">
+<header><span class="num">1</span><h2 id="two-routes-into-apex">Two routes into APEX</h2><span class="who">requirements 8.3 · 8.4</span></header>
+<div class="in routes">
+<div class="route"><div class="lbl">A · Real time (S8)</div>
+<div class="box"><b>PGW</b><span>Transaction stored with both views and the rate</span></div><div class="arr">→</div>
+<div class="box hold"><b>createTransaction</b><span>AED in main fields, GBP view in new cardholder fields. Parked: exact field names and the <code>settlementAmount</code> answer from APEX.</span></div><div class="arr">→</div>
+<div class="box"><b>APEX</b><span>Prices and pays out on AED</span></div></div>
+<div class="route"><div class="lbl">B · Day end (S9)</div>
+<div class="box ok"><b>PGW enrichment file</b><span>PayGlocal layout + <code>Order_Auth_FX_Rate</code>, one row per MCP leg</span></div><div class="arr">→</div>
+<div class="box"><b>Postilion</b><span>Matches each row to the DCF/TC33 by order ID, RRN, auth code. Clears in GBP as today.</span></div><div class="arr">→</div>
+<div class="box ok"><b>PTLF</b><span>AED in main fields; MCP values as <code>userData</code></span></div><div class="arr">→</div>
+<div class="box"><b>APEX</b><span>Maps <code>userData</code> to its fields; matches to route A; mismatch → exception</span></div></div>
+<p class="info">Route B is agreed with Postilion (26 and 27-Nov) and locked on the PGW side (01-Dec). How APEX tells Geidea MCP apart from PayGlocal, which also arrives with <code>IS_MCP</code> = 1, is for APEX and Postilion to settle.</p>
+</div>
+</section>
+
+<section class="card" id="c-file">
+<header><span class="num">2</span><h2 id="enrichment-file">Enrichment file: three rows for one order</h2><span class="who"><a href="docs/stories.html#s9-be-enrichment-file-to-postilion">S9</a> · PGW → Postilion, day end</span></header>
+<div class="in">
+<p class="hint">One row per approved MCP leg. Shown with one line per column so the three rows sit side by side. Columns 1 to 14 are Postilion's PayGlocal layout in its order; column 15 is new and comes last, so the existing parser keeps working.</p>
+<div class="tw"><table class="rec">
+<thead><tr><th>#</th><th>Column</th><th>Postilion → PTLF / APEX</th><th>Purchase</th><th>Refund 1</th><th>Refund 2 (final)</th></tr></thead>
+<tbody>
+<tr class="id"><td class="n">1</td><td class="fn">CYBS_MID</td><td>Identification only</td><td class="v">100000001</td><td class="v">100000001</td><td class="v">100000001</td></tr>
+<tr class="id"><td class="n">2</td><td class="fn">CYBS_Order_ID</td><td>Identification only</td><td class="v">0f3c7a10-…-000000000001</td><td class="v">same</td><td class="v">same</td></tr>
+<tr><td class="n">3</td><td class="fn">Network_Tracking_Id</td><td>Not used</td><td class="e">empty</td><td class="e">empty</td><td class="e">empty</td></tr>
+<tr class="id"><td class="n">4</td><td class="fn">Payglocal_Order_Id</td><td>Identification only</td><td class="v">0f3c7a10-…-000000000001</td><td class="v">same</td><td class="v">same</td></tr>
+<tr class="id"><td class="n">5</td><td class="fn">RRN</td><td>Identification only</td><td class="v">633500000001</td><td class="v">633600000002</td><td class="v">633700000003</td></tr>
+<tr class="id"><td class="n">6</td><td class="fn">Auth_Code</td><td>Identification only</td><td class="v">100001</td><td class="v">100002</td><td class="v">100003</td></tr>
+<tr class="id"><td class="n">7</td><td class="fn">Transaction_Date</td><td>Identification only</td><td class="v">2026-11-24</td><td class="v">2026-11-25</td><td class="v">2026-11-26</td></tr>
+<tr><td class="n">8</td><td class="fn">Merchant_Initiated_Amount</td><td>PTLF Amount</td><td class="v">100.00</td><td class="v">60.00</td><td class="v">40.00</td></tr>
+<tr><td class="n">9</td><td class="fn">Merchant_Initiated_Currency</td><td>PTLF Tran Currency Code</td><td class="v">AED</td><td class="v">AED</td><td class="v">AED</td></tr>
+<tr><td class="n">10</td><td class="fn">Processor_Amount</td><td><code>userData</code> TXN_AMT_MCP</td><td class="v">21.37</td><td class="v">12.82</td><td class="v">8.55</td></tr>
+<tr><td class="n">11</td><td class="fn">Processor_Currency</td><td><code>userData</code> TXN_CURR_MCP</td><td class="v">GBP</td><td class="v">GBP</td><td class="v">GBP</td></tr>
+<tr><td class="n">12</td><td class="fn">Settlement Amount</td><td>PTLF Settlement Amount</td><td class="e">empty</td><td class="e">empty</td><td class="e">empty</td></tr>
+<tr><td class="n">13</td><td class="fn">Settlement Currency Code</td><td>PTLF Settlement Currency Code</td><td class="v">SAR</td><td class="v">SAR</td><td class="v">SAR</td></tr>
+<tr><td class="n">14</td><td class="fn">Exchange_Rate_Applied</td><td><code>userData</code> EXCH_MCP (PayGlocal's auth → settlement rate)</td><td class="e">empty</td><td class="e">empty</td><td class="e">empty</td></tr>
+<tr class="new"><td class="n">15</td><td class="fn">Order_Auth_FX_Rate<span class="pill new">new</span></td><td>Cardholder ConvRate (<code>userData</code> key named by APEX)</td><td class="v">0.2137000</td><td class="v">0.2137000</td><td class="v">0.2137000</td></tr>
+</tbody></table></div>
+<p class="info">Refund rows carry their own RRN, authorization code, date and amounts, and the <b>purchase</b> rate. Refund 2 is the last-cent refund: 21.37 − 12.82 = 8.55 (<a href="calculator.html#try=refund-60-40">Calculator</a>). PGW copies stored values; nothing is recalculated.</p>
+<p class="note"><b>Still to fix with Postilion (P5):</b> delimiter, header row, file name, delivery path and time, date format (YYYY-MM-DD shown for illustration), rate decimals (PGW holds 7, the PTLF takes 5), a file with no rows on a day without MCP, unsigned amounts, a purchase voided before clearing, and whether MCP legs also stay in PGW's existing enrichment file.</p>
+</div>
+</section>
+
+<section class="card" id="c-ptlf">
+<header><span class="num">3</span><h2 id="what-apex-receives-in-the-ptlf">What APEX receives in the PTLF</h2><span class="who">Postilion → APEX · requirements 8.3</span></header>
+<div class="in">
+<p class="hint">All other PTLF fields come from the DCF/TC33, as for a regular transaction. Postilion sets <code>IS_MCP</code> = 1 on every row from PGW's file.</p>
+<div class="tw"><table class="rec">
+<thead><tr><th>PTLF field</th><th>Purchase</th><th>Refund 1</th><th>Refund 2</th></tr></thead>
+<tbody>
+<tr><td class="fn">Amount</td><td class="v">100.00</td><td class="v">60.00</td><td class="v">40.00</td></tr>
+<tr><td class="fn">Tran Currency Code</td><td class="v">AED</td><td class="v">AED</td><td class="v">AED</td></tr>
+<tr><td class="fn">Settlement Currency Code</td><td class="v">SAR</td><td class="v">SAR</td><td class="v">SAR</td></tr>
+<tr><td class="fn">Settlement Amount</td><td class="e">empty: APEX works out settlement on AED</td><td class="e">empty</td><td class="e">empty</td></tr>
+<tr><td class="fn">IS_MCP<span class="pill ud">userData</span></td><td class="v">1</td><td class="v">1</td><td class="v">1</td></tr>
+<tr><td class="fn">TXN_AMT_MCP<span class="pill ud">userData</span></td><td class="v">21.37</td><td class="v">12.82</td><td class="v">8.55</td></tr>
+<tr><td class="fn">TXN_CURR_MCP<span class="pill ud">userData</span></td><td class="v">GBP</td><td class="v">GBP</td><td class="v">GBP</td></tr>
+<tr><td class="fn">EXCH_MCP<span class="pill ud">userData</span></td><td class="e">empty</td><td class="e">empty</td><td class="e">empty</td></tr>
+<tr><td class="fn">(rate key from APEX)<span class="pill ud">userData</span><span class="pill hold">name awaited</span></td><td class="v">0.21370</td><td class="v">0.21370</td><td class="v">0.21370</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="card" id="c-fed">
+<header><span class="num">4</span><h2 id="real-time-federation">Real-time federation</h2><span class="who"><a href="docs/stories.html#s8-be-federation-to-apex-parked-waiting-on-p4">S8</a> · parked</span></header>
+<div class="in">
+<p class="hint">The content is agreed with APEX (23-Nov). Exact field names, formats and the handling of <code>settlementAmount</code> and <code>exchangeRate</code> were asked on 27-Nov and followed up on 01-Dec. Names below are APEX's working names.</p>
+<div class="tw"><table class="rec">
+<thead><tr><th>APEX field</th><th>Working name</th><th>Purchase</th><th>Refund 1</th><th>Refund 2</th></tr></thead>
+<tbody>
+<tr><td class="fn">amount</td><td class="v">existing</td><td class="v">100.00</td><td class="v">60.00</td><td class="v">40.00</td></tr>
+<tr><td class="fn">transactionCurrency</td><td class="v">existing</td><td class="v">AED</td><td class="v">AED</td><td class="v">AED</td></tr>
+<tr><td class="fn">settlementAmount, exchangeRate</td><td class="v">existing</td><td colspan="3">As today, unless APEX advises otherwise <span class="pill hold">asked 27-Nov</span></td></tr>
+<tr><td class="fn">Cardholder Amount</td><td class="v">txn_amt_mcp</td><td class="v">21.37</td><td class="v">12.82</td><td class="v">8.55</td></tr>
+<tr><td class="fn">Cardholder Currency</td><td class="v">txn_curr_mcp</td><td class="v">GBP</td><td class="v">GBP</td><td class="v">GBP</td></tr>
+<tr><td class="fn">Transaction Identifier</td><td class="v">is_MCP</td><td class="v">Y</td><td class="v">Y</td><td class="v">Y</td></tr>
+<tr><td class="fn">Cardholder ConvRate</td><td class="v">exch_mcp <span class="pill hold">to confirm</span></td><td class="v">0.2137000</td><td class="v">0.2137000</td><td class="v">0.2137000</td></tr>
+</tbody></table></div>
+<p class="note"><b>To confirm with APEX:</b> the PTLF <code>userData</code> key <code>EXCH_MCP</code> carries PayGlocal's auth → settlement rate and is empty for Geidea MCP. APEX's field for the order → transaction rate must be a different field. APEX uses the 7-decimal rate from this federation for DTF field 20 to Planet; the PTLF carries only 5 decimals.</p>
+<p class="info">APEX treats the federation's <code>Y</code> and the PTLF's <code>IS_MCP</code> = 1 as the same indicator. A transaction flagged on one route and not the other goes to an exception visible to Operations daily.</p>
+</div>
+</section>
+
+<p class="src">Sources: MCP solution requirements v3.1 sections 8.3 and 8.4; PGW stories v0.2 S8 and S9 (01-Dec-2026, drafts); enrichment mapping agreed with Postilion 27-Nov-2026 and sent to APEX the same day.</p>
+</main>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

@@ -28,7 +28,7 @@
 <li class="l2"><a href="#story-summary-1">Story summary</a></li>
 <li class="l2"><a href="#requirements-1">Requirements</a></li>
 <li class="l2"><a href="#acceptance-criteria-1">Acceptance criteria</a></li>
-<li class="l1"><a href="#s3-be-maxmind-database-fetch-parse-and-store">S3 — BE – MaxMind database: fetch, parse and store</a></li>
+<li class="l1"><a href="#s3-be-maxmind-country-lookup">S3 — BE – MaxMind country lookup</a></li>
 <li class="l2"><a href="#background-2">Background</a></li>
 <li class="l2"><a href="#goal-2">Goal</a></li>
 <li class="l2"><a href="#story-summary-2">Story summary</a></li>
@@ -62,24 +62,24 @@
 <li class="l1"><a href="#s8-be-federation-to-apex-parked-waiting-on-p4">S8 — BE – Federation to APEX (parked: waiting on P4)</a></li>
 <li class="l2"><a href="#background-7">Background</a></li>
 <li class="l2"><a href="#story-summary-7">Story summary</a></li>
-<li class="l2"><a href="#requirements-to-complete-when-p4-is-received">Requirements (to complete when P4 is received)</a></li>
+<li class="l2"><a href="#what-is-known-to-complete-when-p4-is-received">What is known (to complete when P4 is received)</a></li>
 <li class="l2"><a href="#acceptance-criteria-7">Acceptance criteria</a></li>
-<li class="l1"><a href="#s9-be-enrichment-file-to-postilion-parked-waiting-on-p5">S9 — BE – Enrichment file to Postilion (parked: waiting on P5)</a></li>
+<li class="l1"><a href="#s9-be-enrichment-file-to-postilion">S9 — BE – Enrichment file to Postilion</a></li>
 <li class="l2"><a href="#background-8">Background</a></li>
+<li class="l2"><a href="#goal-7">Goal</a></li>
 <li class="l2"><a href="#story-summary-8">Story summary</a></li>
-<li class="l2"><a href="#requirements-to-complete-when-p5-is-received">Requirements (to complete when P5 is received)</a></li>
+<li class="l2"><a href="#requirements-7">Requirements</a></li>
 <li class="l2"><a href="#acceptance-criteria-8">Acceptance criteria</a></li>
 <li class="l1"><a href="#open-points">Open points</a></li>
 </ol></aside>
 <main>
-<div class="doc-meta"><span class="tag">v0.1</span><span class="tag grey">25-Nov-2026</span><span class="tag grey">Source: MCP - PGW Dev Stories v0.1 (25-Nov-2026).docx</span></div>
+<div class="doc-meta"><span class="tag">v0.2</span><span class="tag grey">01-Dec-2026</span><span class="tag grey">Source: MCP - PGW Dev Stories v0.2 (01-Dec-2026).docx</span></div>
 <article class="doc">
-<p>Version 0.1 draft · 25-Nov-2026 · Prepared by Ghulam Rabbani
-(Product) Team: PGW engineering Reference: MCP – Solution Requirements
-v3.0 (25-Nov-2026)</p>
-<p>These stories are the requirement. Each story can be read alone. A
-story refers to another story only for work that must be built
-first.</p>
+<p>Version 0.2 draft · 01-Dec-2026 · Prepared by Ghulam Rabbani (Product)<br />
+Team: PGW engineering<br />
+Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
+<p>Changes from 0.1: S1 currency selection is a dual list of all ISO 4217 currencies; currencies APEX does not support are shown but cannot be selected. S3 is now a MaxMind web service lookup, one per HPP session, replacing the downloaded database; the country lookup moves from S4 to S3. S9 written from the enrichment mapping agreed with Postilion. S8 lists what is known so far. P2, P4, P5 and the open points updated.</p>
+<p>These stories are the requirement. Each story can be read alone. A story refers to another story only for work that must be built first.</p>
 <h1 id="story-map">Story map</h1>
 <table>
 <colgroup>
@@ -102,42 +102,35 @@ first.</p>
 <tr class="odd">
 <td>S1</td>
 <td>FE/BE – MCP configuration</td>
-<td>MCP toggle and currency list per MID in PGW configuration. System
-lists: MCP currencies, country-to-currency map, MCP order
-currencies.</td>
+<td>MCP toggle and a dual list to choose the currencies per MID in PGW Configuration. System lists: ISO 4217 currency list (with the MCP selectable flag), country-to-currency map, MCP order currencies.</td>
 <td>—</td>
-<td>Written</td>
+<td>Written (dual list in v0.2)</td>
 </tr>
 <tr class="even">
 <td>S2</td>
 <td>BE – Planet rate file: fetch, parse and store</td>
-<td>PGW fetches Planet’s daily rate file, decrypts it, parses it and
-stores the rates in a table.</td>
+<td>PGW fetches Planet’s daily rate file, decrypts it, parses it and stores the rates in a table.</td>
 <td>—</td>
 <td>Written. Build on Planet’s sample file until SFTP is live (P3).</td>
 </tr>
 <tr class="odd">
 <td>S3</td>
-<td>BE – MaxMind database: fetch, parse and store</td>
-<td>PGW fetches the MaxMind GeoIP2 database, parses it and stores IP
-networks with their country in a table.</td>
+<td>BE – MaxMind country lookup</td>
+<td>PGW calls the MaxMind GeoIP2 Country web service once per HPP session and stores the country on the session. Any failure: no country, AED payment.</td>
 <td>P2</td>
-<td>Written</td>
+<td>Written (web service in v0.2)</td>
 </tr>
 <tr class="even">
 <td>S4</td>
 <td>FE/BE – HPP currency offer and selection</td>
-<td>Country and rate lookups. HPP proposes the customer’s currency,
-shows both amounts and the rate, lets the customer switch. APMs AED
-only. MCP suspended when no rate is valid.</td>
+<td>Rate lookup. HPP proposes the customer’s currency, shows both amounts and the rate, lets the customer switch. APMs AED only. MCP suspended when no rate is valid.</td>
 <td>S1, S2, S3</td>
 <td>Written</td>
 </tr>
 <tr class="odd">
 <td>S5</td>
 <td>BE – MCP payment and transaction record</td>
-<td>Payment in the chosen currency. MCP fields on the order and
-transaction. Wallet check. Order totals.</td>
+<td>Payment in the chosen currency. MCP fields on the order and transaction. Wallet check. Order totals.</td>
 <td>S4</td>
 <td>Written</td>
 </tr>
@@ -151,8 +144,7 @@ transaction. Wallet check. Order totals.</td>
 <tr class="odd">
 <td>S7</td>
 <td>BE – Merchant-facing outputs in AED</td>
-<td>Callback, order inquiry, pay and refund responses, Pay-by-Link
-inquiry show AED only.</td>
+<td>Callback, order inquiry, pay and refund responses, Pay-by-Link inquiry show AED only.</td>
 <td>S5</td>
 <td>Written</td>
 </tr>
@@ -161,19 +153,18 @@ inquiry show AED only.</td>
 <td>BE – Federation to APEX</td>
 <td>MCP fields in createTransaction.</td>
 <td>S5, P4</td>
-<td>Parked: waiting on APEX field names</td>
+<td>Parked: waiting on APEX field names and the <code>settlementAmount</code> answer</td>
 </tr>
 <tr class="odd">
 <td>S9</td>
 <td>BE – Enrichment file to Postilion</td>
-<td>MCP records in the enrichment file.</td>
+<td>PGW’s MCP enrichment file in Postilion’s PayGlocal layout plus one column.</td>
 <td>S5, P5</td>
-<td>Parked: waiting on the file format</td>
+<td>Written. Format details from P5 set as configuration.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Build order:</strong> S1, S2 and S3 in parallel → S4 → S5 →
-S6, S7. S8 after P4. S9 after P5.</p>
+<p><strong>Build order:</strong> S1, S2 and S3 in parallel → S4 → S5 → S6, S7, S9. S8 after P4.</p>
 <h1 id="prerequisites-not-pgw-work">Prerequisites (not PGW work)</h1>
 <table>
 <colgroup>
@@ -193,43 +184,37 @@ S6, S7. S8 after P4. S9 after P5.</p>
 <tbody>
 <tr class="odd">
 <td>P1</td>
-<td>The merchant is registered with Planet for MCP (bulk load file,
-field 47 Product Type = <code>MCP</code>). Operations confirms before
-the PGW team switches MCP on.</td>
+<td>The merchant is registered with Planet for MCP (bulk load file, field 47 Product Type = <code>MCP</code>). Operations confirms before the PGW team switches MCP on.</td>
 <td>Before a MID is set up (S1)</td>
 <td>Operations (department to identify)</td>
 </tr>
 <tr class="even">
 <td>P2</td>
-<td>MaxMind GeoIP2 subscription (monthly first) and evaluation of the IP
-database.</td>
+<td>MaxMind GeoIP2 Country web service account: account ID and licence key, placed in PGW’s secrets store. Web service approved 01-Dec-2026.</td>
 <td>S3</td>
-<td>Ghulam Rabbani, PGW engineering</td>
+<td>Ghulam Rabbani (account), PGW engineering (keys)</td>
 </tr>
 <tr class="odd">
 <td>P3</td>
-<td>Planet rate file delivery: SFTP connection, folder, file name,
-publishing time, and whether the file is PGP-encrypted (if so, key
-exchange).</td>
+<td>Planet rate file delivery: SFTP connection, folder, file name, publishing time, and whether the file is PGP-encrypted (if so, key exchange).</td>
 <td>S2 (live feed)</td>
 <td>Planet (Jose Albarran Sierra), PGW</td>
 </tr>
 <tr class="even">
 <td>P4</td>
-<td>APEX field names and formats for the cardholder fields.</td>
+<td>APEX field names and formats for the cardholder fields; whether PGW keeps sending <code>settlementAmount</code> and <code>exchangeRate</code> for MCP.</td>
 <td>S8</td>
-<td>APEX team</td>
+<td>APEX team (followed up 01-Dec)</td>
 </tr>
 <tr class="odd">
 <td>P5</td>
-<td>Enrichment file format and data set for MCP.</td>
-<td>S9</td>
+<td>Enrichment file format details: delimiter, header row, file name, delivery path and time, date format, rate decimals (7 or 5), empty file on a day with no MCP leg, voided purchases, and whether MCP legs also stay in PGW’s existing enrichment file. Data set agreed 27-Nov.</td>
+<td>S9 (go-live)</td>
 <td>Ghulam Rabbani with the Postilion team</td>
 </tr>
 <tr class="even">
 <td>P6</td>
-<td>MCP currency list for production: latest APEX-supported list, agreed
-with Business and Commercial, given to the PGW team to configure.</td>
+<td>MCP currencies for production: latest APEX-supported list, agreed with Business and Commercial; the PGW team marks them selectable (S1).</td>
 <td>S1 (go-live)</td>
 <td>Ghulam Rabbani</td>
 </tr>
@@ -237,51 +222,26 @@ with Business and Commercial, given to the PGW team to configure.</td>
 </table>
 <h1 id="rules-for-every-story">Rules for every story</h1>
 <ol type="1">
-<li><strong>Terms.</strong> <em>Order currency</em> = the currency the
-merchant created the order in (AED). <em>Transaction currency</em> = the
-currency the customer pays in; the scheme authorizes and clears in it.
-<em>Rate</em> = Planet’s rate from the order currency to the transaction
-currency, markup included. <em>MCP transaction</em> = a transaction
-where PGW converted the amount.</li>
-<li><strong>Field names.</strong> PGW field names are
-<code>camelCase</code>. New names in these stories are proposals, except
-<code>mcpBaseAmount</code> and <code>mcpBaseCurrency</code> (agreed).
-PGW engineering can rename them. Keep the meaning.</li>
-<li>The PGW backend applies every rule, also when the screen already
-blocks the action.</li>
-<li>Identify the merchant by MID in every API and in all
-documentation.</li>
-<li>New fields in merchant APIs are additions. Do not change or remove
-existing fields.</li>
-<li>Times are UAE time (UTC+4). Rate validity times in Planet’s file are
-UTC.</li>
-<li><strong>Amounts.</strong> Calculate with exact decimals, never
-floating point. Every amount is stored with the number of decimals of
-its currency (2 in MVP).</li>
-<li>The merchant never sees the transaction currency, the rate or an MCP
-flag (S7).</li>
+<li><strong>Terms.</strong> <em>Order currency</em> = the currency the merchant created the order in (AED). <em>Transaction currency</em> = the currency the customer pays in; the scheme authorizes and clears in it. <em>Rate</em> = Planet’s rate from the order currency to the transaction currency, markup included. <em>MCP transaction</em> = a transaction where PGW converted the amount.</li>
+<li><strong>Field names.</strong> PGW field names are <code>camelCase</code>. New names in these stories are proposals, except <code>mcpBaseAmount</code> and <code>mcpBaseCurrency</code> (agreed). PGW engineering can rename them. Keep the meaning.</li>
+<li>The PGW backend applies every rule, also when the screen already blocks the action.</li>
+<li>Identify the merchant by MID in every API and in all documentation.</li>
+<li>New fields in merchant APIs are additions. Do not change or remove existing fields.</li>
+<li>Times are UAE time (UTC+4). Rate validity times in Planet’s file are UTC.</li>
+<li><strong>Amounts.</strong> Calculate with exact decimals, never floating point. Every amount is stored with the number of decimals of its currency (2 in MVP).</li>
+<li>The merchant never sees the transaction currency, the rate or an MCP flag (S7).</li>
+<li>MCP never blocks a payment. When anything MCP needs is missing (country, rate, configuration), the payment is a regular AED payment.</li>
 </ol>
 <h1 id="s1-febe-mcp-configuration">S1 — FE/BE – MCP configuration</h1>
-<div class="visual-links" data-auto><a class="visual-link" href="../hpp-simulator.html#try=mcp-off"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Simulator: merchant set-up</a></div>
+<div class="visual-links" data-auto><a class="visual-link" href="../hpp-simulator.html#try=cur-off"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Simulator: merchant set-up (dual list)</a></div>
 <h2 id="background">Background</h2>
-<p>The PGW integration team sets merchant settings in PGW Configuration.
-The settings are stored on the MID’s PAYMENT_GATEWAY product instance,
-in its <code>data</code> object. The screen saves with the existing
-product instance update
-(<code>PATCH /product/api/v1/productInstance/{productInstanceId}</code>,
-JSON-Patch <code>replace</code> on <code>data/&lt;key&gt;</code>). Live
-and Test instances are separate.</p>
-<p>The Gateway Settings tab already has
-<code>ENABLE_MULTI_CURRENCY</code> (<code>isMulticurrencyEnabled</code>,
-<code>currencies</code>). That setting lets a merchant create orders in
-other currencies. MCP is a different setting: it lets the customer pay
-in another currency. The two must stay separate.</p>
+<p>The PGW integration team sets merchant settings in PGW Configuration. The settings are stored on the MID’s PAYMENT_GATEWAY product instance, in its <code>data</code> object. The screen saves with the existing product instance update (<code>PATCH /product/api/v1/productInstance/{productInstanceId}</code>, JSON-Patch <code>replace</code> on <code>data/&lt;key&gt;</code>). Live and Test instances are separate.</p>
+<p>The Gateway Settings tab already has <code>ENABLE_MULTI_CURRENCY</code> (<code>isMulticurrencyEnabled</code>, <code>currencies</code>). That setting lets a merchant create orders in other currencies. MCP is a different setting: it lets the customer pay in another currency. The two must stay separate.</p>
+<p>PGW Configuration holds the full ISO 4217 currency list. A currency can be chosen for MCP only when APEX supports it. Other currencies are shown but cannot be chosen. When APEX adds a currency, the PGW team makes it selectable; no code change.</p>
 <h2 id="goal">Goal</h2>
 <ol type="1">
-<li>The PGW integration team can turn MCP on for a MID and choose the
-currencies the merchant offers.</li>
-<li>PGW holds three system lists that MCP reads: MCP currencies, the
-country-to-currency map and MCP order currencies.</li>
+<li>The PGW integration team can turn MCP on for a MID and choose the currencies the merchant offers, in a dual list.</li>
+<li>PGW holds three system lists that MCP reads: the ISO 4217 currency list with the MCP selectable flag, the country-to-currency map and the MCP order currencies.</li>
 </ol>
 <h2 id="story-summary">Story summary</h2>
 <table>
@@ -306,8 +266,7 @@ country-to-currency map and MCP order currencies.</li>
 </tr>
 <tr class="odd">
 <td>Fields written</td>
-<td><code>isDynamicMcpEnabled</code>,
-<code>dynamicMcpCurrencies</code></td>
+<td><code>isDynamicMcpEnabled</code>, <code>dynamicMcpCurrencies</code></td>
 </tr>
 <tr class="even">
 <td>Save</td>
@@ -328,8 +287,7 @@ country-to-currency map and MCP order currencies.</li>
 </tbody>
 </table>
 <h2 id="requirements">Requirements</h2>
-<h3 id="settings-in-data-live-and-test-separately">1. Settings in
-<code>data</code> (Live and Test separately)</h3>
+<h3 id="settings-in-data-live-and-test-separately">1. Settings in <code>data</code> (Live and Test separately)</h3>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -356,18 +314,15 @@ country-to-currency map and MCP order currencies.</li>
 <td><code>dynamicMcpCurrencies</code></td>
 <td>Array of String</td>
 <td><code>[]</code></td>
-<td>ISO 4217 alpha codes, each from the MCP currency list (section
-2)</td>
+<td>ISO 4217 alpha codes, each selectable for MCP (section 2)</td>
 </tr>
 </tbody>
 </table>
 <ol type="1">
 <li>Existing MIDs: add both fields with the defaults.</li>
-<li>The existing product instance search returns the fields. The
-existing update accepts them.</li>
+<li>The existing product instance search returns the fields. The existing update accepts them.</li>
 </ol>
-<h3 id="system-lists-configuration-not-per-mid">2. System lists
-(configuration, not per MID)</h3>
+<h3 id="system-lists-configuration-not-per-mid">2. System lists (configuration, not per MID)</h3>
 <p>Store as configuration. Do not write the values in code.</p>
 <table>
 <colgroup>
@@ -384,19 +339,14 @@ existing update accepts them.</li>
 </thead>
 <tbody>
 <tr class="odd">
-<td>MCP currency list</td>
-<td>Currencies MCP can offer: currency code, numeric code, decimals,
-active</td>
-<td>2-decimal currencies that APEX supports and Planet’s file carries.
-For build and test: GBP, EUR, INR, USD, SAR. Production list from
-P6.</td>
+<td>ISO 4217 currency list</td>
+<td>Every ISO 4217 currency: alpha code, numeric code, name, decimals, <code>isMcpSelectable</code> (Boolean)</td>
+<td>All current ISO 4217 currencies. <code>isMcpSelectable</code> = <code>true</code> only for currencies APEX supports and, in MVP, with 2 decimals. For build and test: GBP, EUR, INR, USD, SAR. Production: P6. If PGW Configuration already holds an ISO 4217 list, reuse it and add the flag.</td>
 </tr>
 <tr class="even">
 <td>Country-to-currency map</td>
 <td>ISO 3166 alpha-2 country → currency code, active flag</td>
-<td>From the Feature Brief: GB → GBP, US → USD, SA → SAR, QA → QAR, IN →
-INR, CN → CNY, RU → RUB, CH → CHF, AU → AUD, CA → CAD, SG → SGD,
-Eurozone countries → EUR. JP, KW, BH, OM inactive (Phase 2).</td>
+<td>From the Feature Brief: GB → GBP, US → USD, SA → SAR, QA → QAR, IN → INR, CN → CNY, RU → RUB, CH → CHF, AU → AUD, CA → CAD, SG → SGD, Eurozone countries → EUR. JP, KW, BH, OM inactive (Phase 2).</td>
 </tr>
 <tr class="odd">
 <td>MCP order currencies</td>
@@ -405,25 +355,61 @@ Eurozone countries → EUR. JP, KW, BH, OM inactive (Phase 2).</td>
 </tr>
 </tbody>
 </table>
+<p>The PGW integration team changes <code>isMcpSelectable</code> on Product’s request (P6), when APEX supports the currency. Planet’s rate file carries every pair agreed between Geidea and Planet.</p>
 <h3 id="screen">3. Screen</h3>
 <ol type="1">
-<li>Add the section <em>Dynamic multi-currency pricing</em> in PGW
-Configuration (tab position: PGW engineering, next to Gateway
-Settings).</li>
-<li>Toggle with label <em>Dynamic multi-currency pricing</em> and one
-line of text. Use a label that is clearly different from
-<code>ENABLE_MULTI_CURRENCY</code> and
-<code>ENABLE_MULTI_CURRENCY_SETTLEMENT</code>. Ship the label translated
-(not as a raw key).</li>
-<li>Under the toggle: a table with one row per active currency in the
-MCP currency list: currency code, decimals, an <em>Offered</em>
-toggle.</li>
-<li>When MCP is off, the currency table is disabled. The selected
-currencies stay stored.</li>
-<li>A note under the table: “No markup is set here. Markup is held at
-Planet and is included in the rates.”</li>
-<li><em>Discard Changes</em> and <em>Save changes</em> work as on the
-other tabs.</li>
+<li>Add the section <em>Dynamic multi-currency pricing</em> in PGW Configuration (tab position: PGW engineering, next to Gateway Settings).</li>
+<li>Toggle with label <em>Dynamic multi-currency pricing</em> and one line of text. Use a label that is clearly different from <code>ENABLE_MULTI_CURRENCY</code> and <code>ENABLE_MULTI_CURRENCY_SETTLEMENT</code>. Ship the label translated (not as a raw key).</li>
+<li>Under the toggle, a dual list:</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Search box</td>
+<td>Above the left box. Filters the left box by code or name, not case-sensitive, as the user types.</td>
+</tr>
+<tr class="even">
+<td>Left box <em>Available currencies</em></td>
+<td>Every currency in the ISO 4217 list that is not selected, sorted by code, shown as code and name (“GBP – Pound Sterling”). A currency with <code>isMcpSelectable</code> = <code>false</code> is shown greyed out and cannot be highlighted or moved. Hover text: “Not available for MCP yet”.</td>
+</tr>
+<tr class="odd">
+<td>Right box <em>Selected currencies</em></td>
+<td>The MID’s <code>dynamicMcpCurrencies</code>, sorted by code.</td>
+</tr>
+<tr class="even">
+<td><em>Add selected</em> (›)</td>
+<td>Moves the highlighted currencies from left to right.</td>
+</tr>
+<tr class="odd">
+<td><em>Add all</em> (»)</td>
+<td>Moves every selectable currency shown in the left box (after the search filter) to the right.</td>
+</tr>
+<tr class="even">
+<td><em>Remove selected</em> (‹)</td>
+<td>Moves the highlighted currencies from right to left.</td>
+</tr>
+<tr class="odd">
+<td><em>Remove all</em> («)</td>
+<td>Moves every currency from right to left.</td>
+</tr>
+</tbody>
+</table>
+<ol start="4" type="1">
+<li>Click highlights one currency; Ctrl-click and Shift-click highlight several. Double-click moves one currency to the other box. A button is disabled when it has nothing to move.</li>
+<li>A currency in the right box that is no longer selectable (its flag was turned off after it was saved) stays in the right box, marked “No longer available for MCP”. HPP does not offer it (S4 check 1.7). The save is rejected until it is removed (check 4.2).</li>
+<li>When MCP is off, the search box, both boxes and the buttons are disabled. The selected currencies stay stored.</li>
+<li>A note under the dual list: “No markup is set here. Markup is held at Planet and is included in the rates.”</li>
+<li><em>Discard Changes</em> and <em>Save changes</em> work as on the other tabs.</li>
 </ol>
 <h3 id="checks-on-save-changes">4. Checks on <em>Save changes</em></h3>
 <table>
@@ -442,19 +428,18 @@ other tabs.</li>
 <tbody>
 <tr class="odd">
 <td>4.1</td>
-<td>MCP on → at least one currency offered.</td>
+<td>MCP on → at least one currency selected.</td>
 <td>Select at least one currency.</td>
 </tr>
 <tr class="even">
 <td>4.2</td>
-<td>Each currency is in the MCP currency list and active.</td>
+<td>Each selected currency is in the ISO 4217 list with <code>isMcpSelectable</code> = <code>true</code>.</td>
 <td>{code} is not available for MCP.</td>
 </tr>
 </tbody>
 </table>
 <ol type="1">
-<li>Any failure: do not save. Show the message and the banner “Changes
-not saved. Fix the highlighted fields.”</li>
+<li>Any failure: do not save. Show the message and the banner “Changes not saved. Fix the highlighted fields.”</li>
 <li>No failure: save the changed fields.</li>
 </ol>
 <h3 id="effect-of-a-saved-change">5. Effect of a saved change</h3>
@@ -476,33 +461,28 @@ not saved. Fix the highlighted fields.”</li>
 </tr>
 <tr class="even">
 <td>MCP turned off, or a currency removed</td>
-<td>New HPP sessions do not offer it. Payments already made and their
-refunds keep their stored rate (S6).</td>
+<td>New HPP sessions do not offer it. Payments already made and their refunds keep their stored rate (S6).</td>
 </tr>
 </tbody>
 </table>
 <h2 id="acceptance-criteria">Acceptance criteria</h2>
 <ol type="1">
-<li>New MID: MCP off, no currencies.</li>
-<li>Turn MCP on, save with no currency: message 4.1.</li>
-<li>Turn MCP on, offer GBP and EUR, save, reload: values shown.</li>
-<li>Turn MCP off, save, reload: MCP off, GBP and EUR still selected and
-disabled.</li>
+<li>New MID: MCP off, right box empty.</li>
+<li>Turn MCP on, save with an empty right box: message 4.1.</li>
+<li>Type “pound” in the search box: the left box shows only currencies whose code or name contains “pound”.</li>
+<li>JPY is shown greyed out. It cannot be highlighted, double-clicked across or moved by <em>Add all</em>.</li>
+<li>Add GBP and EUR, save, reload: the right box shows EUR and GBP; the left box does not show them.</li>
+<li><em>Add all</em> with no search text moves every selectable currency; <em>Remove all</em> returns the screen to its starting state.</li>
+<li>Turn MCP off, save, reload: MCP off, EUR and GBP still in the right box and disabled.</li>
 <li>Change on Test: Live does not change.</li>
-<li>Remove INR from the MCP currency list in configuration: INR is not
-shown on the screen and a save with INR is rejected (4.2).</li>
+<li>Set INR to not selectable while a MID has INR: the MID shows INR marked “No longer available for MCP”; HPP does not offer INR; a save is rejected with 4.2 until INR is removed.</li>
+<li>A save through the API with JPY (bypassing the screen): rejected with 4.2.</li>
 </ol>
-<h1 id="s2-be-planet-rate-file-fetch-parse-and-store">S2 — BE – Planet
-rate file: fetch, parse and store</h1>
+<h1 id="s2-be-planet-rate-file-fetch-parse-and-store">S2 — BE – Planet rate file: fetch, parse and store</h1>
 <div class="visual-links" data-auto><a class="visual-link" href="../hpp-simulator.html#try=rate-yday"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Simulator: yesterday's rates</a><a class="visual-link" href="../hpp-simulator.html#try=rate-none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Simulator: no valid file</a><a class="visual-link" href="../end-to-end.html#loc=gb&rf=none&pay=aed&m=card&r=none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>End-to-end: no valid file</a></div>
 <h2 id="background-1">Background</h2>
-<p>Planet publishes one rate file each day. The rates include the
-markup. This story only brings the file into PGW: fetch it, decrypt it,
-parse it and store the rates in a table. S4 reads the table when HPP
-loads.</p>
-<p>Layout: Planet MAS template 194, comma-separated, with a Visa section
-and a Mastercard section. Planet’s sample (USD base; Geidea’s file will
-have AED as the base currency):</p>
+<p>Planet publishes one rate file each day. The rates include the markup. This story only brings the file into PGW: fetch it, decrypt it, parse it and store the rates in a table. S4 reads the table when HPP loads.</p>
+<p>Layout: Planet MAS template 194, comma-separated, with a Visa section and a Mastercard section. Planet’s sample (USD base; Geidea’s file will have AED as the base currency):</p>
 <pre><code>PFH,20260214,01
 VILFH,HPLANET VISA,20260214,01
 VID,1023,$,840,2,€,978,2,0.9123456,2026-02-14T00:00:00.000Z,2026-02-15T23:59:59.000Z
@@ -549,22 +529,15 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 </tr>
 <tr class="even">
 <td>Out of scope</td>
-<td>Rate lookup and MCP suspension (S4). Refunds use the rate stored on
-the transaction, not this table (S6).</td>
+<td>Rate lookup and MCP suspension (S4). Refunds use the rate stored on the transaction, not this table (S6).</td>
 </tr>
 </tbody>
 </table>
 <h2 id="requirements-1">Requirements</h2>
 <h3 id="fetch">1. Fetch</h3>
 <ol type="1">
-<li>Collect the file from Planet’s SFTP folder once a day, after
-Planet’s publishing time (P3). Retry until a set time (configuration).
-Alert Operations when no file has arrived by then.</li>
-<li><strong>Encryption.</strong> Planet is to confirm whether the file
-is PGP-encrypted (P3). If it is: Geidea creates a PGP key pair for PGW
-and gives Planet the public key. Planet encrypts with it. PGW decrypts
-with the private key. Keep the private key in PGW’s secrets store, never
-in code or configuration files.</li>
+<li>Collect the file from Planet’s SFTP folder once a day, after Planet’s publishing time (P3). Retry until a set time (configuration). Alert Operations when no file has arrived by then.</li>
+<li><strong>Encryption.</strong> Planet is to confirm whether the file is PGP-encrypted (P3). If it is: Geidea creates a PGP key pair for PGW and gives Planet the public key. Planet encrypts with it. PGW decrypts with the private key. Keep the private key in PGW’s secrets store, never in code or configuration files.</li>
 <li>Keep the received file as it is, for audit.</li>
 </ol>
 <h3 id="basic-checks">2. Basic checks</h3>
@@ -582,28 +555,21 @@ in code or configuration files.</li>
 <tbody>
 <tr class="odd">
 <td>2.1</td>
-<td>The first record is <code>PFH</code> and the last record is
-<code>PFT</code>.</td>
+<td>The first record is <code>PFH</code> and the last record is <code>PFT</code>.</td>
 </tr>
 <tr class="even">
 <td>2.2</td>
-<td><code>PFT</code> <code>recordCount</code> = the number of detail
-records (<code>VID</code> + <code>MCD</code>).</td>
+<td><code>PFT</code> <code>recordCount</code> = the number of detail records (<code>VID</code> + <code>MCD</code>).</td>
 </tr>
 <tr class="odd">
 <td>2.3</td>
-<td>The file <code>date</code> and <code>version</code> have not been
-loaded before.</td>
+<td>The file <code>date</code> and <code>version</code> have not been loaded before.</td>
 </tr>
 </tbody>
 </table>
-<p>Any failure: do not load the file. Keep the rows already in the
-table. Alert Operations with the file name and the failed check.</p>
-<p><strong>Why only basic checks.</strong> Planet guarantees its rates
-and pays any difference. The checks only make sure the whole file
-arrived and is not loaded twice.</p>
-<h3 id="parse-what-to-keep-and-what-to-drop">3. Parse: what to keep and
-what to drop</h3>
+<p>Any failure: do not load the file. Keep the rows already in the table. Alert Operations with the file name and the failed check.</p>
+<p><strong>Why only basic checks.</strong> Planet guarantees its rates and pays any difference. The checks only make sure the whole file arrived and is not loaded twice.</p>
+<h3 id="parse-what-to-keep-and-what-to-drop">3. Parse: what to keep and what to drop</h3>
 <p><strong>Records</strong></p>
 <table>
 <colgroup>
@@ -622,14 +588,12 @@ what to drop</h3>
 <tr class="odd">
 <td>Physical file header</td>
 <td><code>PFH</code></td>
-<td>Take <code>date</code> and <code>version</code> onto every row. Do
-not store the record.</td>
+<td>Take <code>date</code> and <code>version</code> onto every row. Do not store the record.</td>
 </tr>
 <tr class="even">
 <td>Section header</td>
 <td><code>VILFH</code>, <code>MCLFH</code></td>
-<td>Take the card network (<code>VISA</code> or <code>MASTERCARD</code>)
-onto the rows of the section. Do not store the record.</td>
+<td>Take the card network (<code>VISA</code> or <code>MASTERCARD</code>) onto the rows of the section. Do not store the record.</td>
 </tr>
 <tr class="odd">
 <td>Detail record</td>
@@ -728,8 +692,7 @@ onto the rows of the section. Do not store the record.</td>
 </tbody>
 </table>
 <h3 id="table-mcp_rate">4. Table <code>mcp_rate</code></h3>
-<p>One row per detail record. Example: the Geidea file of 24-Nov-2026,
-Visa row for GBP.</p>
+<p>One row per detail record. Example: the Geidea file of 24-Nov-2026, Visa row for GBP.</p>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -761,8 +724,7 @@ Visa row for GBP.</p>
 <tr class="odd">
 <td><code>cardNetwork</code></td>
 <td>String</td>
-<td><code>VISA</code> for <code>VID</code> rows, <code>MASTERCARD</code>
-for <code>MCD</code> rows</td>
+<td><code>VISA</code> for <code>VID</code> rows, <code>MASTERCARD</code> for <code>MCD</code> rows</td>
 <td>VISA</td>
 </tr>
 <tr class="even">
@@ -798,9 +760,7 @@ for <code>MCD</code> rows</td>
 <tr class="odd">
 <td><code>rate</code></td>
 <td>Decimal (7 decimals)</td>
-<td><code>rate</code>, exactly as in the file. Meaning: 1 unit of
-<code>baseCurrency</code> = <code>rate</code> units of
-<code>targetCurrency</code>, markup included.</td>
+<td><code>rate</code>, exactly as in the file. Meaning: 1 unit of <code>baseCurrency</code> = <code>rate</code> units of <code>targetCurrency</code>, markup included.</td>
 <td>0.2137000 (1 AED = 0.2137 GBP)</td>
 </tr>
 <tr class="even">
@@ -824,36 +784,26 @@ for <code>MCD</code> rows</td>
 </tbody>
 </table>
 <ol type="1">
-<li>Store both sections. S4 quotes from <code>VISA</code> rows only.
-Keeping the Mastercard rows lets Geidea switch later by
-configuration.</li>
-<li>Do not delete the rows of earlier files. Each daily file overlaps
-the next (48-hour validity in Planet’s sample). Rows older than the
-retention period (configuration) can be removed.</li>
+<li>Store both sections. S4 quotes from <code>VISA</code> rows only. Keeping the Mastercard rows lets Geidea switch later by configuration.</li>
+<li>Do not delete the rows of earlier files. Each daily file overlaps the next (48-hour validity, confirmed by Planet). Rows older than the retention period (configuration) can be removed.</li>
 </ol>
 <h2 id="acceptance-criteria-1">Acceptance criteria</h2>
 <ol type="1">
-<li>Load Planet’s sample file: 3 rows. Row <code>rateId</code> 1024:
-<code>VISA</code>, USD → GBP, 0.7890123, valid 14-Feb 00:00 to 15-Feb
-23:59:59 UTC.</li>
+<li>Load Planet’s sample file: 3 rows. Row <code>rateId</code> 1024: <code>VISA</code>, USD → GBP, 0.7890123, valid 14-Feb 00:00 to 15-Feb 23:59:59 UTC.</li>
 <li>No currency symbols are stored.</li>
-<li>Change the <code>PFT</code> record count to 4: the file is not
-loaded (2.2). Operations is alerted. Earlier rows stay.</li>
+<li>Change the <code>PFT</code> record count to 4: the file is not loaded (2.2). Operations is alerted. Earlier rows stay.</li>
 <li>Load the same file twice: the second load is rejected (2.3).</li>
-<li>When P3 confirms PGP: an encrypted file is decrypted with the
-private key and loaded.</li>
+<li>When P3 confirms PGP: an encrypted file is decrypted with the private key and loaded.</li>
 </ol>
-<h1 id="s3-be-maxmind-database-fetch-parse-and-store">S3 — BE – MaxMind
-database: fetch, parse and store</h1>
-<div class="visual-links" data-auto><a class="visual-link" href="../hpp-simulator.html#try=geo-miss"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Simulator: no country found</a><a class="visual-link" href="../hpp-simulator.html#try=uae"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Simulator: customer in the UAE</a></div>
+<h1 id="s3-be-maxmind-country-lookup">S3 — BE – MaxMind country lookup</h1>
+<div class="visual-links" data-auto><a class="visual-link" href="../hpp-simulator.html#try=geo-fail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Simulator: lookup fails</a><a class="visual-link" href="../hpp-simulator.html#try=geo-miss"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Simulator: no country</a><a class="visual-link" href="../order-model.html#try=after-pay"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Order model: session fields</a><a class="visual-link" href="../hpp-simulator.html#try=uae"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Simulator: customer in the UAE</a></div>
 <h2 id="background-2">Background</h2>
-<p>MCP proposes a currency from the customer’s country. PGW finds the
-country from the customer’s IP address with the MaxMind GeoIP2 database
-(approved 23-Nov-2026). MaxMind publishes the database as a zip file of
-CSV files. This story only brings it into PGW: fetch it, parse it and
-store it in a table. S4 looks up the IP address when HPP loads.</p>
+<p>MCP proposes a currency from the customer’s country. PGW finds the country by sending the customer’s IP address to the MaxMind GeoIP2 Country web service. MaxMind’s commercial terms rule out the downloadable database for Geidea’s use, so PGW uses the web service (approved 01-Dec-2026). MaxMind charges per lookup, so PGW calls it only when the session could be offered MCP, and only once per session.</p>
 <h2 id="goal-2">Goal</h2>
-<p>The latest MaxMind data is in the PGW geolocation table.</p>
+<ol type="1">
+<li>PGW knows the customer’s country before HPP shows the amount.</li>
+<li>A slow or failed lookup never delays or blocks the payment: the payment continues in AED.</li>
+</ol>
 <h2 id="story-summary-2">Story summary</h2>
 <table>
 <colgroup>
@@ -872,43 +822,39 @@ store it in a table. S4 looks up the IP address when HPP loads.</p>
 <td>S3</td>
 </tr>
 <tr class="even">
-<td>Source</td>
-<td>MaxMind download permalink from the MaxMind account portal, for
-example
-<code>https://download.maxmind.com/geoip/databases/GeoIP2-Country-CSV/download?suffix=zip</code>.
-Basic authentication with the MaxMind account ID and licence key.</td>
+<td>Service</td>
+<td>MaxMind GeoIP2 Country web service, <code>GET https://geoip.maxmind.com/geoip/v2.1/country/{ip_address}</code></td>
 </tr>
 <tr class="odd">
-<td>Table written</td>
-<td><code>mcp_geoip_network</code> (name is a proposal)</td>
+<td>Session fields written</td>
+<td><code>mcpCustomerIp</code>, <code>mcpCountry</code>, <code>mcpGeoResult</code></td>
 </tr>
 <tr class="even">
+<td>Configuration</td>
+<td><code>mcpGeoServiceUrl</code> (default as above), <code>mcpGeoTimeoutMs</code> (default 300). Names are proposals.</td>
+</tr>
+<tr class="odd">
 <td>Depends on</td>
 <td>P2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Followed by</td>
 <td>S4</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Out of scope</td>
-<td>IP lookup (S4). VPN and proxy detection (accepted risk).</td>
+<td>VPN and proxy detection (accepted risk). Caching across sessions (later, if lookup cost grows). Operations alerts for lookup failures (later).</td>
 </tr>
 </tbody>
 </table>
 <h2 id="requirements-2">Requirements</h2>
-<h3 id="fetch-1">1. Fetch</h3>
+<h3 id="when-to-call">1. When to call</h3>
 <ol type="1">
-<li>Each day, check the release date with a HEAD request on the
-permalink (MaxMind’s recommended method). Download only when the release
-is newer than the one loaded.</li>
-<li>Keep the account ID and licence key in PGW’s secrets store.</li>
-<li>Keep the downloaded zip for audit. The zip name carries the release
-date: <code>GeoIP2-Country-CSV_YYYYMMDD.zip</code>.</li>
-<li>Download or load failure: keep the current data. Alert
-Operations.</li>
+<li>Call only when HPP first loads a session and S4 checks 1.1 to 1.4 have passed (MCP order currency, <code>Pay</code>, MCP on for the MID, MCP not suspended). For every other session, do not call.</li>
+<li>One call per session. Store the result on the session (section 5). A reload, a declined payment and a retry in the same session use the stored result, also when it is a failure. No retry.</li>
+<li>Do not reuse a result from another session, even for the same IP address.</li>
 </ol>
-<h3 id="files-to-use">2. Files to use</h3>
+<h3 id="request">2. Request</h3>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -916,34 +862,70 @@ Operations.</li>
 </colgroup>
 <thead>
 <tr class="header">
-<th>File</th>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Method and URL</td>
+<td><code>GET https://geoip.maxmind.com/geoip/v2.1/country/{ip_address}</code>. The host is configuration (<code>mcpGeoServiceUrl</code>). MaxMind routes the call to its nearest data centre.</td>
+</tr>
+<tr class="even">
+<td>Authentication</td>
+<td>HTTP Basic in the <code>Authorization</code> header: username = MaxMind account ID, password = licence key. Keep both in PGW’s secrets store, never in code or configuration files.</td>
+</tr>
+<tr class="odd">
+<td>Transport</td>
+<td>HTTPS with TLS 1.2 or higher. MaxMind refuses plain HTTP (403).</td>
+</tr>
+<tr class="even">
+<td><code>ip_address</code></td>
+<td>The customer’s public IP address as received by HPP: the client address forwarded by Geidea’s load balancer, not the load balancer’s own address. IPv4 in dotted form (<code>81.2.69.142</code>) or IPv6 in any valid form, without a zone ID.</td>
+</tr>
+<tr class="odd">
+<td>Time limit</td>
+<td><code>mcpGeoTimeoutMs</code>, 300 ms for the whole call.</td>
+</tr>
+</tbody>
+</table>
+<p>Do not call when there is no IP address or when it is private or reserved (for example <code>10.0.0.1</code>, <code>192.168.1.10</code>, <code>127.0.0.1</code>, <code>::1</code>). The result is <code>NOT_CALLED</code>: no country.</p>
+<h3 id="response-http-200">3. Response (HTTP 200)</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
 <th>Use</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>GeoIP2-Country-Blocks-IPv4.csv</code></td>
-<td>Load</td>
+<td><code>country.iso_code</code></td>
+<td>The customer’s country, ISO 3166-1 alpha-2 (e.g. <code>GB</code>). Store as <code>mcpCountry</code>.</td>
 </tr>
 <tr class="even">
-<td><code>GeoIP2-Country-Blocks-IPv6.csv</code></td>
-<td>Load</td>
+<td><code>maxmind.queries_remaining</code></td>
+<td>Write to the log with the call. Not stored on the session.</td>
 </tr>
 <tr class="odd">
-<td><code>GeoIP2-Country-Locations-en.csv</code></td>
-<td>Use to find the country code of each network</td>
-</tr>
-<tr class="even">
-<td>Other files (other languages, licence, copyright)</td>
-<td>Do not load</td>
+<td>All other fields (<code>continent</code>, <code>registered_country</code>, <code>represented_country</code>, <code>traits</code>, <code>names</code>, <code>confidence</code>)</td>
+<td>Not used.</td>
 </tr>
 </tbody>
 </table>
-<p>If the subscription is the City edition, the file names start with
-<code>GeoIP2-City</code>. Use the same columns only.</p>
-<h3 id="parse-what-to-keep-and-what-to-drop-1">3. Parse: what to keep
-and what to drop</h3>
-<p><strong>Blocks files (IPv4 and IPv6)</strong></p>
+<p>Example (trimmed, illustrative):</p>
+<pre><code>{
+  &quot;country&quot;: { &quot;iso_code&quot;: &quot;GB&quot;, &quot;geoname_id&quot;: 2635167, &quot;names&quot;: { &quot;en&quot;: &quot;United Kingdom&quot; } },
+  &quot;registered_country&quot;: { &quot;iso_code&quot;: &quot;GB&quot;, &quot;geoname_id&quot;: 2635167 },
+  &quot;traits&quot;: { &quot;ip_address&quot;: &quot;81.2.69.142&quot;, &quot;network&quot;: &quot;81.2.69.128/26&quot; },
+  &quot;maxmind&quot;: { &quot;queries_remaining&quot;: 999999 }
+}</code></pre>
+<p><strong>Why only</strong> <code>country</code><strong>.</strong> <code>country</code> is where MaxMind places the user. MaxMind leaves it out when it does not know. <code>registered_country</code> is where the ISP registered the network and can differ from where the customer is, so it is not used.</p>
+<h3 id="results">4. Results</h3>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -952,84 +934,70 @@ and what to drop</h3>
 </colgroup>
 <thead>
 <tr class="header">
-<th>Column</th>
-<th>Keep or drop</th>
-<th>Reason</th>
+<th>Outcome</th>
+<th><code>mcpGeoResult</code></th>
+<th><code>mcpCountry</code></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>network</code></td>
-<td>Keep</td>
-<td>The IP network in CIDR format, e.g. <code>81.2.69.0/24</code>.</td>
+<td>HTTP 200 with <code>country.iso_code</code></td>
+<td><code>FOUND</code></td>
+<td>The code</td>
 </tr>
 <tr class="even">
-<td><code>geoname_id</code></td>
-<td>Keep (for the join)</td>
-<td>Location of the network. Leads to the country code.</td>
+<td>HTTP 200 without <code>country</code></td>
+<td><code>NO_COUNTRY</code></td>
+<td>Empty</td>
 </tr>
 <tr class="odd">
-<td><code>registered_country_geoname_id</code></td>
-<td>Keep (for the join)</td>
-<td>Country where the ISP registered the network. Used when
-<code>geoname_id</code> is empty.</td>
+<td>HTTP 404 <code>IP_ADDRESS_NOT_FOUND</code></td>
+<td><code>NO_COUNTRY</code></td>
+<td>Empty</td>
 </tr>
 <tr class="even">
-<td><code>represented_country_geoname_id</code></td>
-<td>Drop</td>
-<td>Not used for MCP.</td>
+<td>HTTP 400 <code>IP_ADDRESS_INVALID</code>, <code>IP_ADDRESS_RESERVED</code>, <code>IP_ADDRESS_REQUIRED</code></td>
+<td><code>ERROR</code></td>
+<td>Empty</td>
 </tr>
 <tr class="odd">
-<td><code>is_anonymous_proxy</code>, <code>is_satellite_provider</code>,
-<code>is_anycast</code></td>
-<td>Drop</td>
-<td>Not used for MCP.</td>
+<td>HTTP 401 <code>AUTHORIZATION_INVALID</code>, <code>LICENSE_KEY_REQUIRED</code>, <code>ACCOUNT_ID_REQUIRED</code>; HTTP 403 <code>PERMISSION_REQUIRED</code></td>
+<td><code>ERROR</code></td>
+<td>Empty</td>
 </tr>
 <tr class="even">
-<td>City edition only: <code>postal_code</code>, <code>latitude</code>,
-<code>longitude</code>, <code>accuracy_radius</code></td>
-<td>Drop</td>
-<td>Not used for MCP.</td>
+<td>HTTP 402 <code>INSUFFICIENT_FUNDS</code> (no lookup credit left)</td>
+<td><code>ERROR</code></td>
+<td>Empty</td>
+</tr>
+<tr class="odd">
+<td>HTTP 429, 500 <code>SERVER_ERROR</code>, 503, or any other 4xx or 5xx</td>
+<td><code>ERROR</code></td>
+<td>Empty</td>
+</tr>
+<tr class="even">
+<td>No complete response within <code>mcpGeoTimeoutMs</code></td>
+<td><code>TIMEOUT</code></td>
+<td>Empty</td>
+</tr>
+<tr class="odd">
+<td>Connection or TLS failure</td>
+<td><code>ERROR</code></td>
+<td>Empty</td>
+</tr>
+<tr class="even">
+<td>Not called (section 2)</td>
+<td><code>NOT_CALLED</code></td>
+<td>Empty</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Locations file</strong></p>
-<table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Column</th>
-<th>Keep or drop</th>
-<th>Reason</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>geoname_id</code></td>
-<td>Keep (for the join)</td>
-<td>Joins to the blocks files.</td>
-</tr>
-<tr class="even">
-<td><code>country_iso_code</code></td>
-<td>Keep</td>
-<td>ISO 3166 alpha-2 country code.</td>
-</tr>
-<tr class="odd">
-<td><code>locale_code</code>, <code>continent_code</code>,
-<code>continent_name</code>, <code>country_name</code>,
-<code>is_in_european_union</code></td>
-<td>Drop</td>
-<td>Not used for MCP.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="table-mcp_geoip_network">4. Table
-<code>mcp_geoip_network</code></h3>
-<p>One row per network. The join columns are not stored.</p>
+<ol type="1">
+<li>Any result other than <code>FOUND</code>: no country. S4 does not offer MCP; HPP shows AED only, as today. Never show an error to the customer.</li>
+<li>Some error responses have no JSON body (for example a plain 403 and many 5xx). Check <code>Content-Type</code> before reading the error <code>code</code>.</li>
+<li>Log every result other than <code>FOUND</code> with the HTTP status and MaxMind’s <code>code</code>. No Operations alert in MVP.</li>
+</ol>
+<h3 id="session-fields">5. Session fields</h3>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -1039,79 +1007,58 @@ and what to drop</h3>
 </colgroup>
 <thead>
 <tr class="header">
-<th>Column</th>
+<th>Field</th>
 <th>Type</th>
 <th>Value</th>
-<th>Example (illustrative)</th>
+<th>Example</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>ipVersion</code></td>
-<td>Integer</td>
-<td>4 or 6, from the file</td>
-<td>4</td>
+<td><code>mcpCustomerIp</code></td>
+<td>String</td>
+<td>The IP address used (or received, when not called)</td>
+<td>81.2.69.142</td>
 </tr>
 <tr class="even">
-<td><code>networkStart</code></td>
-<td>IP address</td>
-<td>First address of <code>network</code></td>
-<td>81.2.69.0</td>
-</tr>
-<tr class="odd">
-<td><code>networkEnd</code></td>
-<td>IP address</td>
-<td>Last address of <code>network</code></td>
-<td>81.2.69.255</td>
-</tr>
-<tr class="even">
-<td><code>countryIsoCode</code></td>
+<td><code>mcpCountry</code></td>
 <td>String (2)</td>
-<td><code>country_iso_code</code> of <code>geoname_id</code>. If
-<code>geoname_id</code> is empty, of
-<code>registered_country_geoname_id</code>. Empty if neither has a
-country.</td>
+<td><code>country.iso_code</code>, or empty</td>
 <td>GB</td>
 </tr>
 <tr class="odd">
-<td><code>databaseDate</code></td>
-<td>Date</td>
-<td>Release date from the zip name</td>
-<td>2026-11-24</td>
+<td><code>mcpGeoResult</code></td>
+<td>String</td>
+<td>Section 4</td>
+<td>FOUND</td>
 </tr>
 </tbody>
 </table>
-<ol type="1">
-<li>Load a new release completely before PGW uses it. Until then, S4
-uses the previous release.</li>
-<li>Keep only the release in use and the one before it.</li>
-</ol>
+<p>Kept for support. Internal to PGW. Not sent to the merchant.</p>
 <h2 id="acceptance-criteria-2">Acceptance criteria</h2>
 <ol type="1">
-<li>Load a release: one row per network in the two blocks files. No
-dropped column is stored.</li>
-<li>A network with an empty <code>geoname_id</code> gets the country of
-<code>registered_country_geoname_id</code>.</li>
-<li>The HEAD check finds no newer release: nothing is downloaded.</li>
-<li>A failed download keeps the current data and alerts Operations.</li>
-<li>While a new release loads, lookups still use the previous
-release.</li>
+<li>MID with MCP on, AED order, <code>Pay</code>, customer IP <code>81.2.69.142</code> in the UK: one call; <code>mcpCountry</code> = GB, <code>mcpGeoResult</code> = <code>FOUND</code>.</li>
+<li>The customer reloads the same session: no second call.</li>
+<li>MID with MCP off: no call.</li>
+<li>Order in USD, or <code>paymentOperation</code> = <code>PreAuthorize</code>: no call.</li>
+<li>Customer IP <code>10.0.0.1</code>: no call, <code>NOT_CALLED</code>, AED only.</li>
+<li>No response within 300 ms: <code>TIMEOUT</code>, HPP loads with AED only, no waiting beyond the time limit.</li>
+<li>HTTP 402 <code>INSUFFICIENT_FUNDS</code>: <code>ERROR</code>, AED only, logged with the code.</li>
+<li>HTTP 404 <code>IP_ADDRESS_NOT_FOUND</code>: <code>NO_COUNTRY</code>, AED only.</li>
+<li>HTTP 200 with no <code>country</code> object: <code>NO_COUNTRY</code>, AED only.</li>
+<li>HTTP 503 with no JSON body: <code>ERROR</code>, no parsing error.</li>
+<li><code>mcpGeoTimeoutMs</code> changed to 500 in configuration: applies without a code change.</li>
+<li>The account ID and licence key are not in code or configuration files.</li>
+<li><code>queries_remaining</code> is in the log of each successful call.</li>
 </ol>
-<h1 id="s4-febe-hpp-currency-offer-and-selection">S4 — FE/BE – HPP
-currency offer and selection</h1>
+<h1 id="s4-febe-hpp-currency-offer-and-selection">S4 — FE/BE – HPP currency offer and selection</h1>
 <div class="visual-links" data-auto><a class="visual-link" href="../hpp-simulator.html#try=gb-card"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Simulator: GBP offered</a><a class="visual-link" href="../hpp-simulator.html#try=rounding"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Simulator: rounding up</a><a class="visual-link" href="../hpp-simulator.html#try=apm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Simulator: Tabby</a><a class="visual-link" href="../end-to-end.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>End-to-end view</a></div>
 <h2 id="background-3">Background</h2>
-<p>The customer pays on Geidea HPP. HPP opens from Create Session
-(<code>POST /payment-intent/api/v2/direct/session</code>), from an SDK
-that shows Geidea HPP, or from Pay-by-Link. MCP is decided when HPP
-loads. Flows that never show HPP (Direct API with card details from the
-merchant, recurring and merchant-initiated payments) are never MCP.</p>
-<p>MCP is offered strictly on location. When PGW does not propose a
-currency, HPP is the same as today: AED only, no selector.</p>
+<p>The customer pays on Geidea HPP. HPP opens from Create Session (<code>POST /payment-intent/api/v2/direct/session</code>), from an SDK that shows Geidea HPP, or from Pay-by-Link. MCP is decided when HPP loads. Flows that never show HPP (Direct API with card details from the merchant, recurring and merchant-initiated payments) are never MCP.</p>
+<p>MCP is offered strictly on location. When PGW does not propose a currency, HPP is the same as today: AED only, no selector.</p>
 <h2 id="goal-3">Goal</h2>
 <ol type="1">
-<li>When the customer’s location gives a currency the merchant offers,
-HPP shows the amount in that currency, the AED amount and the rate.</li>
+<li>When the customer’s location gives a currency the merchant offers, HPP shows the amount in that currency, the AED amount and the rate.</li>
 <li>The customer can switch between the offered currencies and AED.</li>
 <li>The quote stays fixed for the session.</li>
 </ol>
@@ -1134,14 +1081,11 @@ HPP shows the amount in that currency, the AED amount and the rate.</li>
 </tr>
 <tr class="even">
 <td>Reads</td>
-<td><code>isDynamicMcpEnabled</code>, <code>dynamicMcpCurrencies</code>
-(S1), system lists (S1), <code>mcp_rate</code> (S2),
-<code>mcp_geoip_network</code> (S3)</td>
+<td><code>isDynamicMcpEnabled</code>, <code>dynamicMcpCurrencies</code> (S1), system lists (S1), <code>mcp_rate</code> (S2), <code>mcpCountry</code> (S3)</td>
 </tr>
 <tr class="odd">
 <td>Session fields written</td>
-<td><code>mcpCountry</code>, <code>mcpProposedCurrency</code>,
-<code>mcpQuotes[]</code>, <code>isMcpOffered</code></td>
+<td><code>mcpProposedCurrency</code>, <code>mcpQuotes[]</code>, <code>isMcpOffered</code></td>
 </tr>
 <tr class="even">
 <td>Depends on</td>
@@ -1154,15 +1098,12 @@ HPP shows the amount in that currency, the AED amount and the rate.</li>
 </tbody>
 </table>
 <h2 id="flow">Flow</h2>
-<p>The classic MCP path: a UK customer pays an AED 100.00 order in
-GBP.</p>
-<p><img src="media-stories/media/rId57.png" alt="MCP payment on HPP" /></p>
+<p>The classic MCP path: a UK customer pays an AED 100.00 order in GBP.</p>
+<p><img src="media-stories/media/rId58.png" alt="MCP payment on HPP" /></p>
 <p>MCP payment on HPP</p>
 <h2 id="requirements-3">Requirements</h2>
-<h3 id="decide-the-offer-when-hpp-first-loads">1. Decide the offer (when
-HPP first loads)</h3>
-<p>PGW runs these checks in order. The first “no” stops the check: MCP
-is not offered and HPP shows AED only, with no selector.</p>
+<h3 id="decide-the-offer-when-hpp-first-loads">1. Decide the offer (when HPP first loads)</h3>
+<p>PGW runs these checks in order. The first “no” stops the check: MCP is not offered and HPP shows AED only, with no selector.</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -1179,8 +1120,7 @@ is not offered and HPP shows AED only, with no selector.</p>
 <tbody>
 <tr class="odd">
 <td>1.1</td>
-<td>The order currency is in the MCP order currencies list
-(<code>AED</code>).</td>
+<td>The order currency is in the MCP order currencies list (<code>AED</code>).</td>
 <td>S1</td>
 </tr>
 <tr class="even">
@@ -1190,8 +1130,7 @@ is not offered and HPP shows AED only, with no selector.</p>
 </tr>
 <tr class="odd">
 <td>1.3</td>
-<td><code>isDynamicMcpEnabled</code> = <code>true</code> for the MID and
-instance.</td>
+<td><code>isDynamicMcpEnabled</code> = <code>true</code> for the MID and instance.</td>
 <td>S1</td>
 </tr>
 <tr class="even">
@@ -1201,64 +1140,36 @@ instance.</td>
 </tr>
 <tr class="odd">
 <td>1.5</td>
-<td>The country lookup (section 2) returns a country.</td>
+<td>The country lookup returns a country (<code>mcpGeoResult</code> = <code>FOUND</code>). PGW calls MaxMind here, only after 1.1 to 1.4 pass.</td>
 <td>S3</td>
 </tr>
 <tr class="even">
 <td>1.6</td>
-<td>The country maps to an active currency, other than the order
-currency.</td>
+<td>The country maps to an active currency, other than the order currency.</td>
 <td>S1</td>
 </tr>
 <tr class="odd">
 <td>1.7</td>
-<td>The currency is in <code>dynamicMcpCurrencies</code> of the
-MID.</td>
+<td>The currency is in <code>dynamicMcpCurrencies</code> of the MID and is still selectable (<code>isMcpSelectable</code> = <code>true</code>).</td>
 <td>S1</td>
 </tr>
 <tr class="even">
 <td>1.8</td>
-<td>The rate lookup (section 2) returns a rate for order currency → that
-currency.</td>
+<td>The rate lookup (section 2) returns a rate for order currency → that currency.</td>
 <td>S2</td>
 </tr>
 </tbody>
 </table>
-<p>All “yes”: the mapped currency is the <strong>proposed
-currency</strong>. Set <code>isMcpOffered</code> =
-<code>true</code>.</p>
-<p><strong>Why 1.6 excludes the order currency.</strong> A customer in
-the UAE maps to AED. Nothing is converted, so MCP is not offered and HPP
-shows no selector.</p>
-<h3 id="lookups">2. Lookups</h3>
-<p><strong>Country lookup (table from S3)</strong> 1. Take the
-customer’s public IP address as received by HPP, after any Geidea load
-balancer. 2. Find the row of <code>mcp_geoip_network</code> with the
-same <code>ipVersion</code> where <code>networkStart</code> ≤ IP ≤
-<code>networkEnd</code>. Result: <code>countryIsoCode</code>. 3. No row,
-an empty <code>countryIsoCode</code> or a private address
-(e.g. 10.0.0.1): no country. 4. Store the IP address and the country on
-the session, for support.</p>
-<p><strong>Rate lookup (table from S2)</strong> 1. Take the rows of
-<code>mcp_rate</code> with <code>cardNetwork</code> = <code>VISA</code>,
-<code>baseCurrency</code> = order currency, <code>targetCurrency</code>
-= the currency, and <code>validFrom</code> ≤ now ≤ <code>validTo</code>.
-2. Use the row of the latest file (highest <code>rateFileDate</code>,
-then <code>rateFileVersion</code>). 3. No row: no rate. The currency is
-not offered.</p>
-<p>Example: file 20261123 has GBP valid to 24-Nov 23:59:59 UTC. File
-20261124 has GBP valid to 25-Nov 23:59:59 UTC. At 24-Nov 10:00 UTC both
-are valid. PGW uses 20261124.</p>
-<p><strong>MCP suspended</strong> 1. When <code>mcp_rate</code> has no
-<code>VISA</code> row valid now, MCP is suspended for all merchants.
-Every HPP shows AED only. 2. Alert Operations when MCP becomes suspended
-and when it resumes.</p>
-<h3 id="quotes-fixed-for-the-session">3. Quotes (fixed for the
-session)</h3>
+<p>All “yes”: the mapped currency is the <strong>proposed currency</strong>. Set <code>isMcpOffered</code> = <code>true</code>.</p>
+<p><strong>Why 1.6 excludes the order currency.</strong> A customer in the UAE maps to AED. Nothing is converted, so MCP is not offered and HPP shows no selector.</p>
+<p><strong>Why MaxMind is called at 1.5.</strong> Each lookup is charged. Checks 1.1 to 1.4 cost nothing and rule out most sessions first.</p>
+<h3 id="rate-lookup-and-suspension">2. Rate lookup and suspension</h3>
+<p><strong>Rate lookup (table from S2)</strong> 1. Take the rows of <code>mcp_rate</code> with <code>cardNetwork</code> = <code>VISA</code>, <code>baseCurrency</code> = order currency, <code>targetCurrency</code> = the currency, and <code>validFrom</code> ≤ now ≤ <code>validTo</code>. 2. Use the row of the latest file (highest <code>rateFileDate</code>, then <code>rateFileVersion</code>). 3. No row: no rate. The currency is not offered.</p>
+<p>Example: file 20261123 has GBP valid to 24-Nov 23:59:59 UTC. File 20261124 has GBP valid to 25-Nov 23:59:59 UTC. At 24-Nov 10:00 UTC both are valid. PGW uses 20261124.</p>
+<p><strong>MCP suspended</strong> 1. When <code>mcp_rate</code> has no <code>VISA</code> row valid now, MCP is suspended for all merchants. Every HPP shows AED only. 2. Alert Operations when MCP becomes suspended and when it resumes.</p>
+<h3 id="quotes-fixed-for-the-session">3. Quotes (fixed for the session)</h3>
 <div class="visual-links" data-auto><a class="visual-link" href="../calculator.html#try=round-up"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Calculator: rounding up</a></div>
-<p>When MCP is offered, build one quote for each currency in
-<code>dynamicMcpCurrencies</code> that has a rate (section 2), at the
-time HPP first loads:</p>
+<p>When MCP is offered, build one quote for each currency in <code>dynamicMcpCurrencies</code> that is still selectable and has a rate (section 2), at the time HPP first loads:</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -1277,29 +1188,23 @@ time HPP first loads:</p>
 </tr>
 <tr class="even">
 <td><code>amount</code></td>
-<td>Order amount × <code>rate</code>, <strong>rounded up</strong> to the
-currency’s decimals</td>
+<td>Order amount × <code>rate</code>, <strong>rounded up</strong> to the currency’s decimals</td>
 </tr>
 <tr class="odd">
 <td><code>rate</code></td>
 <td>From the rate lookup (7 decimals)</td>
 </tr>
 <tr class="even">
-<td><code>rateId</code>, <code>rateFileDate</code>,
-<code>rateFileVersion</code></td>
+<td><code>rateId</code>, <code>rateFileDate</code>, <code>rateFileVersion</code></td>
 <td>From the rate lookup</td>
 </tr>
 </tbody>
 </table>
 <ol type="1">
-<li>Store the quotes on the session (<code>mcpQuotes[]</code>). A reload
-of the same session uses the stored quotes. A newer rate file does not
-change them.</li>
-<li>Never recalculate an amount from a newer rate during the
-session.</li>
+<li>Store the quotes on the session (<code>mcpQuotes[]</code>). A reload of the same session uses the stored quotes. A newer rate file does not change them.</li>
+<li>Never recalculate an amount from a newer rate during the session.</li>
 </ol>
-<p><strong>Rounding up, examples (rate AED → GBP
-0.2137000):</strong></p>
+<p><strong>Rounding up, examples (rate AED → GBP 0.2137000):</strong></p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -1349,39 +1254,32 @@ session.</li>
 <tr class="odd">
 <td>4.1</td>
 <td>Total</td>
-<td>The quote amount and currency of the selected currency (first: the
-proposed currency), e.g. “GBP 21.37”.</td>
+<td>The quote amount and currency of the selected currency (first: the proposed currency), e.g. “GBP 21.37”.</td>
 </tr>
 <tr class="even">
 <td>4.2</td>
 <td>Order amount</td>
-<td>“Order amount AED 100.00”. Shown only when the selected currency is
-not AED.</td>
+<td>“Order amount AED 100.00”. Shown only when the selected currency is not AED.</td>
 </tr>
 <tr class="odd">
 <td>4.3</td>
 <td>Rate</td>
-<td>“Exchange rate 1 AED = 0.2137 GBP”. The rate as in the file,
-trailing zeros removed. Shown only when the selected currency is not
-AED.</td>
+<td>“Exchange rate 1 AED = 0.2137 GBP”. The rate as in the file, trailing zeros removed. Shown only when the selected currency is not AED.</td>
 </tr>
 <tr class="even">
 <td>4.4</td>
 <td>Currency selector</td>
-<td><em>Paying in</em>: AED and every currency with a quote. Shown only
-when MCP is offered.</td>
+<td><em>Paying in</em>: AED and every currency with a quote. Shown only when MCP is offered.</td>
 </tr>
 <tr class="odd">
 <td>4.5</td>
 <td>Wallet buttons</td>
-<td>Apple Pay, Google Pay, Samsung Pay built with the selected currency
-and amount. Shown below 4.1 to 4.4.</td>
+<td>Apple Pay, Google Pay, Samsung Pay built with the selected currency and amount. Shown below 4.1 to 4.4.</td>
 </tr>
 <tr class="even">
 <td>4.6</td>
 <td>Tabby, Tamara</td>
-<td>Selectable only when the selected currency is AED. Show “Available
-in AED only” under them when MCP is offered.</td>
+<td>Selectable only when the selected currency is AED. Show “Available in AED only” under them when MCP is offered.</td>
 </tr>
 <tr class="odd">
 <td>4.7</td>
@@ -1391,14 +1289,11 @@ in AED only” under them when MCP is offered.</td>
 </tbody>
 </table>
 <ol type="1">
-<li>Changing the selector updates 4.1 to 4.7 from the stored quotes. AED
-shows the order amount.</li>
-<li>When the customer selects a non-AED currency while Tabby or Tamara
-is selected, select card.</li>
+<li>Changing the selector updates 4.1 to 4.7 from the stored quotes. AED shows the order amount.</li>
+<li>When the customer selects a non-AED currency while Tabby or Tamara is selected, select card.</li>
 <li>No further disclosure text about the conversion.</li>
 </ol>
-<h3 id="backend-checks-when-hpp-submits-the-payment">5. Backend checks
-when HPP submits the payment</h3>
+<h3 id="backend-checks-when-hpp-submits-the-payment">5. Backend checks when HPP submits the payment</h3>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -1415,64 +1310,47 @@ when HPP submits the payment</h3>
 <tbody>
 <tr class="odd">
 <td>5.1</td>
-<td>The submitted currency is AED or a currency in
-<code>mcpQuotes[]</code>.</td>
+<td>The submitted currency is AED or a currency in <code>mcpQuotes[]</code>.</td>
 <td>Reject. Message: “Currency not available. Reload the page.”</td>
 </tr>
 <tr class="even">
 <td>5.2</td>
-<td>The submitted amount equals the stored quote (or the order amount
-for AED).</td>
+<td>The submitted amount equals the stored quote (or the order amount for AED).</td>
 <td>Reject. Same message.</td>
 </tr>
 <tr class="odd">
 <td>5.3</td>
 <td>Tabby or Tamara only with AED.</td>
-<td>Reject. Message: “This payment method is available in AED
-only.”</td>
+<td>Reject. Message: “This payment method is available in AED only.”</td>
 </tr>
 </tbody>
 </table>
 <p>PGW engineering sets the error codes.</p>
 <h2 id="acceptance-criteria-3">Acceptance criteria</h2>
 <ol type="1">
-<li>MID with MCP on, GBP offered. Customer IP in the UK, order AED
-100.00: HPP shows GBP 21.37, AED 100.00, “1 AED = 0.2137 GBP” and the
-selector. <code>isMcpOffered</code> = <code>true</code>.</li>
-<li>Same customer selects AED: total AED 100.00, no order amount line,
-no rate line. Tabby is selectable.</li>
-<li>Customer in the UAE: AED only, no selector.
-<code>isMcpOffered</code> = <code>false</code>.</li>
-<li>Customer in India, INR not offered by the MID: AED only, no
-selector.</li>
+<li>MID with MCP on, GBP offered. Customer IP in the UK, order AED 100.00: HPP shows GBP 21.37, AED 100.00, “1 AED = 0.2137 GBP” and the selector. <code>isMcpOffered</code> = <code>true</code>.</li>
+<li>Same customer selects AED: total AED 100.00, no order amount line, no rate line. Tabby is selectable.</li>
+<li>Customer in the UAE: AED only, no selector. <code>isMcpOffered</code> = <code>false</code>.</li>
+<li>Customer in India, INR not offered by the MID: AED only, no selector.</li>
 <li>Customer in Japan: AED only, no selector (Phase 2 country).</li>
-<li>No country found: AED only, no selector.</li>
-<li>MCP suspended (no valid rate file): AED only, no selector.</li>
-<li>Order in USD, or <code>paymentOperation</code> =
-<code>PreAuthorize</code>: no MCP.</li>
+<li>MaxMind returns no country, an error or no answer within the time limit (S3): AED only, no selector, HPP loads normally.</li>
+<li>MCP suspended (no valid rate file): AED only, no selector, and MaxMind is not called.</li>
+<li>Order in USD, or <code>paymentOperation</code> = <code>PreAuthorize</code>: no MCP, MaxMind not called.</li>
 <li>Order AED 99.99, customer in the UK: GBP 21.37.</li>
-<li>A new rate file loads while the page is open, then the customer
-reloads: the amount does not change.</li>
+<li>A new rate file loads while the page is open, then the customer reloads: the amount does not change.</li>
 <li>Two valid rate files: the quote uses the later file.</li>
-<li>No <code>VISA</code> rate valid now: MCP suspended, AED only,
-Operations alerted.</li>
-<li>A customer IP with no matching network: no country, AED only.</li>
+<li>No <code>VISA</code> rate valid now: MCP suspended, AED only, Operations alerted.</li>
+<li>GBP in the MID’s list but no longer selectable (S1): GBP is not offered.</li>
 <li>A tampered submit with GBP 20.00: rejected (5.2).</li>
 <li>Pay-by-Link opened from the UK: same behaviour as 1.</li>
 </ol>
-<h1 id="s5-be-mcp-payment-and-transaction-record">S5 — BE – MCP payment
-and transaction record</h1>
+<h1 id="s5-be-mcp-payment-and-transaction-record">S5 — BE – MCP payment and transaction record</h1>
 <div class="visual-links" data-auto><a class="visual-link" href="../order-model.html#try=after-pay"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Order model: after the purchase</a><a class="visual-link" href="../hpp-simulator.html#try=wallet"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Simulator: Apple Pay</a><a class="visual-link" href="../hpp-simulator.html#try=wallet-mismatch"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Simulator: wallet mismatch</a><a class="visual-link" href="../end-to-end.html#loc=gb&rf=ok&pay=gbp&m=wallet&r=none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>End-to-end view</a></div>
 <h2 id="background-4">Background</h2>
-<p>S4 gives a fixed quote. When the customer pays in a non-AED currency,
-PGW authorizes in that currency through MPGS or CyberSource, as for any
-non-AED payment. PGW must keep two views of the payment: the order view
-in AED, which the merchant and APEX use, and the transaction view in the
-paid currency, which the scheme uses.</p>
+<p>S4 gives a fixed quote. When the customer pays in a non-AED currency, PGW authorizes in that currency through MPGS or CyberSource, as for any non-AED payment. PGW must keep two views of the payment: the order view in AED, which the merchant and APEX use, and the transaction view in the paid currency, which the scheme uses.</p>
 <h2 id="goal-4">Goal</h2>
 <ol type="1">
-<li>PGW authorizes in the currency the customer chose, at the quoted
-amount.</li>
+<li>PGW authorizes in the currency the customer chose, at the quoted amount.</li>
 <li>PGW stores both views and the rate on the transaction.</li>
 <li>Order totals stay in the order currency.</li>
 </ol>
@@ -1495,15 +1373,11 @@ amount.</li>
 </tr>
 <tr class="even">
 <td>Geidea endpoints</td>
-<td>HPP pay flow; <code>POST /pgw/api/v2/direct/pay</code>,
-<code>POST /pgw/api/v2/direct/pay/token</code></td>
+<td>HPP pay flow; <code>POST /pgw/api/v2/direct/pay</code>, <code>POST /pgw/api/v2/direct/pay/token</code></td>
 </tr>
 <tr class="odd">
 <td>Fields written</td>
-<td>Order: <code>isMcpOffered</code>. Transaction: <code>isMcp</code>,
-<code>mcpBaseAmount</code>, <code>mcpBaseCurrency</code>,
-<code>mcpRate</code>, <code>mcpRateId</code>,
-<code>mcpRateFileDate</code>, <code>mcpRateFileVersion</code></td>
+<td>Order: <code>isMcpOffered</code>. Transaction: <code>isMcp</code>, <code>mcpBaseAmount</code>, <code>mcpBaseCurrency</code>, <code>mcpRate</code>, <code>mcpRateId</code>, <code>mcpRateFileDate</code>, <code>mcpRateFileVersion</code></td>
 </tr>
 <tr class="even">
 <td>Depends on</td>
@@ -1518,98 +1392,122 @@ amount.</li>
 <h2 id="requirements-4">Requirements</h2>
 <h3 id="authorization">1. Authorization</h3>
 <ol type="1">
-<li>Send the selected currency and the quote amount to MPGS or
-CyberSource, as for any non-AED payment. No new processor fields. MPGS
-and CyberSource are set up for the full ISO currency list.</li>
+<li>Send the selected currency and the quote amount to MPGS or CyberSource, as for any non-AED payment. No new processor fields. MPGS and CyberSource are set up for the full ISO currency list.</li>
 <li>AED selected: process as today.</li>
-<li>A declined payment can be retried in the same session with the same
-quote.</li>
+<li>A declined payment can be retried in the same session with the same quote.</li>
 </ol>
 <h3 id="wallet-check">2. Wallet check</h3>
 <ol type="1">
-<li>For Apple Pay, Google Pay and Samsung Pay, compare the amount and
-currency in the wallet payment data with the quote of the selected
-currency.</li>
-<li>Different: reject the payment. Message: “Payment amount does not
-match. Try again.” Do not send it to the processor.</li>
+<li>For Apple Pay, Google Pay and Samsung Pay, compare the amount and currency in the wallet payment data with the quote of the selected currency.</li>
+<li>Different: reject the payment. Message: “Payment amount does not match. Try again.” Do not send it to the processor.</li>
 </ol>
 <h3 id="fields">3. Fields</h3>
-<p><strong>Order</strong> | Field | Type | Value | |—|—|—| |
-<code>amount</code>, <code>currency</code> | Existing | Order amount and
-currency (AED 100.00). Not changed by MCP. | | <code>isMcpOffered</code>
-| Boolean | From S4. Internal. Not sent to the merchant. |</p>
-<p><strong>Transaction (every transaction of the order: purchase and
-refund)</strong> | Field | Type | Value (purchase in the example) |
-|—|—|—| | <code>amount</code>, <code>currency</code> | Existing |
-Transaction view: 21.37 GBP | | <code>isMcp</code> | Boolean |
-<code>true</code> only when a conversion was applied to this transaction
-| | <code>mcpBaseAmount</code> | Decimal | Order view of this
-transaction: 100.00. For non-MCP transactions = <code>amount</code>. | |
-<code>mcpBaseCurrency</code> | String | <code>AED</code>. For non-MCP
-transactions = <code>currency</code>. | | <code>mcpRate</code> | Decimal
-(7) | 0.2137000. Empty when <code>isMcp</code> = <code>false</code>. | |
-<code>mcpRateId</code>, <code>mcpRateFileDate</code>,
-<code>mcpRateFileVersion</code> | String | From the quote. Empty when
-<code>isMcp</code> = <code>false</code>. |</p>
-<p><strong>Why</strong> <code>mcpBaseAmount</code> <strong>is filled for
-every transaction.</strong> Order totals, the merchant outputs (S7) and
-the federation (S8) read one field for all transactions.</p>
-<p><strong>Why the name is not</strong>
-<code>originalAmount</code><strong>.</strong> PGW already uses
-<code>originalAmount</code> for the amount before fees.</p>
+<p><strong>Order</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Type</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>amount</code>, <code>currency</code></td>
+<td>Existing</td>
+<td>Order amount and currency (AED 100.00). Not changed by MCP.</td>
+</tr>
+<tr class="even">
+<td><code>isMcpOffered</code></td>
+<td>Boolean</td>
+<td>From S4. Internal. Not sent to the merchant.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Transaction (every transaction of the order: purchase and refund)</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Type</th>
+<th>Value (purchase in the example)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>amount</code>, <code>currency</code></td>
+<td>Existing</td>
+<td>Transaction view: 21.37 GBP</td>
+</tr>
+<tr class="even">
+<td><code>isMcp</code></td>
+<td>Boolean</td>
+<td><code>true</code> only when a conversion was applied to this transaction</td>
+</tr>
+<tr class="odd">
+<td><code>mcpBaseAmount</code></td>
+<td>Decimal</td>
+<td>Order view of this transaction: 100.00. For non-MCP transactions = <code>amount</code>.</td>
+</tr>
+<tr class="even">
+<td><code>mcpBaseCurrency</code></td>
+<td>String</td>
+<td><code>AED</code>. For non-MCP transactions = <code>currency</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>mcpRate</code></td>
+<td>Decimal (7)</td>
+<td>0.2137000. Empty when <code>isMcp</code> = <code>false</code>.</td>
+</tr>
+<tr class="even">
+<td><code>mcpRateId</code>, <code>mcpRateFileDate</code>, <code>mcpRateFileVersion</code></td>
+<td>String</td>
+<td>From the quote. Empty when <code>isMcp</code> = <code>false</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why</strong> <code>mcpBaseAmount</code> <strong>is filled for every transaction.</strong> Order totals, the merchant outputs (S7), the federation (S8) and the enrichment file (S9) read one field for all transactions.</p>
+<p><strong>Why the name is not</strong> <code>originalAmount</code><strong>.</strong> PGW already uses <code>originalAmount</code> for the amount before fees.</p>
 <h3 id="order-totals">4. Order totals</h3>
 <ol type="1">
-<li>Compute every order total (paid, refunded, remaining to refund) from
-<code>mcpBaseAmount</code>.</li>
-<li>Never add <code>amount</code> values of transactions in different
-currencies.</li>
+<li>Compute every order total (paid, refunded, remaining to refund) from <code>mcpBaseAmount</code>.</li>
+<li>Never add <code>amount</code> values of transactions in different currencies.</li>
 </ol>
-<p>Example: purchase <code>mcpBaseAmount</code> 100.00, refund
-<code>mcpBaseAmount</code> 60.00 → refunded AED 60.00, remaining AED
-40.00.</p>
+<p>Example: purchase <code>mcpBaseAmount</code> 100.00, refund <code>mcpBaseAmount</code> 60.00 → refunded AED 60.00, remaining AED 40.00.</p>
 <h3 id="confirmation">5. Confirmation</h3>
 <ol type="1">
-<li>The HPP confirmation shows the paid amount and the AED order amount:
-“GBP 21.37 (AED 100.00)”.</li>
-<li>Pay-by-Link: PGW sends the customer an email receipt when the
-customer has an email address. For an MCP payment it shows the same:
-“GBP 21.37 (AED 100.00)”.</li>
+<li>The HPP confirmation shows the paid amount and the AED order amount: “GBP 21.37 (AED 100.00)”.</li>
+<li>Pay-by-Link: PGW sends the customer an email receipt when the customer has an email address. For an MCP payment it shows the same: “GBP 21.37 (AED 100.00)”.</li>
 <li>AED payments: as today.</li>
 </ol>
 <h2 id="acceptance-criteria-4">Acceptance criteria</h2>
 <ol type="1">
-<li>Pay GBP 21.37 on an AED 100.00 order by card: processor receives GBP
-21.37. Transaction: <code>amount</code> 21.37, <code>currency</code>
-GBP, <code>isMcp</code> true, <code>mcpBaseAmount</code> 100.00,
-<code>mcpBaseCurrency</code> AED, <code>mcpRate</code> 0.2137000.</li>
-<li>Pay in AED on an MCP-offered session: <code>isMcp</code> false,
-<code>mcpBaseAmount</code> 100.00 AED. <code>isMcpOffered</code> true on
-the order.</li>
-<li>Apple Pay with GBP 21.37 in the token: approved. Token with GBP
-21.36: rejected before the processor.</li>
+<li>Pay GBP 21.37 on an AED 100.00 order by card: processor receives GBP 21.37. Transaction: <code>amount</code> 21.37, <code>currency</code> GBP, <code>isMcp</code> true, <code>mcpBaseAmount</code> 100.00, <code>mcpBaseCurrency</code> AED, <code>mcpRate</code> 0.2137000.</li>
+<li>Pay in AED on an MCP-offered session: <code>isMcp</code> false, <code>mcpBaseAmount</code> 100.00 AED. <code>isMcpOffered</code> true on the order.</li>
+<li>Apple Pay with GBP 21.37 in the token: approved. Token with GBP 21.36: rejected before the processor.</li>
 <li>Decline, then retry in the same session: same quote and rate.</li>
 <li>Order inquiry totals are in AED.</li>
 <li>Confirmation shows “GBP 21.37 (AED 100.00)”.</li>
-<li>Pay-by-Link paid in GBP by a customer with an email address: the
-email receipt shows “GBP 21.37 (AED 100.00)”.</li>
+<li>Pay-by-Link paid in GBP by a customer with an email address: the email receipt shows “GBP 21.37 (AED 100.00)”.</li>
 </ol>
 <h1 id="s6-be-mcp-refunds">S6 — BE – MCP refunds</h1>
 <div class="visual-links" data-auto><a class="visual-link" href="../order-model.html#try=gbp-60-40"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Order model: refunds 60 + 40</a><a class="visual-link" href="../calculator.html#try=refund-60-40"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Calculator: refunds AED 60 + 40</a><a class="visual-link" href="../end-to-end.html#loc=gb&rf=ok&pay=gbp&m=card&r=partial"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>End-to-end: refunds AED 60 + 40</a></div>
 <h2 id="background-5">Background</h2>
-<p>The merchant refunds in AED with the existing refund API (refund v2,
-signed with
-<code>timestamp + merchantPublicKey + refundAmount + orderId</code>).
-For an MCP transaction the customer paid in another currency, so the
-refund must go to the processor in that currency. PGW converts it at the
-rate stored on the original transaction. Converting each partial refund
-on its own can leave a cent unrefunded. The last-cent rule closes the
-gap at PGW.</p>
+<p>The merchant refunds in AED with the existing refund API (refund v2, signed with <code>timestamp + merchantPublicKey + refundAmount + orderId</code>). For an MCP transaction the customer paid in another currency, so the refund must go to the processor in that currency. PGW converts it at the rate stored on the original transaction. Converting each partial refund on its own can leave a cent unrefunded. The last-cent rule closes the gap at PGW.</p>
 <h2 id="goal-5">Goal</h2>
 <ol type="1">
-<li>A refund of an MCP transaction is sent in the transaction currency
-at the stored rate.</li>
-<li>The refunds of a transaction never total more or less than the
-amount paid, in both currencies.</li>
+<li>A refund of an MCP transaction is sent in the transaction currency at the stored rate.</li>
+<li>The refunds of a transaction never total more or less than the amount paid, in both currencies.</li>
 </ol>
 <h2 id="story-summary-5">Story summary</h2>
 <table>
@@ -1630,16 +1528,11 @@ amount paid, in both currencies.</li>
 </tr>
 <tr class="even">
 <td>Geidea endpoint</td>
-<td>Existing refund v2. <code>refundAmount</code> in the order currency.
-No new request fields.</td>
+<td>Existing refund v2. <code>refundAmount</code> in the order currency. No new request fields.</td>
 </tr>
 <tr class="odd">
 <td>Fields written</td>
-<td>Refund transaction: <code>amount</code>, <code>currency</code>,
-<code>isMcp</code>, <code>mcpBaseAmount</code>,
-<code>mcpBaseCurrency</code>, <code>mcpRate</code>,
-<code>mcpRateId</code>, <code>mcpRateFileDate</code>,
-<code>mcpRateFileVersion</code></td>
+<td>Refund transaction: <code>amount</code>, <code>currency</code>, <code>isMcp</code>, <code>mcpBaseAmount</code>, <code>mcpBaseCurrency</code>, <code>mcpRate</code>, <code>mcpRateId</code>, <code>mcpRateFileDate</code>, <code>mcpRateFileVersion</code></td>
 </tr>
 <tr class="even">
 <td>Depends on</td>
@@ -1647,7 +1540,7 @@ No new request fields.</td>
 </tr>
 <tr class="odd">
 <td>Out of scope</td>
-<td>Manual refunds by FinOps through Postilion. Void (as today).</td>
+<td>Manual refunds by FinOps through Postilion (not allowed for MCP). Void (as today).</td>
 </tr>
 </tbody>
 </table>
@@ -1670,8 +1563,7 @@ No new request fields.</td>
 <tbody>
 <tr class="odd">
 <td>1.1</td>
-<td>Existing refund checks, on AED: <code>refundAmount</code> ≤ AED paid
-− AED already refunded (from <code>mcpBaseAmount</code>).</td>
+<td>Existing refund checks, on AED: <code>refundAmount</code> ≤ AED paid − AED already refunded (from <code>mcpBaseAmount</code>).</td>
 <td>Existing message</td>
 </tr>
 <tr class="even">
@@ -1681,36 +1573,19 @@ No new request fields.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Why no MCP-specific minimum.</strong> The existing minimum of
-AED 0.10 always converts to at least one minor unit in every MVP
-currency, because each of them has a rate of 0.1 or more per AED.
-Example: AED 0.10 × 0.2137000 = GBP 0.021370 → GBP 0.02.</p>
-<h3 id="conversion-original-purchase-ismcp-true">2. Conversion (original
-purchase <code>isMcp</code> = <code>true</code>)</h3>
+<p><strong>Why no MCP-specific minimum.</strong> The existing minimum of AED 0.10 always converts to at least one minor unit in every MVP currency, because each of them has a rate of 0.1 or more per AED. Example: AED 0.10 × 0.2137000 = GBP 0.021370 → GBP 0.02.</p>
+<h3 id="conversion-original-purchase-ismcp-true">2. Conversion (original purchase <code>isMcp</code> = <code>true</code>)</h3>
 <div class="visual-links" data-auto><a class="visual-link" href="../calculator.html#try=nearest-fails"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Calculator: why round down</a></div>
 <ol type="1">
-<li><strong>Final refund:</strong> AED already refunded +
-<code>refundAmount</code> = AED paid. Refund amount in transaction
-currency = purchase <code>amount</code> − all earlier refunds’
-<code>amount</code>.</li>
-<li><strong>Other refunds:</strong> <code>refundAmount</code> × purchase
-<code>mcpRate</code>, <strong>rounded down</strong> to the currency’s
-decimals.</li>
-<li>Use the purchase <code>mcpRate</code>. Never look up a new
-rate.</li>
+<li><strong>Final refund:</strong> AED already refunded + <code>refundAmount</code> = AED paid. Refund amount in transaction currency = purchase <code>amount</code> − all earlier refunds’ <code>amount</code>.</li>
+<li><strong>Other refunds:</strong> <code>refundAmount</code> × purchase <code>mcpRate</code>, <strong>rounded down</strong> to the currency’s decimals.</li>
+<li>Use the purchase <code>mcpRate</code>. Never look up a new rate.</li>
 <li>Send the refund to the processor in the transaction currency.</li>
-<li>Store on the refund transaction: <code>amount</code> and
-<code>currency</code> = converted amount and transaction currency;
-<code>mcpBaseAmount</code> = <code>refundAmount</code>;
-<code>mcpBaseCurrency</code> = AED; <code>isMcp</code> =
-<code>true</code>; rate fields copied from the purchase.</li>
+<li>Store on the refund transaction: <code>amount</code> and <code>currency</code> = converted amount and transaction currency; <code>mcpBaseAmount</code> = <code>refundAmount</code>; <code>mcpBaseCurrency</code> = AED; <code>isMcp</code> = <code>true</code>; rate fields copied from the purchase.</li>
 </ol>
-<p>Original purchase <code>isMcp</code> = <code>false</code>: refund as
-today.</p>
-<p><strong>Why round down.</strong> Each earlier refund then stays at or
-below its exact value, so the final refund is never negative.</p>
-<h3 id="examples-purchase-aed-100.00-gbp-21.37-rate-0.2137000">3.
-Examples (purchase AED 100.00 = GBP 21.37, rate 0.2137000)</h3>
+<p>Original purchase <code>isMcp</code> = <code>false</code>: refund as today.</p>
+<p><strong>Why round down.</strong> Each earlier refund then stays at or below its exact value, so the final refund is never negative.</p>
+<h3 id="examples-purchase-aed-100.00-gbp-21.37-rate-0.2137000">3. Examples (purchase AED 100.00 = GBP 21.37, rate 0.2137000)</h3>
 <div class="visual-links" data-auto><a class="visual-link" href="../calculator.html#try=refund-60-40"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Calculator: 60 + 40</a><a class="visual-link" href="../calculator.html#try=thirds"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Calculator: thirds</a></div>
 <table>
 <colgroup>
@@ -1781,26 +1656,18 @@ Examples (purchase AED 100.00 = GBP 21.37, rate 0.2137000)</h3>
 </table>
 <h2 id="acceptance-criteria-5">Acceptance criteria</h2>
 <ol type="1">
-<li>Refund AED 60.00 then AED 40.00 on the example: processor receives
-GBP 12.82 then GBP 8.55. Order refunded total AED 100.00.</li>
+<li>Refund AED 60.00 then AED 40.00 on the example: processor receives GBP 12.82 then GBP 8.55. Order refunded total AED 100.00.</li>
 <li>Refund AED 33.33, 33.33, 33.34: GBP 7.12, 7.12, 7.13.</li>
 <li>Full refund AED 100.00 in one call: GBP 21.37.</li>
-<li>A new rate file has loaded since the purchase: refund still uses
-0.2137000.</li>
+<li>A new rate file has loaded since the purchase: refund still uses 0.2137000.</li>
 <li>Refund AED 100.01: rejected (1.1).</li>
 </ol>
-<h1 id="s7-be-merchant-facing-outputs-in-aed">S7 — BE – Merchant-facing
-outputs in AED</h1>
+<h1 id="s7-be-merchant-facing-outputs-in-aed">S7 — BE – Merchant-facing outputs in AED</h1>
 <div class="visual-links" data-auto><a class="visual-link" href="../order-model.html#try=gbp-60-40"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Order model: merchant sees AED</a><a class="visual-link" href="../hpp-simulator.html#try=wallet"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Simulator: after Pay</a><a class="visual-link" href="../end-to-end.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>End-to-end view</a></div>
 <h2 id="background-6">Background</h2>
-<p>The merchant must never see the conversion. Existing merchant
-integrations read <code>transaction.amount</code> and
-<code>transaction.currency</code>. These fields must stay in the
-payloads and carry the AED values for MCP transactions, so no merchant
-integration breaks.</p>
+<p>The merchant must never see the conversion. Existing merchant integrations read <code>transaction.amount</code> and <code>transaction.currency</code>. These fields must stay in the payloads and carry the AED values for MCP transactions, so no merchant integration breaks.</p>
 <h2 id="goal-6">Goal</h2>
-<p>Every merchant-facing output shows an MCP transaction in AED, with no
-rate and no MCP flag.</p>
+<p>Every merchant-facing output shows an MCP transaction in AED, with no rate and no MCP flag.</p>
 <h2 id="story-summary-6">Story summary</h2>
 <table>
 <colgroup>
@@ -1820,12 +1687,7 @@ rate and no MCP flag.</p>
 </tr>
 <tr class="even">
 <td>Outputs</td>
-<td>Callback to <code>callbackUrl</code>; order inquiry
-<code>GET /pgw/api/v1/direct/order/{orderId}</code> and
-<code>GET /pgw/api/v1/direct/order?MerchantReferenceId=</code>; pay
-responses (<code>/pgw/api/v2/direct/pay</code>,
-<code>/pay/token</code>); refund response; Pay-by-Link
-(<code>…/v1/direct/eInvoice</code>) inquiry</td>
+<td>Callback to <code>callbackUrl</code>; order inquiry <code>GET /pgw/api/v1/direct/order/{orderId}</code> and <code>GET /pgw/api/v1/direct/order?MerchantReferenceId=</code>; pay responses (<code>/pgw/api/v2/direct/pay</code>, <code>/pay/token</code>); refund response; Pay-by-Link (<code>…/v1/direct/eInvoice</code>) inquiry</td>
 </tr>
 <tr class="odd">
 <td>Depends on</td>
@@ -1833,51 +1695,34 @@ responses (<code>/pgw/api/v2/direct/pay</code>,
 </tr>
 <tr class="even">
 <td>Out of scope</td>
-<td>Merchant Portal (shows APEX data, no change). Setting to send the
-conversion fields (none).</td>
+<td>Merchant Portal (shows APEX data, no change). Setting to send the conversion fields (none).</td>
 </tr>
 </tbody>
 </table>
 <h2 id="requirements-6">Requirements</h2>
 <ol type="1">
-<li>For a transaction with <code>isMcp</code> = <code>true</code>, fill
-<code>amount</code> with <code>mcpBaseAmount</code> and
-<code>currency</code> with <code>mcpBaseCurrency</code> in every output
-listed above. This applies to purchases and refunds.</li>
-<li>Order totals in these outputs come from <code>mcpBaseAmount</code>
-(S5 section 4).</li>
-<li>Do not return <code>isMcp</code>, <code>isMcpOffered</code>,
-<code>mcpRate</code>, <code>mcpRateId</code>,
-<code>mcpRateFileDate</code>, <code>mcpRateFileVersion</code>,
-<code>mcpBaseAmount</code> or <code>mcpBaseCurrency</code>.</li>
-<li>Transactions with <code>isMcp</code> = <code>false</code>: no
-change.</li>
+<li>For a transaction with <code>isMcp</code> = <code>true</code>, fill <code>amount</code> with <code>mcpBaseAmount</code> and <code>currency</code> with <code>mcpBaseCurrency</code> in every output listed above. This applies to purchases and refunds.</li>
+<li>Order totals in these outputs come from <code>mcpBaseAmount</code> (S5 section 4).</li>
+<li>Do not return <code>isMcp</code>, <code>isMcpOffered</code>, <code>mcpRate</code>, <code>mcpRateId</code>, <code>mcpRateFileDate</code>, <code>mcpRateFileVersion</code>, <code>mcpBaseAmount</code>, <code>mcpBaseCurrency</code>, <code>mcpCountry</code>, <code>mcpCustomerIp</code> or <code>mcpGeoResult</code>.</li>
+<li>Transactions with <code>isMcp</code> = <code>false</code>: no change.</li>
 </ol>
 <p>Example (purchase of the example, then refund AED 60.00):</p>
 <pre><code>&quot;transactions&quot;: [
   { &quot;type&quot;: &quot;Pay&quot;,    &quot;amount&quot;: 100.00, &quot;currency&quot;: &quot;AED&quot;, &quot;status&quot;: &quot;Success&quot; },
   { &quot;type&quot;: &quot;Refund&quot;, &quot;amount&quot;: 60.00,  &quot;currency&quot;: &quot;AED&quot;, &quot;status&quot;: &quot;Success&quot; }
 ]</code></pre>
-<p>Field names other than <code>amount</code> and <code>currency</code>
-are as in today’s payload.</p>
+<p>Field names other than <code>amount</code> and <code>currency</code> are as in today’s payload.</p>
 <h2 id="acceptance-criteria-6">Acceptance criteria</h2>
 <ol type="1">
-<li>MCP purchase GBP 21.37 / AED 100.00: callback and order inquiry show
-100.00 AED.</li>
-<li>Refund AED 60.00 (GBP 12.82 to the processor): refund response and
-inquiry show 60.00 AED.</li>
+<li>MCP purchase GBP 21.37 / AED 100.00: callback and order inquiry show 100.00 AED.</li>
+<li>Refund AED 60.00 (GBP 12.82 to the processor): refund response and inquiry show 60.00 AED.</li>
 <li>No output contains GBP, the rate or an MCP field.</li>
-<li>A non-MCP USD order (<code>ENABLE_MULTI_CURRENCY</code>):
-unchanged.</li>
+<li>A non-MCP USD order (<code>ENABLE_MULTI_CURRENCY</code>): unchanged.</li>
 </ol>
-<h1 id="s8-be-federation-to-apex-parked-waiting-on-p4">S8 — BE –
-Federation to APEX (parked: waiting on P4)</h1>
-<div class="visual-links" data-auto><a class="visual-link" href="../end-to-end.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>End-to-end: federation (parked)</a></div>
+<h1 id="s8-be-federation-to-apex-parked-waiting-on-p4">S8 — BE – Federation to APEX (parked: waiting on P4)</h1>
+<div class="visual-links" data-auto><a class="visual-link" href="../federation-enrichment.html#real-time-federation"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Federation and enrichment: real time (parked)</a><a class="visual-link" href="../end-to-end.html#loc=gb&rf=ok&pay=gbp&m=card&r=partial"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>End-to-end: federation</a></div>
 <h2 id="background-7">Background</h2>
-<p>PGW federates each transaction to APEX in real time
-(createTransaction). APEX agreed (23-Nov-2026) to hold the order view in
-its main fields and the transaction view in four new cardholder fields.
-The exact field names and formats are awaited.</p>
+<p>PGW federates each transaction to APEX in real time (createTransaction). APEX agreed (23-Nov-2026) to hold the order view in its main fields and the transaction view in four new cardholder fields. APEX gave working names on 23-Nov; the exact names, formats and the handling of <code>settlementAmount</code> were asked on 27-Nov and followed up on 01-Dec.</p>
 <h2 id="story-summary-7">Story summary</h2>
 <table>
 <colgroup>
@@ -1901,67 +1746,72 @@ The exact field names and formats are awaited.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="requirements-to-complete-when-p4-is-received">Requirements (to
-complete when P4 is received)</h2>
+<h2 id="what-is-known-to-complete-when-p4-is-received">What is known (to complete when P4 is received)</h2>
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
 </colgroup>
 <thead>
 <tr class="header">
 <th>APEX field</th>
+<th>Working name from APEX (23-Nov, to confirm)</th>
 <th>PGW source (MCP transaction)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>amount</code></td>
+<td>existing</td>
 <td><code>mcpBaseAmount</code></td>
 </tr>
 <tr class="even">
 <td><code>transactionCurrency</code></td>
+<td>existing</td>
 <td><code>mcpBaseCurrency</code></td>
 </tr>
 <tr class="odd">
-<td><code>settlementAmount</code>, <code>settlementCurrency</code>,
-<code>exchangeRate</code></td>
-<td>No change</td>
+<td><code>settlementAmount</code>, <code>settlementCurrency</code>, <code>exchangeRate</code></td>
+<td>existing</td>
+<td>As today, unless APEX advises otherwise (P4): <code>settlementAmount</code> = the AED amount, or the settled amount for multi-currency settlement; <code>exchangeRate</code> empty unless multi-currency settlement applies.</td>
 </tr>
 <tr class="even">
-<td>Cardholder Amount (name from APEX)</td>
+<td>Cardholder Amount</td>
+<td><code>txn_amt_mcp</code></td>
 <td><code>amount</code></td>
 </tr>
 <tr class="odd">
-<td>Cardholder Currency (name from APEX)</td>
+<td>Cardholder Currency</td>
+<td><code>txn_curr_mcp</code></td>
 <td><code>currency</code></td>
 </tr>
 <tr class="even">
-<td>Transaction Identifier (name from APEX)</td>
+<td>Transaction Identifier</td>
+<td><code>is_MCP</code></td>
 <td><code>Y</code> when <code>isMcp</code> = <code>true</code></td>
 </tr>
 <tr class="odd">
-<td>Cardholder ConvRate (name from APEX)</td>
-<td><code>mcpRate</code></td>
+<td>Cardholder ConvRate</td>
+<td><code>exch_mcp</code> (meaning to confirm, see note)</td>
+<td><code>mcpRate</code>, all 7 decimals</td>
 </tr>
 </tbody>
 </table>
 <ol type="1">
-<li>Purchases and refunds carry the same fields. A refund sends its own
-converted amount and the purchase rate.</li>
+<li>Purchases and refunds carry the same fields. A refund sends its own converted amount and the purchase rate.</li>
 <li>Non-MCP transactions: as today.</li>
-<li>APEX produces the DTF to Planet from these records, as for DCC. No
-PGW file to Planet.</li>
+<li>APEX produces the DTF to Planet from these records, as for DCC. APEX uses the 7-decimal rate from this federation for DTF field 20, because the PTLF carries only 5 decimals. No PGW file to Planet.</li>
 </ol>
+<p><strong>Note on</strong> <code>exch_mcp</code><strong>.</strong> In the PTLF, Postilion’s <code>userData</code> key <code>EXCH_MCP</code> carries PayGlocal’s auth → settlement rate and is empty for Geidea MCP (S9). APEX is asked to confirm that its field for the order → transaction rate is a different field, and its name.</p>
 <h2 id="acceptance-criteria-7">Acceptance criteria</h2>
 <p>To be completed when P4 is received.</p>
-<h1 id="s9-be-enrichment-file-to-postilion-parked-waiting-on-p5">S9 — BE
-– Enrichment file to Postilion (parked: waiting on P5)</h1>
+<h1 id="s9-be-enrichment-file-to-postilion">S9 — BE – Enrichment file to Postilion</h1>
+<div class="visual-links" data-auto><a class="visual-link" href="../federation-enrichment.html#enrichment-file"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Federation and enrichment: the three rows</a><a class="visual-link" href="../end-to-end.html#loc=gb&rf=ok&pay=gbp&m=card&r=partial"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>End-to-end: enrichment record</a></div>
 <h2 id="background-8">Background</h2>
-<p>Postilion builds the PTLF to APEX from the scheme file, which is in
-the transaction currency. PGW’s enrichment file gives Postilion the AED
-view of each MCP leg, so the PTLF matches the PGW federation. The format
-and data set are being agreed with Postilion.</p>
+<p>Postilion builds the PTLF to APEX from the scheme file, which is in the transaction currency. PGW’s enrichment file gives Postilion the AED view and the MCP values, so the PTLF matches the PGW federation. To avoid new Postilion development, PGW sends its own file in the layout Postilion already processes for PayGlocal (a partner that runs its own multi-currency flow on Geidea’s CyberSource), with one column added at the end so the existing parser keeps working. Postilion flags every row of PGW’s file as MCP. The data set was agreed with Postilion on 27-Nov-2026. The file is only the vehicle that gets the data into APEX; how APEX tells Geidea MCP apart from PayGlocal is for APEX and Postilion.</p>
+<h2 id="goal-7">Goal</h2>
+<p>Every MCP leg reaches Postilion with its order view, transaction view and rate, matched to the scheme record by PGW order ID, RRN and authorization code.</p>
 <h2 id="story-summary-8">Story summary</h2>
 <table>
 <colgroup>
@@ -1980,24 +1830,295 @@ and data set are being agreed with Postilion.</p>
 <td>S9</td>
 </tr>
 <tr class="even">
+<td>Output</td>
+<td>PGW MCP enrichment file, daily, to Postilion</td>
+</tr>
+<tr class="odd">
+<td>Reads</td>
+<td>Transactions with <code>isMcp</code> = <code>true</code> (S5, S6); merchant settlement currency (PGW Configuration / order model)</td>
+</tr>
+<tr class="even">
+<td>Configuration</td>
+<td>Delimiter, header row, file name, delivery path and time, date format (from P5). Names are for PGW engineering.</td>
+</tr>
+<tr class="odd">
 <td>Depends on</td>
 <td>S5, P5</td>
 </tr>
+<tr class="even">
+<td>Out of scope</td>
+<td>PGW’s existing enrichment file (no change in this story; see P5). Manual Postilion refunds (not allowed for MCP).</td>
+</tr>
 </tbody>
 </table>
-<h2 id="requirements-to-complete-when-p5-is-received">Requirements (to
-complete when P5 is received)</h2>
+<h2 id="requirements-7">Requirements</h2>
+<h3 id="the-file">1. The file</h3>
 <ol type="1">
-<li>One record for each MCP leg (purchase, refund, partial refund) in
-the existing daily enrichment file.</li>
-<li>Data to supply: matching key (PGW order ID, RRN, authorization
-code), order view (<code>mcpBaseAmount</code>,
-<code>mcpBaseCurrency</code>), transaction view (<code>amount</code>,
-<code>currency</code>), <code>mcpRate</code>, MCP flag. Decimals stated
-for each amount.</li>
+<li>A new daily file from PGW to Postilion, separate from PGW’s existing enrichment file. Layout: Postilion’s PayGlocal enrichment layout, columns 1 to 14, plus column 15 at the end.</li>
+<li>Same day cut-off and delivery cycle as PGW’s existing enrichment file, unless Postilion sets otherwise (P5).</li>
+<li>Format details are configuration, set from P5: delimiter, header row, file name, delivery path and time, date format.</li>
+<li>A day with no MCP leg: send the file with no rows, so Postilion can tell “no MCP today” from “file missing” (proposal, to confirm in P5).</li>
 </ol>
+<h3 id="rows">2. Rows</h3>
+<ol type="1">
+<li>One row per approved MCP leg (<code>isMcp</code> = <code>true</code>) in the day: purchase, full refund, each partial refund.</li>
+<li>No row for: transactions paid in AED on an MCP-offered session (<code>isMcp</code> = <code>false</code>), declined or failed legs, non-MCP transactions.</li>
+<li>A purchase voided before clearing: to confirm with Postilion (P5).</li>
+</ol>
+<h3 id="columns">3. Columns</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Column</th>
+<th>Value</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>CYBS_MID</code></td>
+<td>Geidea MID of the transaction. Also for MPGS transactions; the column name is PayGlocal’s.</td>
+<td>As in the existing enrichment file</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>CYBS_Order_ID</code></td>
+<td>PGW order ID</td>
+<td>String</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>Network_Tracking_Id</code></td>
+<td>Empty</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>Payglocal_Order_Id</code></td>
+<td>PGW order ID (same as column 2)</td>
+<td>String</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>RRN</code></td>
+<td>RRN of this leg, from MPGS or CyberSource</td>
+<td>String</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>Auth_Code</code></td>
+<td>Authorization code of this leg, from MPGS or CyberSource</td>
+<td>String</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>Transaction_Date</code></td>
+<td>Date of this leg with MPGS or CyberSource</td>
+<td>Date format from P5</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>Merchant_Initiated_Amount</code></td>
+<td><code>mcpBaseAmount</code> of this leg</td>
+<td>Major units, decimals of column 9 (2 in MVP), <code>.</code> as decimal separator, no sign</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>Merchant_Initiated_Currency</code></td>
+<td><code>mcpBaseCurrency</code> (AED)</td>
+<td>ISO 4217 alpha</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>Processor_Amount</code></td>
+<td><code>amount</code> of this leg (transaction currency)</td>
+<td>Major units, decimals of column 11, no sign</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code>Processor_Currency</code></td>
+<td><code>currency</code> of this leg</td>
+<td>ISO 4217 alpha</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>Settlement Amount</code></td>
+<td>Empty</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><code>Settlement Currency Code</code></td>
+<td>Merchant’s settlement currency, as PGW already sends Postilion for multi-currency transactions</td>
+<td>ISO 4217 alpha</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><code>Exchange_Rate_Applied</code></td>
+<td>Empty</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td><code>Order_Auth_FX_Rate</code></td>
+<td><code>mcpRate</code> of the purchase (order → transaction rate, markup included). Refund rows carry the purchase rate.</td>
+<td>Decimal, 7 decimals as stored (Postilion reads up to 5; to confirm in P5)</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Copy the stored values. Never recalculate an amount or a rate.</li>
+<li>Empty columns (3, 12, 14) are empty, not zero.</li>
+<li>Amounts have no sign. Postilion identifies purchase or refund from the scheme record matched by RRN and authorization code (to confirm in P5).</li>
+</ol>
+<h3 id="example">4. Example</h3>
+<p>Order AED 100.00 paid in GBP 21.37, merchant settled in SAR, refunded AED 60.00 then AED 40.00. Dummy IDs.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Column</th>
+<th>Purchase</th>
+<th>Refund 1</th>
+<th>Refund 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>CYBS_MID</code></td>
+<td>100000001</td>
+<td>100000001</td>
+<td>100000001</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>CYBS_Order_ID</code></td>
+<td>0f3c7a10-0000-4000-8000-000000000001</td>
+<td>same</td>
+<td>same</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>Network_Tracking_Id</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>Payglocal_Order_Id</code></td>
+<td>0f3c7a10-0000-4000-8000-000000000001</td>
+<td>same</td>
+<td>same</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>RRN</code></td>
+<td>633500000001</td>
+<td>633600000002</td>
+<td>633700000003</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>Auth_Code</code></td>
+<td>100001</td>
+<td>100002</td>
+<td>100003</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>Transaction_Date</code></td>
+<td>2026-11-24</td>
+<td>2026-11-25</td>
+<td>2026-11-26</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>Merchant_Initiated_Amount</code></td>
+<td>100.00</td>
+<td>60.00</td>
+<td>40.00</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>Merchant_Initiated_Currency</code></td>
+<td>AED</td>
+<td>AED</td>
+<td>AED</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>Processor_Amount</code></td>
+<td>21.37</td>
+<td>12.82</td>
+<td>8.55</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code>Processor_Currency</code></td>
+<td>GBP</td>
+<td>GBP</td>
+<td>GBP</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>Settlement Amount</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><code>Settlement Currency Code</code></td>
+<td>SAR</td>
+<td>SAR</td>
+<td>SAR</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><code>Exchange_Rate_Applied</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td><code>Order_Auth_FX_Rate</code></td>
+<td>0.2137000</td>
+<td>0.2137000</td>
+<td>0.2137000</td>
+</tr>
+</tbody>
+</table>
+<p>Date shown as YYYY-MM-DD for illustration; the format comes from P5.</p>
 <h2 id="acceptance-criteria-8">Acceptance criteria</h2>
-<p>To be completed when P5 is received.</p>
+<ol type="1">
+<li>The example: three rows on their days, with the values in section 4.</li>
+<li>A payment in AED on an MCP-offered session: no row.</li>
+<li>A declined MCP payment: no row.</li>
+<li>Columns 3, 12 and 14 are empty, not 0.</li>
+<li>Refund rows carry their own RRN, authorization code, date and amounts, and the purchase rate in column 15.</li>
+<li>An MCP purchase on MPGS: column 1 holds its MID.</li>
+<li>Column 13 equals the settlement currency PGW sends Postilion today for the same MID.</li>
+<li>The delimiter changed in configuration: the next file uses it, with no code change.</li>
+<li>Column 15 is the last column; columns 1 to 14 are in the PayGlocal order.</li>
+</ol>
 <h1 id="open-points">Open points</h1>
 <table>
 <colgroup>
@@ -2023,23 +2144,33 @@ for each amount.</li>
 </tr>
 <tr class="even">
 <td>2</td>
-<td>Daily deadline for the rate file before Operations is alerted, and
-row retention period.</td>
+<td>Daily deadline for the rate file before Operations is alerted, and row retention period.</td>
 <td>S2</td>
 <td>Rabbani with Operations</td>
 </tr>
 <tr class="odd">
 <td>3</td>
-<td>Planet: SFTP delivery details, rate validity and currency coverage
-(P3).</td>
+<td>Planet: SFTP delivery details and PGP (P3).</td>
 <td>S2</td>
 <td>Planet – asked 13-Nov</td>
 </tr>
 <tr class="even">
 <td>4</td>
-<td>MaxMind database refresh frequency under the subscription.</td>
+<td>MaxMind time limit of 300 ms: confirm in performance testing from Geidea’s hosting region.</td>
 <td>S3</td>
 <td>PGW engineering</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>APEX field names and <code>settlementAmount</code> / <code>exchangeRate</code> for MCP (P4); meaning of <code>exch_mcp</code>.</td>
+<td>S8</td>
+<td>APEX team – followed up 01-Dec</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Enrichment format details (P5), including rate decimals, empty file, voided purchases, unsigned amounts, and whether MCP legs also stay in PGW’s existing enrichment file.</td>
+<td>S9</td>
+<td>Rabbani with Postilion team</td>
 </tr>
 </tbody>
 </table>

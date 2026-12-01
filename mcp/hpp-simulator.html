@@ -98,6 +98,18 @@ pre.code .k { color: #93C5FD; } pre.code .s { color: var(--code-fg); }
 .gx td:last-child { text-align: right; }
 .gx .pill { display: inline-block; border-radius: 10px; padding: 1px 7px; font-size: 10.5px; background: #eef2f7; color: #40505f; }
 .gx .nest.off { opacity: .45; }
+.gx .dl { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; margin-top: 8px; align-items: stretch; }
+.gx .dl .bx { border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; min-width: 0; }
+.gx .dl .bh { font-size: 11px; color: var(--sub); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.gx .dl input { margin: 6px; border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; font: inherit; font-size: 11.5px; min-width: 0; }
+.gx .dl ul { list-style: none; margin: 0; padding: 4px; height: 168px; overflow-y: auto; }
+.gx .dl li { padding: 4px 6px; border-radius: 5px; font-size: 12px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: none; }
+.gx .dl li small { color: var(--gmuted); margin-left: 4px; }
+.gx .dl li.hl { background: var(--blue-soft); color: var(--blue); font-weight: 600; }
+.gx .dl li.na { color: #b8bec7; cursor: not-allowed; }
+.gx .dl .mv { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.gx .dl .mv button { width: 34px; height: 28px; border: 1px solid var(--line); background: #fff; border-radius: 6px; cursor: pointer; color: var(--blue); font-size: 14px; }
+.gx .dl .mv button:disabled { color: #c4c9d0; cursor: not-allowed; }
 .gx .banner { border-radius: 8px; padding: 8px 12px; font-size: 11.5px; margin-top: 10px; line-height: 1.45; background: var(--blue-soft); color: #1e3a8a; }
 
 /* ---------- HPP (Geidea Design System tokens, Montserrat) ---------- */
@@ -163,7 +175,7 @@ pre.code .k { color: #93C5FD; } pre.code .s { color: var(--code-fg); }
 <p class="lead">Set up the merchant, place the customer somewhere in the world and choose the rate-file state. The HPP on the right reacts as PGW would. Pay to see what PGW stores and what the merchant sees.</p>
 <div class="vp-meta">
 <span class="tag warn">Illustrative</span>
-<span class="tag grey">Reflects solution requirements v3.0 and PGW stories v0.1 (25-Nov-2026)</span>
+<span class="tag grey">Reflects solution requirements v3.1 and PGW stories v0.2 (01-Dec-2026)</span>
 <a href="docs/requirements.html#pgw-pgw-engineering-team">Read the requirement →</a>
 <a href="docs/stories.html#s4-febe-hpp-currency-offer-and-selection">Stories: S4 →</a>
 <a href="docs/stories.html#s5-be-mcp-payment-and-transaction-record">S5 →</a>
@@ -173,9 +185,11 @@ pre.code .k { color: #93C5FD; } pre.code .s { color: var(--code-fg); }
 
 <div class="terms"><b>Terms.</b> <b>Order currency</b>: what the merchant priced in (AED). <b>Transaction currency</b>: what the customer pays in, and what the scheme clears in (APEX calls it <i>cardholder currency</i>). <b>Settlement currency</b>: what the merchant is paid out in; MCP does not change it. <b>Rate</b>: Planet's rate from AED to the transaction currency, markup included.</div>
 
-<div class="newer"><b>Decided after PRD v2 (09-Nov) and now in solution requirements v3.0</b>
+<div class="newer"><b>Decided after PRD v2 (09-Nov) and now in solution requirements v3.1</b>
 <ul>
-<li>Geolocation is MaxMind GeoIP2 (a database held by PGW), not Planet. Planet offers no geolocation (13-Nov).</li>
+<li>Geolocation is MaxMind, not Planet (Planet offers none, 13-Nov). PGW calls the MaxMind GeoIP2 Country <b>web service</b> once per session, 300 ms limit; MaxMind's commercial terms rule out the database (01-Dec).</li>
+<li>Any failed lookup (timeout, error, no country, no credit) means a regular AED payment (01-Dec).</li>
+<li>Currencies are chosen in a <b>dual list</b> of all ISO 4217 currencies; those APEX does not support are shown but cannot be selected (01-Dec).</li>
 <li>Rates come from Planet's daily rate file (template 194). PGW quotes from the <b>Visa section</b>, the higher of the two rates (24-Nov).</li>
 <li>The converted amount is <b>rounded up</b> to the currency's minor unit (24-Nov). Refunds keep the PRD rule: round down, with the last-cent rule on the final refund.</li>
 <li>MCP is offered strictly on location. No proposed currency (UAE, no country, currency not offered, Phase 2) means AED only and no currency selector (25-Nov).</li>
@@ -219,7 +233,7 @@ pre.code .k { color: #93C5FD; } pre.code .s { color: var(--code-fg); }
 <!-- Column 2: customer and rates -->
 <div class="col">
 <section class="card" id="s-geo">
-<header><span class="num">3</span><h2 id="where-the-customer-is">Where the customer is</h2><span class="who">customer IP → MaxMind → country</span></header>
+<header><span class="num">3</span><h2 id="where-the-customer-is">Where the customer is</h2><span class="who">customer IP → MaxMind web service → country</span></header>
 <div class="in">
 <div class="chips" id="geo"></div>
 <div id="geoOut"></div>
@@ -260,7 +274,7 @@ pre.code .k { color: #93C5FD; } pre.code .s { color: var(--code-fg); }
 <div class="in" id="after"><p class="hint">Press Pay on the HPP to see the result.</p></div>
 </section>
 
-<p class="src" style="margin-top:24px">Sources: MCP solution requirements v3.0 section 8.1 and PGW stories S1 to S5, S7 (25-Nov-2026, drafts); Planet rate file template 194 and sample (Project_Feed/MCP/Planet Files); MCP project note, decisions 13-Nov to 24-Nov-2026. All rates, IP addresses and file values on this page are dummy values.</p>
+<p class="src" style="margin-top:24px">Sources: MCP solution requirements v3.1 section 8.1 and PGW stories S1 to S5, S7 (01-Dec-2026, drafts); Planet rate file template 194 and sample (Project_Feed/MCP/Planet Files); MCP project note, decisions 13-Nov to 24-Nov-2026. All rates, IP addresses and file values on this page are dummy values.</p>
 </main>
 <footer class="lab-footer">PGW Feature Lab · MCP · HPP simulator</footer>
 
@@ -277,6 +291,10 @@ const CUR = {
 };
 const MCP_LIST = ['GBP', 'EUR', 'INR', 'USD', 'SAR'];            // backend MCP currency list (2-decimal only in MVP)
 const PHASE2 = ['JPY'];
+// Sample of the ISO 4217 list held in PGW Configuration. sel = isMcpSelectable (APEX-supported, 2 decimals in MVP).
+const ISO = [['AED','UAE Dirham'],['AUD','Australian Dollar'],['BHD','Bahraini Dinar'],['CAD','Canadian Dollar'],['CHF','Swiss Franc'],['CNY','Yuan Renminbi'],['EGP','Egyptian Pound'],['EUR','Euro'],['GBP','Pound Sterling'],['INR','Indian Rupee'],['JPY','Yen'],['KWD','Kuwaiti Dinar'],['OMR','Rial Omani'],['QAR','Qatari Rial'],['RUB','Russian Ruble'],['SAR','Saudi Riyal'],['SGD','Singapore Dollar'],['USD','US Dollar']]
+  .map(([c, n]) => ({ c, n, sel: MCP_LIST.includes(c) }));
+let HL = { l: new Set(), r: new Set() }, Q = '';
 const COUNTRIES = [
   { c: 'GB', n: 'United Kingdom', cur: 'GBP', ip: '81.2.69.142' },
   { c: 'FR', n: 'France', cur: 'EUR', ip: '90.84.1.20' },
@@ -286,7 +304,8 @@ const COUNTRIES = [
   { c: 'SA', n: 'Saudi Arabia', cur: 'SAR', ip: '37.224.5.9' },
   { c: 'AE', n: 'United Arab Emirates', cur: 'AED', ip: '94.200.3.17' },
   { c: 'JP', n: 'Japan', cur: 'JPY', ip: '126.10.4.2' },
-  { c: '--', n: 'No country found', cur: null, ip: '10.4.2.1' }
+  { c: '--', n: 'No country found', cur: null, ip: '203.0.113.9', res: 'NO_COUNTRY' },
+  { c: 'TO', n: 'MaxMind lookup fails', cur: null, ip: '81.2.69.160', res: 'TIMEOUT' }
 ];
 // rate = AED -> target, markup included, 7 decimals (as in Planet's sample)
 const FILES = {
@@ -350,18 +369,19 @@ function derive() {
   else push(4, 'A valid rate file is cached', 'pass', S.rf === 'today' ? 'File ' + file.date + ' v01, valid to 25-Nov 23:59 UTC' : "Today's file not received. Yesterday's file " + file.date + ' is used until it expires (24-Nov 23:59 UTC)');
   // 5
   let proposed = null;
-  if (stop) push(5, 'MaxMind returns a country for the customer IP', 'na');
-  else if (!ctry.cur) { push(5, 'MaxMind returns a country for the customer IP', 'stop', 'No country. The order is processed as a regular AED transaction. MCP_offered = N.'); stop = 'geo'; }
-  else push(5, 'MaxMind returns a country for the customer IP', 'pass', ctry.ip + ' → ' + ctry.c);
+  const T5 = 'MaxMind web service returns a country for the customer IP';
+  if (stop) push(5, T5, 'na', 'MaxMind is not called: each lookup is charged, so PGW calls it only after checks 1 to 4 pass (S3).');
+  else if (!ctry.cur) { push(5, T5, 'stop', (ctry.res === 'TIMEOUT' ? 'No answer within 300 ms (the same applies to an error or no lookup credit left). ' : 'MaxMind returns no country for this IP. ') + 'The payment continues as a regular AED payment. MCP_offered = N.'); stop = 'geo'; }
+  else push(5, T5, 'pass', 'GET /country/' + ctry.ip + ' → country.iso_code ' + ctry.c);
   // 6
   if (stop) push(6, 'Country maps to an active MCP currency', 'na');
   else if (ctry.cur === 'AED') { push(6, 'Country maps to an active MCP currency', 'stop', 'AE maps to AED, the order currency. Nothing to convert, so MCP is not offered.'); stop = 'home'; }
   else if (PHASE2.includes(ctry.cur)) { push(6, 'Country maps to an active MCP currency', 'stop', ctry.c + ' → ' + ctry.cur + ' is inactive: 0 and 3-decimal currencies are Phase 2 (PRD v2 5.3).'); stop = 'p2'; }
   else push(6, 'Country maps to an active MCP currency', 'pass', ctry.c + ' → ' + ctry.cur);
   // 7
-  if (stop) push(7, 'Currency is on for this merchant', 'na');
-  else if (!S.cur[ctry.cur]) { push(7, 'Currency is on for this merchant', 'stop', ctry.cur + ' is off in the merchant currency list.'); stop = 'curoff'; }
-  else push(7, 'Currency is on for this merchant', 'pass');
+  if (stop) push(7, 'Currency is selected for this merchant', 'na');
+  else if (!S.cur[ctry.cur]) { push(7, 'Currency is selected for this merchant', 'stop', ctry.cur + ' is not in the merchant\'s selected currencies.'); stop = 'curoff'; }
+  else push(7, 'Currency is selected for this merchant', 'pass');
   // 8
   if (stop) push(8, 'Rate AED → currency is in the file (Visa section)', 'na');
   else if (!file.visa[ctry.cur]) { push(8, 'Rate AED → currency is in the file (Visa section)', 'stop', 'No rate for this pair.'); stop = 'norate'; }
@@ -390,15 +410,34 @@ function renderCfg() {
   let h = '<div class="tabs"><span class="tab">General</span><span class="tab">Payment Methods</span><span class="tab">Gateway Settings</span><span class="tab on">Multi-currency pricing</span><span class="tab">Webhooks</span></div>';
   h += '<div class="trow"><div><div class="h">Dynamic multi-currency pricing</div><div class="d">Offer the customer a price in their own currency on HPP, based on their location. The merchant keeps pricing, reporting and settlement in the order currency.</div></div>';
   h += '<div class="tstate"><span>' + (S.mcp ? 'Enabled' : 'Disabled') + '</span><button class="tg' + (S.mcp ? ' on' : '') + '" id="tgMcp" role="switch" aria-checked="' + S.mcp + '" aria-label="Dynamic multi-currency pricing"></button></div></div>';
-  h += '<div class="nest' + (S.mcp ? '' : ' off') + '"><div class="h">Currencies offered</div><div class="d">From the MCP currency list (APEX-supported and present in Planet\'s rate file).</div>';
-  h += '<table><thead><tr><th>Currency</th><th>Decimals</th><th>Offered</th></tr></thead><tbody>';
-  MCP_LIST.forEach(c => { h += '<tr><td>' + c + '</td><td>' + CUR[c].mu + '</td><td><button class="tg' + (S.cur[c] ? ' on' : '') + '" data-cur="' + c + '" role="switch" aria-checked="' + S.cur[c] + '" aria-label="Offer ' + c + '"' + (S.mcp ? '' : ' disabled') + '></button></td></tr>'; });
-  PHASE2.forEach(c => { h += '<tr><td>' + c + ' <span class="pill">Phase 2</span></td><td>' + CUR[c].mu + '</td><td><button class="tg" disabled aria-label="' + c + ' not available"></button></td></tr>'; });
-  h += '</tbody></table></div>';
+  const dis = S.mcp ? '' : ' disabled';
+  const left = ISO.filter(x => !S.cur[x.c] && (!Q || (x.c + ' ' + x.n).toLowerCase().includes(Q.toLowerCase())));
+  const right = ISO.filter(x => S.cur[x.c]);
+  const li = (x, side) => '<li data-side="' + side + '" data-c="' + x.c + '" class="' + (HL[side].has(x.c) ? 'hl' : '') + (x.sel ? '' : ' na') + '"' + (x.sel ? '' : ' title="Not available for MCP yet"') + '>' + x.c + '<small>' + esc(x.n) + '</small></li>';
+  h += '<div class="nest' + (S.mcp ? '' : ' off') + '"><div class="h">Currencies offered</div><div class="d">All ISO 4217 currencies (sample shown). Greyed-out currencies are not supported by APEX yet and cannot be selected.</div>';
+  h += '<div class="dl"><div class="bx"><div class="bh">Available currencies</div><input id="dlQ" type="search" placeholder="Search code or name" value="' + esc(Q) + '"' + dis + '><ul id="dlL">' + left.map(x => li(x, 'l')).join('') + '</ul></div>';
+  const can = { add: S.mcp && [...HL.l].length > 0, all: S.mcp && left.some(x => x.sel), rem: S.mcp && [...HL.r].length > 0, none: S.mcp && right.length > 0 };
+  h += '<div class="mv"><button data-mv="add" title="Add selected" aria-label="Add selected"' + (can.add ? '' : ' disabled') + '>&rsaquo;</button><button data-mv="all" title="Add all" aria-label="Add all"' + (can.all ? '' : ' disabled') + '>&raquo;</button><button data-mv="rem" title="Remove selected" aria-label="Remove selected"' + (can.rem ? '' : ' disabled') + '>&lsaquo;</button><button data-mv="none" title="Remove all" aria-label="Remove all"' + (can.none ? '' : ' disabled') + '>&laquo;</button></div>';
+  h += '<div class="bx"><div class="bh">Selected currencies (' + right.length + ')</div><ul id="dlR">' + right.map(x => li(x, 'r')).join('') + '</ul></div></div>';
+  if (S.mcp && right.length === 0) h += '<div class="d" style="color:#b42318;margin-top:6px">Select at least one currency.</div>';
+  h += '</div>';
   h += '<div class="banner">No markup is set here. Markup is held at Planet and is already in the rates.</div>';
   $('gx').innerHTML = h;
   $('tgMcp').onclick = () => { S.mcp = !S.mcp; S.paid = null; render(); };
-  $('gx').querySelectorAll('[data-cur]').forEach(b => b.onclick = () => { const c = b.dataset.cur; S.cur[c] = !S.cur[c]; S.paid = null; render(); });
+  const moveTo = (codes, on) => { codes.forEach(c => { if (on && !ISO.find(x => x.c === c).sel) return; if (on) S.cur[c] = true; else delete S.cur[c]; }); HL = { l: new Set(), r: new Set() }; S.sel = null; S.paid = null; render(); };
+  $('gx').querySelectorAll('li[data-c]').forEach(li => {
+    const side = li.dataset.side, c = li.dataset.c;
+    li.onclick = () => { if (!S.mcp || li.classList.contains('na')) return; HL[side].has(c) ? HL[side].delete(c) : HL[side].add(c); renderCfg(); };
+    li.ondblclick = () => { if (!S.mcp || li.classList.contains('na')) return; moveTo([c], side === 'l'); };
+  });
+  $('gx').querySelectorAll('[data-mv]').forEach(b => b.onclick = () => {
+    const k = b.dataset.mv;
+    if (k === 'add') moveTo([...HL.l], true);
+    else if (k === 'rem') moveTo([...HL.r], false);
+    else if (k === 'all') moveTo(ISO.filter(x => !S.cur[x.c] && x.sel && (!Q || (x.c + ' ' + x.n).toLowerCase().includes(Q.toLowerCase()))).map(x => x.c), true);
+    else moveTo(Object.keys(S.cur), false);
+  });
+  const q = $('dlQ'); q.oninput = () => { Q = q.value; renderCfg(); const n = $('dlQ'); n.focus(); n.setSelectionRange(Q.length, Q.length); };
 }
 
 /* ---------- Render: controls ---------- */
@@ -410,8 +449,8 @@ function renderControls(d) {
   $('geo').innerHTML = COUNTRIES.map(x => '<button class="chip" data-geo="' + x.c + '" aria-pressed="' + (S.geo === x.c) + '">' + esc(x.n) + (x.cur ? '<small>' + x.cur + '</small>' : '') + '</button>').join('');
   $('geo').querySelectorAll('[data-geo]').forEach(b => b.onclick = () => { S.geo = b.dataset.geo; S.sel = null; S.paid = null; render(); });
   const c = d.ctry;
-  $('geoOut').innerHTML = '<dl class="kv" style="margin-top:14px"><dt>Customer IP</dt><dd>' + c.ip + ' <span class="st grey">dummy</span></dd><dt>MaxMind result</dt><dd>' + (c.cur ? c.c : 'no country') + '</dd><dt>Mapped currency</dt><dd>' + (c.cur ? c.cur + (PHASE2.includes(c.cur) ? ' (inactive, Phase 2)' : '') : '—') + '</dd></dl>' +
-    '<p class="hint">PGW looks up the IP in the MaxMind GeoIP2 database it holds (no call out during the session), then maps the country to a currency using its own country-to-currency table.</p>' +
+  $('geoOut').innerHTML = '<dl class="kv" style="margin-top:14px"><dt>Customer IP</dt><dd>' + c.ip + ' <span class="st grey">dummy</span></dd><dt>MaxMind call</dt><dd>' + (d.steps[4] && d.steps[4].res === 'na' ? 'Not called (an earlier check stopped MCP)' : 'GET /geoip/v2.1/country/' + c.ip) + '</dd><dt>mcpGeoResult</dt><dd>' + (d.steps[4] && d.steps[4].res === 'na' ? 'NOT_CALLED' : (c.res || 'FOUND')) + '</dd><dt>Country</dt><dd>' + (c.cur ? c.c : '—') + '</dd><dt>Mapped currency</dt><dd>' + (c.cur ? c.cur + (PHASE2.includes(c.cur) ? ' (inactive, Phase 2)' : '') : '—') + '</dd></dl>' +
+    '<p class="hint">PGW calls the MaxMind GeoIP2 Country web service once per session, with a 300 ms limit, and only after checks 1 to 4 pass (each lookup is charged). It maps the country to a currency with its own country-to-currency table. A timeout, an error or no country means a regular AED payment (S3).</p>' +
     (c.c === 'AE' ? '<div class="info">A customer in the UAE maps to AED, the order currency. MCP is not offered: AED only, no selector (25-Nov).</div>' : '');
   $('rfs').innerHTML = RFS.map(x => '<button class="chip" data-rf="' + x.k + '" aria-pressed="' + (S.rf === x.k) + '">' + x.t + '</button>').join('');
   $('rfs').querySelectorAll('[data-rf]').forEach(b => b.onclick = () => { S.rf = b.dataset.rf; S.paid = null; render(); });
@@ -557,7 +596,8 @@ const TRY = {
   'us': { t: 'US: USD', s: { geo: 'US' } },
   'uae': { t: 'Customer in the UAE', s: { geo: 'AE' } },
   'geo-miss': { t: 'No country found', s: { geo: '--' } },
-  'cur-off': { t: 'INR off for merchant', s: { geo: 'IN', cur: { GBP: true, EUR: true, INR: false, USD: true, SAR: true } } },
+  'cur-off': { t: 'INR not selected by merchant', s: { geo: 'IN', cur: { GBP: true, EUR: true, USD: true, SAR: true } } },
+  'geo-fail': { t: 'MaxMind lookup fails', s: { geo: 'TO' } },
   'jp': { t: 'Japan (Phase 2)', s: { geo: 'JP' } },
   'mcp-off': { t: 'MCP off', s: { mcp: false } },
   'order-usd': { t: 'Order in USD', s: { ocur: 'USD' } },
@@ -577,7 +617,7 @@ function renderTries() {
 function applyHash() {
   const m = location.hash.match(/try=([\w-]+)/);
   if (m && TRY[m[1]]) {
-    S = JSON.parse(JSON.stringify(DEF)); Object.assign(S, JSON.parse(JSON.stringify(TRY[m[1]].s)));
+    S = JSON.parse(JSON.stringify(DEF)); Object.assign(S, JSON.parse(JSON.stringify(TRY[m[1]].s))); HL = { l: new Set(), r: new Set() }; Q = '';
     render(); if (TRY[m[1]].pay) pay();
   } else render();
   renderTries();

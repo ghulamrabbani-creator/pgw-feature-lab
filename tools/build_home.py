@@ -40,13 +40,14 @@ SECTIONS = [
         {
             "name": "MCP", "href": "mcp/", "meta": "Multi-currency pricing",
             "line": "The customer pays on HPP in their own currency; the merchant stays in AED.",
-            "systems": ["PGW", "HPP", "MA", "APEX", "Planet"],
-            "docs": [("Solution requirements", "v3.0", "mcp/docs/requirements.html"),
-                     ("PGW dev stories", "v0.1", "mcp/docs/stories.html")],
+            "systems": ["PGW", "HPP", "MaxMind", "APEX", "Postilion", "Planet"],
+            "docs": [("Solution requirements", "v3.1", "mcp/docs/requirements.html"),
+                     ("PGW dev stories", "v0.2", "mcp/docs/stories.html")],
             "pages": [("End-to-end view", "mcp/end-to-end.html"),
                       ("HPP simulator", "mcp/hpp-simulator.html"),
                       ("Calculator", "mcp/calculator.html"),
-                      ("Order model", "mcp/order-model.html")],
+                      ("Order model", "mcp/order-model.html"),
+                      ("Federation and enrichment", "mcp/federation-enrichment.html")],
             "note": "Planned: Rate file lifecycle, What can go wrong. Parked: Federation and enrichment.",
         },
         {
