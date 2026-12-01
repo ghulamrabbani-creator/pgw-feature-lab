@@ -189,7 +189,7 @@ pre.code .k { color: #93C5FD; } pre.code .s { color: var(--code-fg); }
 <ul>
 <li>Geolocation is MaxMind, not Planet (Planet offers none, 13-Nov). PGW calls the MaxMind GeoIP2 Country <b>web service</b> once per session, 300 ms limit; MaxMind's commercial terms rule out the database (01-Dec).</li>
 <li>Any failed lookup (timeout, error, no country, no credit) means a regular AED payment (01-Dec).</li>
-<li>Currencies are chosen in a <b>dual list</b> of all ISO 4217 currencies; those APEX does not support are shown but cannot be selected (01-Dec).</li>
+<li>Currencies are chosen in a <b>dual list</b> of all ISO 4217 currencies. Which ones a merchant gets is controlled operationally: the PGW integration team selects only those agreed for MCP (01-Dec).</li>
 <li>Rates come from Planet's daily rate file (template 194). PGW quotes from the <b>Visa section</b>, the higher of the two rates (24-Nov).</li>
 <li>The converted amount is <b>rounded up</b> to the currency's minor unit (24-Nov). Refunds keep the PRD rule: round down, with the last-cent rule on the final refund.</li>
 <li>MCP is offered strictly on location. No proposed currency (UAE, no country, currency not offered, Phase 2) means AED only and no currency selector (25-Nov).</li>
@@ -291,9 +291,9 @@ const CUR = {
 };
 const MCP_LIST = ['GBP', 'EUR', 'INR', 'USD', 'SAR'];            // backend MCP currency list (2-decimal only in MVP)
 const PHASE2 = ['JPY'];
-// Sample of the ISO 4217 list held in PGW Configuration. sel = isMcpSelectable (APEX-supported, 2 decimals in MVP).
+// Sample of the ISO 4217 list held in PGW Configuration. All shown and selectable; which currencies a merchant gets is controlled operationally (P6).
 const ISO = [['AED','UAE Dirham'],['AUD','Australian Dollar'],['BHD','Bahraini Dinar'],['CAD','Canadian Dollar'],['CHF','Swiss Franc'],['CNY','Yuan Renminbi'],['EGP','Egyptian Pound'],['EUR','Euro'],['GBP','Pound Sterling'],['INR','Indian Rupee'],['JPY','Yen'],['KWD','Kuwaiti Dinar'],['OMR','Rial Omani'],['QAR','Qatari Rial'],['RUB','Russian Ruble'],['SAR','Saudi Riyal'],['SGD','Singapore Dollar'],['USD','US Dollar']]
-  .map(([c, n]) => ({ c, n, sel: MCP_LIST.includes(c) }));
+  .map(([c, n]) => ({ c, n, sel: true }));
 let HL = { l: new Set(), r: new Set() }, Q = '';
 const COUNTRIES = [
   { c: 'GB', n: 'United Kingdom', cur: 'GBP', ip: '81.2.69.142' },
@@ -414,7 +414,7 @@ function renderCfg() {
   const left = ISO.filter(x => !S.cur[x.c] && (!Q || (x.c + ' ' + x.n).toLowerCase().includes(Q.toLowerCase())));
   const right = ISO.filter(x => S.cur[x.c]);
   const li = (x, side) => '<li data-side="' + side + '" data-c="' + x.c + '" class="' + (HL[side].has(x.c) ? 'hl' : '') + (x.sel ? '' : ' na') + '"' + (x.sel ? '' : ' title="Not available for MCP yet"') + '>' + x.c + '<small>' + esc(x.n) + '</small></li>';
-  h += '<div class="nest' + (S.mcp ? '' : ' off') + '"><div class="h">Currencies offered</div><div class="d">All ISO 4217 currencies (sample shown). Greyed-out currencies are not supported by APEX yet and cannot be selected.</div>';
+  h += '<div class="nest' + (S.mcp ? '' : ' off') + '"><div class="h">Currencies offered</div><div class="d">All ISO 4217 currencies (sample shown). The PGW integration team selects only the currencies agreed for MCP. A selected currency with no rate in Planet\'s file is not offered on HPP.</div>';
   h += '<div class="dl"><div class="bx"><div class="bh">Available currencies</div><input id="dlQ" type="search" placeholder="Search code or name" value="' + esc(Q) + '"' + dis + '><ul id="dlL">' + left.map(x => li(x, 'l')).join('') + '</ul></div>';
   const can = { add: S.mcp && [...HL.l].length > 0, all: S.mcp && left.some(x => x.sel), rem: S.mcp && [...HL.r].length > 0, none: S.mcp && right.length > 0 };
   h += '<div class="mv"><button data-mv="add" title="Add selected" aria-label="Add selected"' + (can.add ? '' : ' disabled') + '>&rsaquo;</button><button data-mv="all" title="Add all" aria-label="Add all"' + (can.all ? '' : ' disabled') + '>&raquo;</button><button data-mv="rem" title="Remove selected" aria-label="Remove selected"' + (can.rem ? '' : ' disabled') + '>&lsaquo;</button><button data-mv="none" title="Remove all" aria-label="Remove all"' + (can.none ? '' : ' disabled') + '>&laquo;</button></div>';

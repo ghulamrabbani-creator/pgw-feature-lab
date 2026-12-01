@@ -78,7 +78,7 @@
 <p>Version 0.2 draft · 01-Dec-2026 · Prepared by Ghulam Rabbani (Product)<br />
 Team: PGW engineering<br />
 Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
-<p>Changes from 0.1: S1 currency selection is a dual list of all ISO 4217 currencies; currencies APEX does not support are shown but cannot be selected. S3 is now a MaxMind web service lookup, one per HPP session, replacing the downloaded database; the country lookup moves from S4 to S3. S9 written from the enrichment mapping agreed with Postilion. S8 lists what is known so far. P2, P4, P5 and the open points updated.</p>
+<p>Changes from 0.1: S1 currency selection is a dual list of all ISO 4217 currencies; which currencies a merchant gets is controlled operationally (no system flag). S3 is now a MaxMind web service lookup, one per HPP session, replacing the downloaded database; the country lookup moves from S4 to S3. S9 written in Postilion’s PayGlocal file layout (13 columns) plus one column. S8 lists what is known so far. P2, P4, P5 and the open points updated.</p>
 <p>These stories are the requirement. Each story can be read alone. A story refers to another story only for work that must be built first.</p>
 <h1 id="story-map">Story map</h1>
 <table>
@@ -102,7 +102,7 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 <tr class="odd">
 <td>S1</td>
 <td>FE/BE – MCP configuration</td>
-<td>MCP toggle and a dual list to choose the currencies per MID in PGW Configuration. System lists: ISO 4217 currency list (with the MCP selectable flag), country-to-currency map, MCP order currencies.</td>
+<td>MCP toggle and a dual list to choose the currencies per MID in PGW Configuration. System lists: ISO 4217 currency list, country-to-currency map, MCP order currencies.</td>
 <td>—</td>
 <td>Written (dual list in v0.2)</td>
 </tr>
@@ -158,9 +158,9 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 <tr class="odd">
 <td>S9</td>
 <td>BE – Enrichment file to Postilion</td>
-<td>PGW’s MCP enrichment file in Postilion’s PayGlocal layout plus one column.</td>
+<td>PGW’s MCP enrichment file <code>Geidea_MCP_DDMMYYYY</code> in Postilion’s PayGlocal layout plus one column.</td>
 <td>S5, P5</td>
-<td>Written. Format details from P5 set as configuration.</td>
+<td>Written. Delivery and remaining details from P5.</td>
 </tr>
 </tbody>
 </table>
@@ -208,13 +208,13 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 </tr>
 <tr class="odd">
 <td>P5</td>
-<td>Enrichment file format details: delimiter, header row, file name, delivery path and time, date format, rate decimals (7 or 5), empty file on a day with no MCP leg, voided purchases, and whether MCP legs also stay in PGW’s existing enrichment file. Data set agreed 27-Nov.</td>
+<td>Enrichment file, remaining details: delivery path and time, file extension, rate decimals (7 or 5), empty file on a day with no MCP leg, voided purchases, whether MCP legs also stay in PGW’s existing enrichment file, and where Postilion takes the merchant’s settlement currency from (the layout has no column for it). Layout, header, delimiter and date format known from Postilion’s PayGlocal file.</td>
 <td>S9 (go-live)</td>
 <td>Ghulam Rabbani with the Postilion team</td>
 </tr>
 <tr class="even">
 <td>P6</td>
-<td>MCP currencies for production: latest APEX-supported list, agreed with Business and Commercial; the PGW team marks them selectable (S1).</td>
+<td>MCP currencies for production: latest APEX-supported list, agreed with Business, Commercial and Planet. The PGW integration team selects only these currencies when it sets up a merchant (S1). Operational control: no system flag.</td>
 <td>S1 (go-live)</td>
 <td>Ghulam Rabbani</td>
 </tr>
@@ -237,11 +237,11 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 <h2 id="background">Background</h2>
 <p>The PGW integration team sets merchant settings in PGW Configuration. The settings are stored on the MID’s PAYMENT_GATEWAY product instance, in its <code>data</code> object. The screen saves with the existing product instance update (<code>PATCH /product/api/v1/productInstance/{productInstanceId}</code>, JSON-Patch <code>replace</code> on <code>data/&lt;key&gt;</code>). Live and Test instances are separate.</p>
 <p>The Gateway Settings tab already has <code>ENABLE_MULTI_CURRENCY</code> (<code>isMulticurrencyEnabled</code>, <code>currencies</code>). That setting lets a merchant create orders in other currencies. MCP is a different setting: it lets the customer pay in another currency. The two must stay separate.</p>
-<p>PGW Configuration holds the full ISO 4217 currency list. A currency can be chosen for MCP only when APEX supports it. Other currencies are shown but cannot be chosen. When APEX adds a currency, the PGW team makes it selectable; no code change.</p>
+<p>PGW Configuration holds the full ISO 4217 currency list, and the screen shows all of it. Which currencies a merchant gets is controlled operationally: the PGW integration team selects only the currencies agreed for MCP (P6). No system flag marks supported currencies, so nothing needs updating when APEX supports a new currency.</p>
 <h2 id="goal">Goal</h2>
 <ol type="1">
 <li>The PGW integration team can turn MCP on for a MID and choose the currencies the merchant offers, in a dual list.</li>
-<li>PGW holds three system lists that MCP reads: the ISO 4217 currency list with the MCP selectable flag, the country-to-currency map and the MCP order currencies.</li>
+<li>PGW holds three system lists that MCP reads: the ISO 4217 currency list, the country-to-currency map and the MCP order currencies.</li>
 </ol>
 <h2 id="story-summary">Story summary</h2>
 <table>
@@ -314,7 +314,7 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 <td><code>dynamicMcpCurrencies</code></td>
 <td>Array of String</td>
 <td><code>[]</code></td>
-<td>ISO 4217 alpha codes, each selectable for MCP (section 2)</td>
+<td>ISO 4217 alpha codes from the ISO 4217 list (section 2)</td>
 </tr>
 </tbody>
 </table>
@@ -340,8 +340,8 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 <tbody>
 <tr class="odd">
 <td>ISO 4217 currency list</td>
-<td>Every ISO 4217 currency: alpha code, numeric code, name, decimals, <code>isMcpSelectable</code> (Boolean)</td>
-<td>All current ISO 4217 currencies. <code>isMcpSelectable</code> = <code>true</code> only for currencies APEX supports and, in MVP, with 2 decimals. For build and test: GBP, EUR, INR, USD, SAR. Production: P6. If PGW Configuration already holds an ISO 4217 list, reuse it and add the flag.</td>
+<td>Every ISO 4217 currency: alpha code, numeric code, name, decimals</td>
+<td>All current ISO 4217 currencies. If PGW Configuration already holds an ISO 4217 list, reuse it.</td>
 </tr>
 <tr class="even">
 <td>Country-to-currency map</td>
@@ -355,7 +355,7 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 </tr>
 </tbody>
 </table>
-<p>The PGW integration team changes <code>isMcpSelectable</code> on Product’s request (P6), when APEX supports the currency. Planet’s rate file carries every pair agreed between Geidea and Planet.</p>
+<p><strong>Operational rule (P6).</strong> The PGW integration team selects only currencies agreed for MCP: supported by APEX, carried in Planet’s rate file and, in MVP, with 2 decimals. For build and test: GBP, EUR, INR, USD, SAR. A selected currency with no valid rate in Planet’s file is not offered on HPP (S4 check 1.8).</p>
 <h3 id="screen">3. Screen</h3>
 <ol type="1">
 <li>Add the section <em>Dynamic multi-currency pricing</em> in PGW Configuration (tab position: PGW engineering, next to Gateway Settings).</li>
@@ -380,7 +380,7 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 </tr>
 <tr class="even">
 <td>Left box <em>Available currencies</em></td>
-<td>Every currency in the ISO 4217 list that is not selected, sorted by code, shown as code and name (“GBP – Pound Sterling”). A currency with <code>isMcpSelectable</code> = <code>false</code> is shown greyed out and cannot be highlighted or moved. Hover text: “Not available for MCP yet”.</td>
+<td>Every currency in the ISO 4217 list that is not selected, sorted by code, shown as code and name (“GBP – Pound Sterling”).</td>
 </tr>
 <tr class="odd">
 <td>Right box <em>Selected currencies</em></td>
@@ -392,7 +392,7 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 </tr>
 <tr class="odd">
 <td><em>Add all</em> (»)</td>
-<td>Moves every selectable currency shown in the left box (after the search filter) to the right.</td>
+<td>Moves every currency shown in the left box (after the search filter) to the right.</td>
 </tr>
 <tr class="even">
 <td><em>Remove selected</em> (‹)</td>
@@ -406,7 +406,6 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 </table>
 <ol start="4" type="1">
 <li>Click highlights one currency; Ctrl-click and Shift-click highlight several. Double-click moves one currency to the other box. A button is disabled when it has nothing to move.</li>
-<li>A currency in the right box that is no longer selectable (its flag was turned off after it was saved) stays in the right box, marked “No longer available for MCP”. HPP does not offer it (S4 check 1.7). The save is rejected until it is removed (check 4.2).</li>
 <li>When MCP is off, the search box, both boxes and the buttons are disabled. The selected currencies stay stored.</li>
 <li>A note under the dual list: “No markup is set here. Markup is held at Planet and is included in the rates.”</li>
 <li><em>Discard Changes</em> and <em>Save changes</em> work as on the other tabs.</li>
@@ -433,8 +432,8 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 </tr>
 <tr class="even">
 <td>4.2</td>
-<td>Each selected currency is in the ISO 4217 list with <code>isMcpSelectable</code> = <code>true</code>.</td>
-<td>{code} is not available for MCP.</td>
+<td>Each selected currency is in the ISO 4217 list.</td>
+<td>{code} is not a valid currency.</td>
 </tr>
 </tbody>
 </table>
@@ -470,13 +469,13 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 <li>New MID: MCP off, right box empty.</li>
 <li>Turn MCP on, save with an empty right box: message 4.1.</li>
 <li>Type “pound” in the search box: the left box shows only currencies whose code or name contains “pound”.</li>
-<li>JPY is shown greyed out. It cannot be highlighted, double-clicked across or moved by <em>Add all</em>.</li>
+<li>Every ISO 4217 currency can be highlighted and moved; none is greyed out.</li>
 <li>Add GBP and EUR, save, reload: the right box shows EUR and GBP; the left box does not show them.</li>
-<li><em>Add all</em> with no search text moves every selectable currency; <em>Remove all</em> returns the screen to its starting state.</li>
+<li><em>Add all</em> with no search text moves every currency; <em>Remove all</em> returns the screen to its starting state.</li>
 <li>Turn MCP off, save, reload: MCP off, EUR and GBP still in the right box and disabled.</li>
 <li>Change on Test: Live does not change.</li>
-<li>Set INR to not selectable while a MID has INR: the MID shows INR marked “No longer available for MCP”; HPP does not offer INR; a save is rejected with 4.2 until INR is removed.</li>
-<li>A save through the API with JPY (bypassing the screen): rejected with 4.2.</li>
+<li>A MID with AUD selected, and no AUD rate in Planet’s file: HPP does not offer AUD (S4).</li>
+<li>A save through the API with <code>XYZ</code> (bypassing the screen): rejected with 4.2.</li>
 </ol>
 <h1 id="s2-be-planet-rate-file-fetch-parse-and-store">S2 — BE – Planet rate file: fetch, parse and store</h1>
 <div class="visual-links" data-auto><a class="visual-link" href="../hpp-simulator.html#try=rate-yday"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Simulator: yesterday's rates</a><a class="visual-link" href="../hpp-simulator.html#try=rate-none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Simulator: no valid file</a><a class="visual-link" href="../end-to-end.html#loc=gb&rf=none&pay=aed&m=card&r=none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>End-to-end: no valid file</a></div>
@@ -1150,7 +1149,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 </tr>
 <tr class="odd">
 <td>1.7</td>
-<td>The currency is in <code>dynamicMcpCurrencies</code> of the MID and is still selectable (<code>isMcpSelectable</code> = <code>true</code>).</td>
+<td>The currency is in <code>dynamicMcpCurrencies</code> of the MID.</td>
 <td>S1</td>
 </tr>
 <tr class="even">
@@ -1169,7 +1168,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <p><strong>MCP suspended</strong> 1. When <code>mcp_rate</code> has no <code>VISA</code> row valid now, MCP is suspended for all merchants. Every HPP shows AED only. 2. Alert Operations when MCP becomes suspended and when it resumes.</p>
 <h3 id="quotes-fixed-for-the-session">3. Quotes (fixed for the session)</h3>
 <div class="visual-links" data-auto><a class="visual-link" href="../calculator.html#try=round-up"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Calculator: rounding up</a></div>
-<p>When MCP is offered, build one quote for each currency in <code>dynamicMcpCurrencies</code> that is still selectable and has a rate (section 2), at the time HPP first loads:</p>
+<p>When MCP is offered, build one quote for each currency in <code>dynamicMcpCurrencies</code> that has a rate (section 2), at the time HPP first loads:</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -1340,7 +1339,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <li>A new rate file loads while the page is open, then the customer reloads: the amount does not change.</li>
 <li>Two valid rate files: the quote uses the later file.</li>
 <li>No <code>VISA</code> rate valid now: MCP suspended, AED only, Operations alerted.</li>
-<li>GBP in the MID’s list but no longer selectable (S1): GBP is not offered.</li>
+<li>AUD selected by the MID but no AUD rate in the file: AUD is not in the selector.</li>
 <li>A tampered submit with GBP 20.00: rejected (5.2).</li>
 <li>Pay-by-Link opened from the UK: same behaviour as 1.</li>
 </ol>
@@ -1810,6 +1809,9 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <div class="visual-links" data-auto><a class="visual-link" href="../federation-enrichment.html#enrichment-file"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Federation and enrichment: the three rows</a><a class="visual-link" href="../end-to-end.html#loc=gb&rf=ok&pay=gbp&m=card&r=partial"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>End-to-end: enrichment record</a></div>
 <h2 id="background-8">Background</h2>
 <p>Postilion builds the PTLF to APEX from the scheme file, which is in the transaction currency. PGW’s enrichment file gives Postilion the AED view and the MCP values, so the PTLF matches the PGW federation. To avoid new Postilion development, PGW sends its own file in the layout Postilion already processes for PayGlocal (a partner that runs its own multi-currency flow on Geidea’s CyberSource), with one column added at the end so the existing parser keeps working. Postilion flags every row of PGW’s file as MCP. The data set was agreed with Postilion on 27-Nov-2026. The file is only the vehicle that gets the data into APEX; how APEX tells Geidea MCP apart from PayGlocal is for APEX and Postilion.</p>
+<p>Postilion’s PayGlocal file today (header and one sample row, as shared by Postilion; file name <code>Payglocal_Staging_Credit_File_DDMMYYYY</code>):</p>
+<pre><code>CYBS_MID,CYBS_Order_ID,Network_Tracking_Id,Payglocal_Order_Id,RRN,Auth_Code,Transaction_Date,Merchant_Initiated_Amount,Merchant_Initiated_Currency,Processor_Amount,Processor_Currency,AED_Equivalent_Amount,Exchange_Rate_Applied (Processing currency to AED)
+10020810201,7930060152716399406032,346299332179961,gl_o-a5085847dfb13bdabapx0LAX2,629909001865,00128I,22-10-2026,160.55,USD,235.00,CAD,616.7,2.62</code></pre>
 <h2 id="goal-7">Goal</h2>
 <p>Every MCP leg reaches Postilion with its order view, transaction view and rate, matched to the scheme record by PGW order ID, RRN and authorization code.</p>
 <h2 id="story-summary-8">Story summary</h2>
@@ -1831,15 +1833,15 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 </tr>
 <tr class="even">
 <td>Output</td>
-<td>PGW MCP enrichment file, daily, to Postilion</td>
+<td><code>Geidea_MCP_DDMMYYYY</code> (DD-MM-YYYY = file date), daily, PGW → Postilion</td>
 </tr>
 <tr class="odd">
 <td>Reads</td>
-<td>Transactions with <code>isMcp</code> = <code>true</code> (S5, S6); merchant settlement currency (PGW Configuration / order model)</td>
+<td>Transactions with <code>isMcp</code> = <code>true</code> (S5, S6)</td>
 </tr>
 <tr class="even">
 <td>Configuration</td>
-<td>Delimiter, header row, file name, delivery path and time, date format (from P5). Names are for PGW engineering.</td>
+<td>Delivery path and time (from P5). Name is for PGW engineering.</td>
 </tr>
 <tr class="odd">
 <td>Depends on</td>
@@ -1854,10 +1856,11 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h2 id="requirements-7">Requirements</h2>
 <h3 id="the-file">1. The file</h3>
 <ol type="1">
-<li>A new daily file from PGW to Postilion, separate from PGW’s existing enrichment file. Layout: Postilion’s PayGlocal enrichment layout, columns 1 to 14, plus column 15 at the end.</li>
+<li>A new daily file from PGW to Postilion, separate from PGW’s existing enrichment file.</li>
+<li>File name <code>Geidea_MCP_DDMMYYYY</code> (for example <code>Geidea_MCP_24112026</code>). Extension as Postilion’s PayGlocal file (to confirm in P5).</li>
+<li>Comma-separated. First line is the header row: the 13 PayGlocal column names exactly as in Postilion’s file (including <code>Exchange_Rate_Applied (Processing currency to AED)</code>), then <code>Order_Auth_FX_Rate</code>.</li>
 <li>Same day cut-off and delivery cycle as PGW’s existing enrichment file, unless Postilion sets otherwise (P5).</li>
-<li>Format details are configuration, set from P5: delimiter, header row, file name, delivery path and time, date format.</li>
-<li>A day with no MCP leg: send the file with no rows, so Postilion can tell “no MCP today” from “file missing” (proposal, to confirm in P5).</li>
+<li>A day with no MCP leg: send the file with the header row only, so Postilion can tell “no MCP today” from “file missing” (proposal, to confirm in P5).</li>
 </ol>
 <h3 id="rows">2. Rows</h3>
 <ol type="1">
@@ -1922,13 +1925,13 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <td>7</td>
 <td><code>Transaction_Date</code></td>
 <td>Date of this leg with MPGS or CyberSource</td>
-<td>Date format from P5</td>
+<td>DD-MM-YYYY</td>
 </tr>
 <tr class="even">
 <td>8</td>
 <td><code>Merchant_Initiated_Amount</code></td>
 <td><code>mcpBaseAmount</code> of this leg</td>
-<td>Major units, decimals of column 9 (2 in MVP), <code>.</code> as decimal separator, no sign</td>
+<td>Major units, decimals of column 9 (2 in MVP), <code>.</code> as decimal separator, no sign, no thousands separator</td>
 </tr>
 <tr class="odd">
 <td>9</td>
@@ -1950,24 +1953,18 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 </tr>
 <tr class="even">
 <td>12</td>
-<td><code>Settlement Amount</code></td>
+<td><code>AED_Equivalent_Amount</code></td>
 <td>Empty</td>
 <td>—</td>
 </tr>
 <tr class="odd">
 <td>13</td>
-<td><code>Settlement Currency Code</code></td>
-<td>Merchant’s settlement currency, as PGW already sends Postilion for multi-currency transactions</td>
-<td>ISO 4217 alpha</td>
-</tr>
-<tr class="even">
-<td>14</td>
-<td><code>Exchange_Rate_Applied</code></td>
+<td><code>Exchange_Rate_Applied (Processing currency to AED)</code></td>
 <td>Empty</td>
 <td>—</td>
 </tr>
-<tr class="odd">
-<td>15</td>
+<tr class="even">
+<td>14</td>
 <td><code>Order_Auth_FX_Rate</code></td>
 <td><code>mcpRate</code> of the purchase (order → transaction rate, markup included). Refund rows carry the purchase rate.</td>
 <td>Decimal, 7 decimals as stored (Postilion reads up to 5; to confirm in P5)</td>
@@ -1976,148 +1973,26 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 </table>
 <ol type="1">
 <li>Copy the stored values. Never recalculate an amount or a rate.</li>
-<li>Empty columns (3, 12, 14) are empty, not zero.</li>
+<li>Empty columns (3, 12, 13) are empty, not zero: two commas with nothing between them.</li>
 <li>Amounts have no sign. Postilion identifies purchase or refund from the scheme record matched by RRN and authorization code (to confirm in P5).</li>
+<li>Columns 12 and 13 stay empty: for PayGlocal they carry the AED equivalent at PayGlocal’s own rate. For Geidea MCP the order amount is already AED (column 8) and APEX settles from it.</li>
 </ol>
 <h3 id="example">4. Example</h3>
-<p>Order AED 100.00 paid in GBP 21.37, merchant settled in SAR, refunded AED 60.00 then AED 40.00. Dummy IDs.</p>
-<table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>#</th>
-<th>Column</th>
-<th>Purchase</th>
-<th>Refund 1</th>
-<th>Refund 2</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1</td>
-<td><code>CYBS_MID</code></td>
-<td>100000001</td>
-<td>100000001</td>
-<td>100000001</td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td><code>CYBS_Order_ID</code></td>
-<td>0f3c7a10-0000-4000-8000-000000000001</td>
-<td>same</td>
-<td>same</td>
-</tr>
-<tr class="odd">
-<td>3</td>
-<td><code>Network_Tracking_Id</code></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td><code>Payglocal_Order_Id</code></td>
-<td>0f3c7a10-0000-4000-8000-000000000001</td>
-<td>same</td>
-<td>same</td>
-</tr>
-<tr class="odd">
-<td>5</td>
-<td><code>RRN</code></td>
-<td>633500000001</td>
-<td>633600000002</td>
-<td>633700000003</td>
-</tr>
-<tr class="even">
-<td>6</td>
-<td><code>Auth_Code</code></td>
-<td>100001</td>
-<td>100002</td>
-<td>100003</td>
-</tr>
-<tr class="odd">
-<td>7</td>
-<td><code>Transaction_Date</code></td>
-<td>2026-11-24</td>
-<td>2026-11-25</td>
-<td>2026-11-26</td>
-</tr>
-<tr class="even">
-<td>8</td>
-<td><code>Merchant_Initiated_Amount</code></td>
-<td>100.00</td>
-<td>60.00</td>
-<td>40.00</td>
-</tr>
-<tr class="odd">
-<td>9</td>
-<td><code>Merchant_Initiated_Currency</code></td>
-<td>AED</td>
-<td>AED</td>
-<td>AED</td>
-</tr>
-<tr class="even">
-<td>10</td>
-<td><code>Processor_Amount</code></td>
-<td>21.37</td>
-<td>12.82</td>
-<td>8.55</td>
-</tr>
-<tr class="odd">
-<td>11</td>
-<td><code>Processor_Currency</code></td>
-<td>GBP</td>
-<td>GBP</td>
-<td>GBP</td>
-</tr>
-<tr class="even">
-<td>12</td>
-<td><code>Settlement Amount</code></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>13</td>
-<td><code>Settlement Currency Code</code></td>
-<td>SAR</td>
-<td>SAR</td>
-<td>SAR</td>
-</tr>
-<tr class="even">
-<td>14</td>
-<td><code>Exchange_Rate_Applied</code></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>15</td>
-<td><code>Order_Auth_FX_Rate</code></td>
-<td>0.2137000</td>
-<td>0.2137000</td>
-<td>0.2137000</td>
-</tr>
-</tbody>
-</table>
-<p>Date shown as YYYY-MM-DD for illustration; the format comes from P5.</p>
+<p>Order AED 100.00 paid in GBP 21.37, refunded AED 60.00 then AED 40.00. Dummy IDs. Each line is in the file of its own day.</p>
+<pre><code>CYBS_MID,CYBS_Order_ID,Network_Tracking_Id,Payglocal_Order_Id,RRN,Auth_Code,Transaction_Date,Merchant_Initiated_Amount,Merchant_Initiated_Currency,Processor_Amount,Processor_Currency,AED_Equivalent_Amount,Exchange_Rate_Applied (Processing currency to AED),Order_Auth_FX_Rate
+100000001,0f3c7a10-0000-4000-8000-000000000001,,0f3c7a10-0000-4000-8000-000000000001,633500000001,100001,24-11-2026,100.00,AED,21.37,GBP,,,0.2137000
+100000001,0f3c7a10-0000-4000-8000-000000000001,,0f3c7a10-0000-4000-8000-000000000001,633600000002,100002,25-11-2026,60.00,AED,12.82,GBP,,,0.2137000
+100000001,0f3c7a10-0000-4000-8000-000000000001,,0f3c7a10-0000-4000-8000-000000000001,633700000003,100003,26-11-2026,40.00,AED,8.55,GBP,,,0.2137000</code></pre>
 <h2 id="acceptance-criteria-8">Acceptance criteria</h2>
 <ol type="1">
-<li>The example: three rows on their days, with the values in section 4.</li>
+<li>The example: three rows, each in the file of its day (<code>Geidea_MCP_24112026</code>, <code>…25112026</code>, <code>…26112026</code>), with the values above.</li>
+<li>The header row matches Postilion’s PayGlocal header exactly, followed by <code>,Order_Auth_FX_Rate</code>.</li>
 <li>A payment in AED on an MCP-offered session: no row.</li>
 <li>A declined MCP payment: no row.</li>
-<li>Columns 3, 12 and 14 are empty, not 0.</li>
-<li>Refund rows carry their own RRN, authorization code, date and amounts, and the purchase rate in column 15.</li>
+<li>Columns 3, 12 and 13 are empty, not 0.</li>
+<li>Refund rows carry their own RRN, authorization code, date and amounts, and the purchase rate in column 14.</li>
 <li>An MCP purchase on MPGS: column 1 holds its MID.</li>
-<li>Column 13 equals the settlement currency PGW sends Postilion today for the same MID.</li>
-<li>The delimiter changed in configuration: the next file uses it, with no code change.</li>
-<li>Column 15 is the last column; columns 1 to 14 are in the PayGlocal order.</li>
+<li>Amounts have two decimals for 2-decimal currencies (<code>100.00</code>, not <code>100</code>).</li>
 </ol>
 <h1 id="open-points">Open points</h1>
 <table>
@@ -2168,7 +2043,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 </tr>
 <tr class="even">
 <td>6</td>
-<td>Enrichment format details (P5), including rate decimals, empty file, voided purchases, unsigned amounts, and whether MCP legs also stay in PGW’s existing enrichment file.</td>
+<td>Enrichment file (P5): delivery path and time, extension, rate decimals, header-only file, voided purchases, unsigned amounts, whether MCP legs also stay in PGW’s existing enrichment file, and where Postilion takes the settlement currency from.</td>
 <td>S9</td>
 <td>Rabbani with Postilion team</td>
 </tr>

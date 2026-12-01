@@ -42,7 +42,7 @@
 <div class="doc-meta"><span class="tag">v3.1</span><span class="tag grey">01-Dec-2026</span><span class="tag grey">Source: MCP - Solution Requirements v3.1 (01-Dec-2026).docx</span></div>
 <article class="doc">
 <p>Version 3.1 · 01-Dec-2026 · Prepared by Ghulam Rabbani (Product)</p>
-<p>Changes from 3.0: geolocation by the MaxMind GeoIP2 Country web service, one lookup per payment session, instead of a downloaded database (sections 6.1, 6.2, 6.3, 7, 8.1, 9); MCP currencies chosen from the full ISO 4217 list, with currencies APEX does not support shown but not selectable (section 8.1); Postilion enrichment agreed with the Postilion team and locked on the PGW side (section 8.4); APEX PTLF route and open asks to the APEX team (section 8.3); Planet’s answers of 27-Nov (sections 8.1, 8.5); no manual Postilion refunds for MCP (section 8.6); open items (section 10).</p>
+<p>Changes from 3.0: geolocation by the MaxMind GeoIP2 Country web service, one lookup per payment session, instead of a downloaded database (sections 6.1, 6.2, 6.3, 7, 8.1, 9); MCP currencies chosen from the full ISO 4217 list, controlled operationally (section 8.1); Postilion enrichment agreed with the Postilion team, in Postilion’s PayGlocal file layout plus one column, locked on the PGW side (section 8.4); APEX PTLF route and open asks to the APEX team (section 8.3); Planet’s answers of 27-Nov (sections 8.1, 8.5); no manual Postilion refunds for MCP (section 8.6); open items (section 10).</p>
 <h1 id="objective">1. Objective</h1>
 <p>A customer on Geidea’s hosted payment page (HPP) is offered the price in the currency of the country they are in, and can pay in that currency. The merchant keeps pricing, reporting and settlement in its own order currency (AED). Geidea earns an FX markup on every converted payment. Planet Payment provides the rates and holds the markup, as it does for POS DCC today.</p>
 <p>This document sets out what each Geidea system and team must deliver. It is organized by system. The PGW dev stories (MCP – PGW Dev Stories) give the PGW requirements at build level.</p>
@@ -239,7 +239,7 @@
 <tr class="odd">
 <td>ISO 4217 currency list</td>
 <td>System</td>
-<td>All ISO 4217 currencies, held in PGW Configuration. A currency can be selected for MCP only when APEX supports it (and, in MVP, has 2 decimals). Other currencies are shown but cannot be selected. A currency becomes selectable when APEX supports it, with no code change.</td>
+<td>All ISO 4217 currencies, held in PGW Configuration and all shown on the screen. Which currencies a merchant gets is controlled operationally (below). No system flag marks supported currencies, so nothing needs updating when APEX supports a new currency.</td>
 </tr>
 <tr class="even">
 <td>Country-to-currency map</td>
@@ -256,13 +256,13 @@
 <ul>
 <li>The MCP toggle must have a name that is clearly different from <code>ENABLE_MULTI_CURRENCY</code> and <code>ENABLE_MULTI_CURRENCY_SETTLEMENT</code>, which mean other things.</li>
 <li>No markup is set in PGW. Markup is held at Planet and is included in the rates.</li>
-<li>A currency that stops being selectable stays on the merchant’s list, marked as no longer available. HPP does not offer it.</li>
-<li><strong>MCP currencies at go-live.</strong> Before production, Product gets the latest list of currencies APEX supports, agrees the list with Business, Commercial and Planet (Planet’s file carries the pairs agreed between Geidea and Planet), and asks the PGW team to make them selectable. Later changes need no code change.</li>
+<li>A selected currency with no valid rate in Planet’s file is not offered on HPP.</li>
+<li><strong>MCP currencies at go-live.</strong> Before production, Product gets the latest list of currencies APEX supports, agrees the list with Business, Commercial and Planet (Planet’s file carries the pairs agreed between Geidea and Planet), and gives it to the PGW integration team. The team selects only these currencies (2-decimal in MVP) when it sets up a merchant. Later changes need no code or configuration change.</li>
 <li>The PGW integration team switches MCP on only after Operations confirms the merchant is registered with Planet for MCP (section 8.6).</li>
 </ul>
 <p><strong>Rate file (S2)</strong> - Fetch Planet’s daily rate file over SFTP, decrypt it (if Planet confirms PGP encryption, with Geidea’s private key; Planet holds the public key), parse it and store the rates in a PGW table. Layout: Planet MAS template 194 (Visa and Mastercard sections). Until the SFTP feed is live, load Planet’s sample file. SFTP details come from Planet when the connection is set up (Planet’s set-up process and IP whitelist, section 8.5). - Basic checks only: header and trailer present, record count matches, file not loaded before. Planet guarantees its rates. A file that fails is not loaded, and Operations is alerted. - Quote from the <strong>Visa section</strong>. Rate direction: units of transaction currency for 1 unit of order currency (AED → GBP 0.2137000). Converted amount = order amount × rate. - Each rate has a validity window of 48 hours (confirmed by Planet), so daily files overlap. Use the rate from the latest loaded file that is valid at the time of the quote (S4). Planet may skip the file on non-working currency days and give the last file a longer validity instead (being agreed with Planet). PGW needs no file on a given day as long as a valid rate exists. - If no valid rate exists for a currency, that currency is not offered. If no rate is valid at all, MCP is suspended for all merchants and Operations is alerted (S4).</p>
 <p><strong>Geolocation (S3)</strong> - PGW calls the MaxMind GeoIP2 Country web service: <code>GET https://geoip.maxmind.com/geoip/v2.1/country/{ip_address}</code>, over HTTPS, with HTTP Basic authentication (MaxMind account ID and licence key, kept in PGW’s secrets store). PGW uses <code>country.iso_code</code> from the response. - PGW calls only when the session could be offered MCP (AED order, <code>Pay</code>, MCP on for the merchant, a valid rate file), and only once per payment session. A reload or a retry in the same session uses the stored result. No cache across sessions in MVP; it can be added later if lookup cost grows. Each lookup is charged (USD 0.0001; about USD 100 for one million lookups). - Time limit 300 ms, kept as configuration. - Any failed lookup (no answer within the time limit, an error, no country in the response, lookup credit exhausted): no MCP for the session. The payment is a regular AED payment. PGW logs the failure with MaxMind’s error code, and logs MaxMind’s remaining-queries figure on each call. No Operations alert in MVP.</p>
-<p><strong>HPP (S4)</strong> - MCP is offered only when all of these are true: the order currency is an MCP order currency (AED), <code>paymentOperation</code> = <code>Pay</code>, the MCP toggle is on, a valid rate file is cached, the IP gives a country, the country maps to an active currency, the merchant offers that currency and it is still selectable, and the file has a valid rate for it. - Then HPP shows: the total in the proposed currency, the order amount in AED and the rate (“1 AED = 0.2137 GBP”), and a currency selector. The selector lists AED and every currency the merchant offers that has a valid rate. - When MCP is not offered, HPP shows AED only, with no selector. A customer in the UAE gets no selector. - The rates are taken once when HPP first loads and are fixed for the session. Switching currency re-prices from these rates. - The converted amount is <strong>rounded up</strong> to the currency’s minor unit. Example: AED 99.99 × 0.2137000 = GBP 21.367863 → GBP 21.37. - The selector and the amounts are shown above the wallet buttons. Wallet buttons use the currency and amount on screen. - Tabby and Tamara are available only when the selected currency is AED, with “Available in AED only” under them. - The confirmation shows the amount paid and the AED order amount, for example “GBP 21.37 (AED 100.00)”. The same applies to the email receipt that PGW sends for a Pay-by-Link payment when the customer has an email address.</p>
+<p><strong>HPP (S4)</strong> - MCP is offered only when all of these are true: the order currency is an MCP order currency (AED), <code>paymentOperation</code> = <code>Pay</code>, the MCP toggle is on, a valid rate file is cached, the IP gives a country, the country maps to an active currency, the merchant offers that currency, and the file has a valid rate for it. - Then HPP shows: the total in the proposed currency, the order amount in AED and the rate (“1 AED = 0.2137 GBP”), and a currency selector. The selector lists AED and every currency the merchant offers that has a valid rate. - When MCP is not offered, HPP shows AED only, with no selector. A customer in the UAE gets no selector. - The rates are taken once when HPP first loads and are fixed for the session. Switching currency re-prices from these rates. - The converted amount is <strong>rounded up</strong> to the currency’s minor unit. Example: AED 99.99 × 0.2137000 = GBP 21.367863 → GBP 21.37. - The selector and the amounts are shown above the wallet buttons. Wallet buttons use the currency and amount on screen. - Tabby and Tamara are available only when the selected currency is AED, with “Available in AED only” under them. - The confirmation shows the amount paid and the AED order amount, for example “GBP 21.37 (AED 100.00)”. The same applies to the email receipt that PGW sends for a Pay-by-Link payment when the customer has an email address.</p>
 <p><strong>Payment and the transaction record (S5)</strong> - Authorize in the chosen currency through MPGS or CyberSource. - Keep the order currency and amount and the transaction currency and amount as separate fields. - New fields on each transaction (purchase and refund): <code>mcpBaseAmount</code> and <code>mcpBaseCurrency</code> (the AED amount of this transaction), the MCP flag (true only when a conversion was applied), the rate, and the rate’s source (file and rate ID). - New field on the order: MCP offered flag (<code>Y</code> when HPP proposed a converted currency). Internal to PGW, kept for later conversion-rate tracking. Building that tracking is not part of this project. - Order totals (paid, refunded, remaining) are computed from <code>mcpBaseAmount</code>, never by adding amounts in different currencies. - Wallets: the amount and currency in the wallet token must equal the quote on HPP. If not, PGW rejects the payment.</p>
 <p><strong>Refunds (S6)</strong> - The merchant refunds in AED. For an MCP transaction PGW converts the refund at the rate stored on the original transaction and refunds in the transaction currency. - A non-final refund is converted and <strong>rounded down</strong> to the minor unit. The refund that brings the AED refunds to the full amount is set to: original transaction amount minus all earlier refunds in the transaction currency (last-cent rule). - The existing minimum refund amount (0.10) applies. No MCP-specific minimum is needed: AED 0.10 converts to at least one minor unit in every MVP currency.</p>
 <table>
@@ -349,7 +349,7 @@
 <td><code>settlementCurrency</code></td>
 <td>Merchant’s settlement currency</td>
 <td>No change</td>
-<td>Settlement Currency Code = merchant’s settlement currency</td>
+<td>As today for the PTLF; not in the enrichment file (source to confirm with Postilion)</td>
 </tr>
 <tr class="odd">
 <td><code>exchangeRate</code></td>
@@ -419,6 +419,7 @@
 <h2 id="postilion-musaad-haider">8.4 Postilion: Postilion team</h2>
 <div class="visual-links" data-auto><a class="visual-link" href="../federation-enrichment.html#enrichment-file"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Federation and enrichment</a></div>
 <p>Agreed with Musaad (26 and 27-Nov-2026). Locked on the PGW side (01-Dec); the APEX team’s confirmation is awaited, and any change from APEX will be shared. Postilion reuses its live enrichment-file processing for PayGlocal, a partner that runs its own multi-currency flow on Geidea’s CyberSource. PGW sends its <strong>own</strong> enrichment file in the PayGlocal format, with one column added at the end so the existing parser keeps working. Postilion flags every row of PGW’s file as MCP. The file is the vehicle that gets the data into APEX; how APEX treats it is APEX’s to manage (section 8.3). This replaces the earlier plan to add MCP columns to PGW’s existing 18-column enrichment file.</p>
+<p>PGW’s file: <code>Geidea_MCP_DDMMYYYY</code> (Postilion’s PayGlocal file is <code>Payglocal_Staging_Credit_File_DDMMYYYY</code>). Comma-separated, header row, dates DD-MM-YYYY, as in Postilion’s PayGlocal file.</p>
 <table>
 <colgroup>
 <col style="width: 20%" />
@@ -454,7 +455,7 @@
 <tr class="odd">
 <td>3</td>
 <td><code>Network_Tracking_Id</code></td>
-<td>—</td>
+<td>Scheme network tracking ID</td>
 <td>Not used</td>
 <td>Empty</td>
 </tr>
@@ -482,7 +483,7 @@
 <tr class="odd">
 <td>7</td>
 <td><code>Transaction_Date</code></td>
-<td>Transaction date with CyberSource</td>
+<td>Transaction date with CyberSource (DD-MM-YYYY)</td>
 <td>Identification only</td>
 <td>Transaction date with MPGS / CyberSource</td>
 </tr>
@@ -516,27 +517,20 @@
 </tr>
 <tr class="even">
 <td>12</td>
-<td><code>Settlement Amount</code></td>
+<td><code>AED_Equivalent_Amount</code></td>
 <td><code>Processor_Amount</code> × <code>Exchange_Rate_Applied</code></td>
 <td>PTLF Settlement Amount</td>
 <td>Empty</td>
 </tr>
 <tr class="odd">
 <td>13</td>
-<td><code>Settlement Currency Code</code></td>
-<td>Merchant’s settlement currency</td>
-<td>PTLF Settlement Currency Code</td>
-<td>Merchant’s settlement currency, from PGW configuration and the order model (already sent to Postilion today for multi-currency transactions)</td>
-</tr>
-<tr class="even">
-<td>14</td>
-<td><code>Exchange_Rate_Applied</code></td>
-<td>Auth → settlement rate from PayGlocal’s own source (XE), 3 decimals</td>
+<td><code>Exchange_Rate_Applied (Processing currency to AED)</code></td>
+<td>Auth → AED rate from PayGlocal’s own source (XE)</td>
 <td><code>userData</code> <code>EXCH_MCP</code></td>
 <td>Empty</td>
 </tr>
-<tr class="odd">
-<td>15</td>
+<tr class="even">
+<td>14</td>
 <td><code>Order_Auth_FX_Rate</code> (new, last column)</td>
 <td>Not in PayGlocal’s file</td>
 <td>Cardholder ConvRate (<code>userData</code> key to be named by APEX)</td>
@@ -549,7 +543,7 @@
 <li>Formats: amounts in major denomination; alpha currency codes; rates up to 5 decimals.</li>
 </ul>
 <p><strong>Required outcomes</strong> - Clearing is unchanged: Postilion receives the DCF/TC33 in the transaction currency and clears in it. - PGW sends one record per MCP leg: purchase, full refund, partial refund. PayGlocal does full refunds only. Partial refunds work because MPGS and CyberSource return a unique authorization code for each partial refund, except an offline refund (Postilion team). - Postilion copies the values with no recalculation. - Non-MCP ecommerce, PayGlocal, POS, and POS DCC with Planet are unchanged.</p>
-<p><strong>To be confirmed with Postilion</strong> - New column <code>Order_Auth_FX_Rate</code> accommodated; MCP records processed before the matching DCF/TC33. - File details: delimiter, header row, file name, delivery path and time, date format, rate decimals (PGW holds 7). - A file with no rows on a day with no MCP leg; amounts sent without a sign (purchase or refund taken from the matched scheme record); a purchase voided before clearing. - Whether MCP legs also stay in PGW’s existing enrichment file, or only in the new file.</p>
+<p><strong>To be confirmed with Postilion</strong> - New column <code>Order_Auth_FX_Rate</code> accommodated; MCP records processed before the matching DCF/TC33. - Where Postilion takes the merchant’s settlement currency for the PTLF: the PayGlocal layout has no settlement-currency column (an earlier version of the mapping listed one). - File details: delivery path and time, file extension, rate decimals (PGW holds 7). - A file with no rows on a day with no MCP leg; amounts sent without a sign (purchase or refund taken from the matched scheme record); a purchase voided before clearing. - Whether MCP legs also stay in PGW’s existing enrichment file, or only in the new file.</p>
 <p><strong>Parked (out of scope for now)</strong> - Settlement amount and rate for Geidea MCP rows: left empty. PayGlocal computes settlement as the auth amount × its own rate; for Geidea MCP the auth amount includes Planet’s markup, so settlement is left to APEX on the AED basis (section 8.3). - Rate precision: Planet’s rates have 7 decimals; the file takes up to 5. The 7-decimal rate reaches APEX in the federation.</p>
 <h2 id="planet-payment-jose-albarran-sierra">8.5 Planet Payment: Jose Albarran Sierra</h2>
 <table>
@@ -671,7 +665,7 @@ Refund: merchant refunds AED 60.00, then AED 40.00
 </tr>
 <tr class="even">
 <td>2</td>
-<td>New enrichment column accommodated; MCP records processed before the DCF/TC33; file details (delimiter, header, file name, delivery, date format, rate decimals); empty file; unsigned amounts; voided purchases; whether MCP legs also stay in PGW’s existing enrichment file</td>
+<td>New enrichment column accommodated; MCP records processed before the DCF/TC33; settlement currency source for the PTLF; delivery path and time, extension, rate decimals; header-only file; unsigned amounts; voided purchases; whether MCP legs also stay in PGW’s existing enrichment file</td>
 <td>8.4</td>
 <td>Postilion</td>
 <td>Postilion team</td>
