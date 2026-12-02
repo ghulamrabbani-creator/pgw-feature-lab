@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go-live Status Check · Direct Debit · PGW Feature Lab</title>
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 22px}
+.sum .kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 16px}
+.sum .kpi h3{font:700 15px var(--head);margin:0 0 6px;color:var(--ink)}
+.sum .kpi .row{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.bar button{font:500 13px var(--sans);border:1px solid var(--border-2);background:#fff;color:var(--text);padding:6px 12px;border-radius:999px;cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.bar input{flex:1;min-width:180px;max-width:340px;font:14px var(--sans);padding:7px 12px;border:1px solid var(--border-2);border-radius:8px}
+.bar .sp{flex:1}
+.item{background:var(--card);border:1px solid var(--border);border-radius:14px;margin:0 0 12px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);overflow:hidden}
+.item .l{padding:14px 16px}
+.item .r{padding:14px 16px;background:#F8FAFC;border-left:1px solid var(--border)}
+.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+.ref{font:600 12px var(--mono);color:var(--muted)}
+.ttl{font-weight:600;color:var(--ink);font-size:15px}
+.pill{display:inline-block;font:600 11px var(--mono);padding:2px 8px;border-radius:999px;white-space:nowrap;background:#F1F5F9;color:#475569}
+.g1{background:#FFF1F2;color:#BE123C}.g2{background:#FFF7ED;color:#C2410C}.g3{background:#F1F5F9;color:#475569}
+.s-Built{background:#ECFDF5;color:#047857}.s-Broken{background:#FFF1F2;color:#BE123C}.s-Partly{background:#FEFCE8;color:#A16207}.s-needs{background:#F0FDFA;color:#0F766E}.s-Notv{background:#F5F3FF;color:#6D28D9}.s-Open{background:#FFF7ED;color:#C2410C}
+.issue{font-size:14px;color:var(--text);margin:4px 0 0}
+details{margin-top:8px}
+details summary{cursor:pointer;font-size:13px;color:var(--accent);font-weight:500}
+.dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 12px;font-size:13.5px;margin-top:8px}
+.dl dt{font:600 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.dl dd{margin:0;color:var(--text);white-space:pre-line}
+.dl dd.req{color:var(--money)}
+.r label{display:block;font:600 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
+.r .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.r select,.r input,.r textarea,.add input,.add select,.add textarea{width:100%;box-sizing:border-box;font:14px var(--sans);padding:6px 8px;border:1px solid var(--border-2);border-radius:8px;background:#fff;color:var(--text)}
+.r textarea{min-height:64px;resize:vertical}
+.saved{font:500 12px var(--sans);color:var(--muted);height:16px;margin-top:4px}
+.saved.ok{color:#047857}.saved.err{color:#BE123C}
+.res-Works{border-left:4px solid #10B981}.res-Partly{border-left:4px solid #EAB308}.res-Broken{border-left:4px solid #E11D48}.res-Missing{border-left:4px solid #94A3B8}.res-Not{border-left:4px solid #8B5CF6}
+.new{display:inline-block;font:600 10px var(--mono);background:var(--accent-bg);color:var(--accent);padding:1px 6px;border-radius:999px}
+.add{background:var(--card);border:1px dashed var(--border-2);border-radius:14px;padding:14px 16px;margin:18px 0}
+.add h3{font:700 16px var(--head);margin:0 0 10px;color:var(--ink)}
+.add .g{display:grid;grid-template-columns:120px minmax(0,1fr) 170px;gap:8px;margin-bottom:8px}
+.add button,.btn{font:600 13px var(--sans);border:0;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--border-2)}
+.note{background:var(--warn-bg);color:var(--warn-fg);border-radius:12px;padding:12px 16px;font-size:14px;margin:0 0 20px}
+.err{background:#FFF1F2;color:#BE123C;border-radius:12px;padding:12px 16px;font-size:14px;margin:0 0 16px;display:none}
+@media (max-width:900px){.item{grid-template-columns:1fr}.item .r{border-left:0;border-top:1px solid var(--border)}.sum{grid-template-columns:1fr}.add .g{grid-template-columns:1fr}.dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="lab-header"><div class="inner">
+<a class="lab-brand" href="../"><span>pgw/</span>Feature Lab</a>
+<nav class="lab-crumbs"><a href="../">Home</a> / <a href="./">Direct Debit</a> / Go-live Status Check</nav>
+</div></header>
+<main class="wrap">
+<span class="eyebrow">Direct Debit · go-live readiness</span>
+<h1 style="font:700 32px var(--head);color:var(--ink);margin:0 0 10px">Go-live Status Check</h1>
+<p class="lead">Every feature in scope, grouped by what go-live needs: <b>1 · DDS checklist</b> (DDS's go-live checklist), <b>2 · Geidea must</b> (needed for Geidea's merchants), <b>3 · Full product</b> (after go-live). For each item: what was observed in the test build, how to reproduce it, and what is required to close it. Record the session result, decision, owner and notes on the right. Changes save automatically and show on every device.</p>
+<div class="note">Session result: what the team showed in the test environment. Mark <b>Works</b> only when it is shown working; otherwise <b>Not tested</b>. Detail: <a href="test-observations.html">Test Observations</a> and the <a href="docs/product.html">Product Document</a>.</div>
+<div class="err" id="err"></div>
+<div class="sum" id="sum"></div>
+<div class="bar" id="gates"></div>
+<div class="bar"><input id="q" type="search" placeholder="Search ref, feature, observation, notes"><span class="sp"></span><button class="btn ghost" id="exp">Expand all</button><button class="btn ghost" id="reload">Refresh</button></div>
+<div id="list"><p>Loading…</p></div>
+<form class="add" id="add">
+<h3 id="add-an-item">Add an item</h3>
+<div class="g"><input name="ref" placeholder="Ref (e.g. US-41)"><input name="feature" placeholder="Item / point raised" required><select name="gate"><option>1 · DDS checklist</option><option selected>2 · Geidea must</option><option>3 · Full product</option></select></div>
+<textarea name="notes" placeholder="Notes" style="min-height:56px;margin-bottom:8px"></textarea>
+<button type="submit">Add item</button> <span class="saved" id="addmsg"></span>
+</form>
+</main>
+<script>
+const SB='https://hzbkdrmhmwufgzlbxqzk.supabase.co/rest/v1/lab_dd_golive';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6Ymtkcm1obXd1Zmd6bGJ4cXprIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3NTI5NDMsImV4cCI6MjEwMTMyODk0M30.prV5rQceIfnOuV-HTfbKNGIb-RkhWABj9311pWYnWyw';
+const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
+const GATES=['1 · DDS checklist','2 · Geidea must','3 · Full product'];
+const RES=['','Works','Partly works','Broken','Missing','Not tested'];
+const DEC=['','Keep','Fix','Build','Hide','Post-MVP'];
+let rows=[],gate='1+2',q='',open=false,editing=new Set();
+const $=s=>document.querySelector(s);
+const esc=s=>(s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function gcls(g){return g&&g[0]==='1'?'g1':g&&g[0]==='2'?'g2':'g3'}
+function scls(s){if(!s)return'';if(s==='Built')return's-Built';if(s.includes('needs'))return's-needs';if(s==='Broken')return's-Broken';if(s.startsWith('Partly'))return's-Partly';if(s.startsWith('Not verified'))return's-Notv';if(s==='Open')return's-Open';return''}
+function rcls(r){return r?'res-'+r.split(' ')[0]:''}
+function showErr(m){const e=$('#err');e.textContent=m;e.style.display=m?'block':'none'}
+async function load(){
+  try{const r=await fetch(SB+'?select=*&order=sort.asc,id.asc',{headers:H});if(!r.ok)throw new Error(r.status+' '+await r.text());
+    const fresh=await r.json();
+    rows=fresh.map(n=>{const o=rows.find(x=>x.id===n.id);return editing.has(n.id)&&o?o:n});showErr('');render();
+  }catch(e){showErr('Could not load the register: '+e.message)}
+}
+function opts(list,v){return list.map(o=>`<option${o===(v||'')?' selected':''} value="${esc(o)}">${o||'—'}</option>`).join('')}
+function visible(){const t=q.toLowerCase();return rows.filter(r=>(gate==='all'||(gate==='1+2'?r.gate!==GATES[2]:r.gate===gate))&&(!t||[r.ref,r.feature,r.issue,r.observed,r.required,r.notes,r.owner].join(' ').toLowerCase().includes(t)))}
+function render(){
+  const s=$('#sum');s.innerHTML=GATES.map(g=>{const rs=rows.filter(r=>r.gate===g);const c=k=>rs.filter(r=>(r.session_result||'')===k).length;
+    return `<div class="kpi"><h3>${g} · ${rs.length}</h3><div class="row"><span class="pill s-Built">Works ${c('Works')}</span><span class="pill s-Partly">Partly ${c('Partly works')}</span><span class="pill s-Broken">Broken ${c('Broken')}</span><span class="pill">Missing ${c('Missing')}</span><span class="pill s-Notv">Not tested ${c('Not tested')}</span><span class="pill">Open ${rs.length-rs.filter(r=>r.session_result).length}</span></div></div>`}).join('');
+  $('#gates').innerHTML=[['1+2','DDS + Geidea must'],['all','All'],...GATES.map(g=>[g,g])].map(([k,l])=>`<button data-g="${esc(k)}" aria-pressed="${gate===k}">${l}</button>`).join('');
+  const v=visible();
+  $('#list').innerHTML=v.length?v.map(r=>`<div class="item ${rcls(r.session_result)}" data-id="${r.id}">
+<div class="l"><div class="hd"><span class="ref">${esc(r.ref||'')}</span>${r.is_new?'<span class="new">added</span>':''}<span class="pill ${gcls(r.gate)}">${esc(r.gate)}</span>${r.state?`<span class="pill ${scls(r.state)}">${esc(r.state)}</span>`:''}${r.jira?`<span class="pill">Jira ${esc(r.jira)}</span>`:''}</div>
+<div class="ttl">${esc(r.feature)}</div>${r.issue?`<p class="issue">${esc(r.issue)}</p>`:''}
+${(r.scenario||r.observed||r.required||r.dds_item)?`<details${open?' open':''}><summary>Scenario, observed, required</summary><dl class="dl">
+${r.dds_item?`<dt>DDS checklist</dt><dd>${esc(r.dds_item)}</dd>`:''}
+${r.scenario?`<dt>Test scenario</dt><dd>${esc(r.scenario)}</dd>`:''}
+${r.observed?`<dt>Observed</dt><dd>${esc(r.observed)}</dd>`:''}
+${r.required?`<dt>Required to close</dt><dd class="req">${esc(r.required)}</dd>`:''}
+${r.doc_url?`<dt>Reference</dt><dd><a href="${esc(r.doc_url)}">${esc(r.doc_label||'Product Document')}</a></dd>`:''}
+</dl></details>`:''}</div>
+<div class="r"><div class="two"><div><label>Session result</label><select data-f="session_result">${opts(RES,r.session_result)}</select></div><div><label>Decision</label><select data-f="decision">${opts(DEC,r.decision)}</select></div></div>
+<label>Owner</label><input data-f="owner" value="${esc(r.owner)}" placeholder="Team" style="margin-bottom:8px">
+<label>Notes</label><textarea data-f="notes" placeholder="Points discussed, decisions, next step">${esc(r.notes)}</textarea><div class="saved"></div></div></div>`).join(''):'<p>No items match.</p>';
+}
+async function save(id,field,value,el){
+  const msg=el.closest('.r').querySelector('.saved');msg.className='saved';msg.textContent='Saving…';
+  try{const r=await fetch(SB+'?id=eq.'+id,{method:'PATCH',headers:{...H,Prefer:'return=representation'},body:JSON.stringify({[field]:value||null})});
+    if(!r.ok)throw new Error(r.status);const [u]=await r.json();const i=rows.findIndex(x=>x.id===id);if(i>=0)rows[i]=u;
+    msg.className='saved ok';msg.textContent='Saved '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    if(field==='session_result'){el.closest('.item').className='item '+rcls(value);render()}
+  }catch(e){msg.className='saved err';msg.textContent='Not saved ('+e.message+'). Try again.'}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#gates button');if(b){gate=b.dataset.g;render()}});
+document.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f)return;const id=+e.target.closest('.item').dataset.id;save(id,f,e.target.value,e.target)});
+document.addEventListener('focusin',e=>{const it=e.target.closest('.item');if(it&&e.target.dataset.f)editing.add(+it.dataset.id)});
+document.addEventListener('focusout',e=>{const it=e.target.closest('.item');if(it)setTimeout(()=>editing.delete(+it.dataset.id),500)});
+$('#q').addEventListener('input',e=>{q=e.target.value;render()});
+$('#reload').onclick=load;
+$('#exp').onclick=()=>{open=!open;$('#exp').textContent=open?'Collapse all':'Expand all';render()};
+$('#add').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);const m=$('#addmsg');
+  const body={ref:f.get('ref')||null,feature:f.get('feature'),gate:f.get('gate'),notes:f.get('notes')||null,is_new:true,sort:9000};
+  m.className='saved';m.textContent='Adding…';
+  try{const r=await fetch(SB,{method:'POST',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status+' '+await r.text());
+    e.target.reset();m.className='saved ok';m.textContent='Added';await load();}catch(err){m.className='saved err';m.textContent='Not added: '+err.message}});
+load();setInterval(()=>{if(!document.hidden&&!editing.size)load()},20000);
+</script>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
