@@ -6,7 +6,8 @@
 <title>Go-live Checklist · Direct Debit · PGW Feature Lab</title>
 <link rel="stylesheet" href="../assets/lab.css">
 <style>
-.wrap.wide{max-width:1400px}
+.wrap.wide{max-width:none;padding-left:24px;padding-right:24px}
+.gl .ref{display:block;margin-top:8px;font-size:13px;color:var(--text-2)}
 .counts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
 .counts .c{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;min-width:110px}
 .counts .c b{display:block;font:700 22px var(--head);color:var(--ink)}
@@ -16,15 +17,15 @@
 .bar input{flex:1;min-width:180px;max-width:320px}
 .bar .lab{font:600 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .tw{overflow-x:auto;border:1px solid var(--border);border-radius:14px;background:var(--card)}
-table.gl{width:100%;border-collapse:collapse;font-size:14px;min-width:1100px}
+table.gl{width:100%;border-collapse:collapse;font-size:14px;min-width:960px}
 .gl th{position:sticky;top:0;background:#F1F5F9;text-align:left;font-weight:600;color:var(--ink);padding:10px;border-bottom:1px solid var(--border);white-space:nowrap;z-index:1}
 .gl td{padding:12px 10px;border-top:1px solid var(--border);vertical-align:top;color:var(--text)}
 .gl tr:target td{background:#FFFBEB}
 .gl td.id{font:600 12px var(--mono);color:var(--muted);white-space:nowrap}
 .gl .t{font-weight:600;color:var(--ink);display:block;margin-bottom:6px;font-size:14.5px}
 .gl ul{margin:0;padding-left:18px}.gl li{margin:3px 0;line-height:1.45}
-.gl td.req{min-width:420px;max-width:560px}
-.gl td.notes{min-width:240px}
+.gl td.req{width:52%}
+.gl td.notes{width:26%;min-width:240px}
 .pill{display:inline-block;font:600 11px var(--mono);padding:2px 8px;border-radius:999px;white-space:nowrap;background:#F1F5F9;color:#475569;margin:0 4px 4px 0}
 .gD{background:#FFF1F2;color:#BE123C}.gG{background:#FFF7ED;color:#C2410C}
 .dep a{display:inline-block;font:600 12px var(--mono);margin:0 6px 4px 0;color:var(--accent)}
@@ -52,7 +53,7 @@ table.gl{width:100%;border-collapse:collapse;font-size:14px;min-width:1100px}
 <span class="eyebrow">Direct Debit · go-live work list</span>
 <h1 style="font:700 32px var(--head);color:var(--ink);margin:0 0 10px">Go-live Checklist</h1>
 <p class="lead">The work needed to take Direct Debit live, and only that: items on DDS's go-live checklist and items Geidea must have. Each item says what the feature must do, which team works on it, what it depends on and where the full detail is in the <a href="docs/product.html">Product Document</a>. An item is closed when its requirement is shown working in the test environment and QA has verified it.</p>
-<div class="note">Status, owner and notes save automatically and show on every device. Agreed in the team session on 02-Dec-2026. Out of go-live scope: pause and resume, bulk upload, payout status, activity history, TBFC.</div>
+<div class="note">Status and notes save automatically and show on every device. Agreed in the team session on 02-Dec-2026. Out of go-live scope: pause and resume, bulk upload, payout status, activity history, TBFC.</div>
 <div class="err" id="err"></div>
 <div class="counts" id="counts"></div>
 <div class="bar">
@@ -61,7 +62,7 @@ table.gl{width:100%;border-collapse:collapse;font-size:14px;min-width:1100px}
 <span class="lab">Status</span><select id="fs"><option value="">All</option></select>
 <input id="q" type="search" placeholder="Search">
 </div>
-<div class="tw"><table class="gl"><thead><tr><th>ID</th><th>Requirement</th><th>Team</th><th>Depends on</th><th>Gate</th><th>Product doc</th><th>Status</th><th>Owner</th><th>Notes</th></tr></thead><tbody id="tb"><tr><td colspan="9">Loading…</td></tr></tbody></table></div>
+<div class="tw"><table class="gl"><thead><tr><th>ID</th><th>Requirement</th><th>Team</th><th>Depends on</th><th>Gate</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb"><tr><td colspan="7">Loading…</td></tr></tbody></table></div>
 <form class="add" id="add">
 <h3 id="add-an-item">Add an item</h3>
 <div class="g"><input name="title" placeholder="Title" required><select name="team"><option>FE + BE</option><option>FE</option><option>BE</option><option>APM Hub</option><option>MP FE</option><option>QA</option></select><select name="gate"><option>DDS checklist</option><option selected>Geidea must</option></select><input name="depends_on" placeholder="Depends on (e.g. GL-04, GL-09)"></div>
@@ -93,17 +94,15 @@ async function load(){
 function render(){
   counts();
   const g=$('#fg').value,t=$('#ft').value,s=$('#fs').value,q=$('#q').value.toLowerCase();
-  const v=rows.filter(r=>(!g||r.gate===g)&&(!t||r.team===t)&&(!s||(r.status||'Not started')===s)&&(!q||[r.code,r.title,r.requirement,r.notes,r.owner].join(' ').toLowerCase().includes(q)));
+  const v=rows.filter(r=>(!g||r.gate===g)&&(!t||r.team===t)&&(!s||(r.status||'Not started')===s)&&(!q||[r.code,r.title,r.requirement,r.notes].join(' ').toLowerCase().includes(q)));
   $('#tb').innerHTML=v.length?v.map(r=>`<tr id="${esc(r.code)}" data-id="${r.id}" class="${stc(r.status)}">
 <td class="id">${esc(r.code)}${r.is_new?'<span class="new">added</span>':''}</td>
-<td class="req" data-l="Requirement"><span class="t">${esc(r.title)}</span><ul>${(r.requirement||'').split('\n').filter(x=>x.trim()).map(x=>`<li>${md(x)}</li>`).join('')}</ul></td>
+<td class="req" data-l="Requirement"><span class="t">${esc(r.title)}</span><ul>${(r.requirement||'').split('\n').filter(x=>x.trim()).map(x=>`<li>${md(x)}</li>`).join('')}</ul>${r.doc_ref?`<span class="ref">Product Document: ${md(r.doc_ref)}</span>`:''}</td>
 <td data-l="Team"><span class="pill">${esc(r.team)}</span></td>
 <td class="dep" data-l="Depends on">${(r.depends_on||'').split(',').filter(Boolean).map(d=>`<a href="#${esc(d.trim())}">${esc(d.trim())}</a>`).join('')||'—'}</td>
 <td data-l="Gate"><span class="pill ${r.gate==='DDS checklist'?'gD':'gG'}">${esc(r.gate)}</span></td>
-<td data-l="Product doc">${r.doc_ref?md(r.doc_ref):'—'}</td>
 <td data-l="Status" style="min-width:130px"><select data-f="status">${ST.map(o=>`<option${o===(r.status||'Not started')?' selected':''}>${o}</option>`).join('')}</select></td>
-<td data-l="Owner" style="min-width:110px"><input data-f="owner" value="${esc(r.owner)}" placeholder="Team"></td>
-<td class="notes" data-l="Notes"><textarea data-f="notes" placeholder="Notes">${esc(r.notes)}</textarea><div class="saved"></div></td></tr>`).join(''):'<tr><td colspan="9">No items match.</td></tr>';
+<td class="notes" data-l="Notes"><textarea data-f="notes" placeholder="Notes">${esc(r.notes)}</textarea><div class="saved"></div></td></tr>`).join(''):'<tr><td colspan="7">No items match.</td></tr>';
 }
 async function save(id,field,value,el){
   const msg=el.closest('tr').querySelector('.saved');msg.className='saved';msg.textContent='Saving…';
