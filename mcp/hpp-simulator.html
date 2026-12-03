@@ -44,6 +44,7 @@
 .st.bad { background: #FFE4E6; color: #9F1239; }
 .st.hold { background: var(--warn-bg); color: var(--warn-fg); }
 .st.grey { background: #F1F5F9; color: var(--muted); }
+.st.blue { background: #EFF6FF; color: #1D4ED8; }
 .chk { width: 100%; border-collapse: collapse; font-size: 13px; }
 .chk td { padding: 7px 8px; border-top: 1px solid var(--border); vertical-align: top; }
 .chk tr:first-child td { border-top: 0; }
@@ -98,6 +99,12 @@ pre.code .k { color: #93C5FD; } pre.code .s { color: var(--code-fg); }
 .gx td:last-child { text-align: right; }
 .gx .pill { display: inline-block; border-radius: 10px; padding: 1px 7px; font-size: 10.5px; background: #eef2f7; color: #40505f; }
 .gx .nest.off { opacity: .45; }
+.live { display: grid; gap: 8px; margin-top: 12px; }
+.live-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.live-row input { font: 13px var(--mono); padding: 7px 10px; border: 1px solid var(--border-2); border-radius: 8px; flex: 1 1 170px; min-width: 0; }
+.live-row .btn { font: 600 13px var(--sans); padding: 7px 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.live-row .btn.sec { background: #fff; color: var(--accent); }
+.live-row .btn:disabled { opacity: .5; cursor: default; }
 .gx .dl { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; margin-top: 8px; align-items: stretch; }
 .gx .dl .bx { border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; min-width: 0; }
 .gx .dl .bh { font-size: 11px; color: var(--sub); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
@@ -189,6 +196,7 @@ pre.code .k { color: #93C5FD; } pre.code .s { color: var(--code-fg); }
 <ul>
 <li>Geolocation is MaxMind, not Planet (Planet offers none, 13-Nov). PGW calls the MaxMind GeoIP2 Country <b>web service</b> once per session, 300 ms limit; MaxMind's commercial terms rule out the database (01-Dec).</li>
 <li>Any failed lookup (timeout, error, no country, no credit) means a regular AED payment (01-Dec).</li>
+<li>Card 3 has a <b>Live MaxMind lookup</b>: your own IP or a typed IP, looked up for real on the MaxMind web service (trial account, 03-Dec).</li>
 <li>Currencies are chosen in a <b>dual list</b> of all ISO 4217 currencies. Which ones a merchant gets is controlled operationally: the PGW integration team selects only those agreed for MCP (01-Dec).</li>
 <li>Rates come from Planet's daily rate file (template 194). PGW quotes from the <b>Visa section</b>, the higher of the two rates (24-Nov).</li>
 <li>The converted amount is <b>rounded up</b> to the currency's minor unit (24-Nov). Refunds keep the PRD rule: round down, with the last-cent rule on the final refund.</li>
@@ -305,8 +313,33 @@ const COUNTRIES = [
   { c: 'AE', n: 'United Arab Emirates', cur: 'AED', ip: '94.200.3.17' },
   { c: 'JP', n: 'Japan', cur: 'JPY', ip: '126.10.4.2' },
   { c: '--', n: 'No country found', cur: null, ip: '203.0.113.9', res: 'NO_COUNTRY' },
-  { c: 'TO', n: 'MaxMind lookup fails', cur: null, ip: '81.2.69.160', res: 'TIMEOUT' }
+  { c: 'TO', n: 'MaxMind lookup fails', cur: null, ip: '81.2.69.160', res: 'TIMEOUT' },
+  { c: 'LIVE', n: 'Live MaxMind lookup', live: true }
 ];
+// Country-to-currency map (S1). JP, KW, BH, OM map to Phase 2 currencies (inactive).
+const EURO = ['AT','BE','HR','CY','EE','FI','FR','DE','GR','IE','IT','LV','LT','LU','MT','NL','PT','SK','SI','ES'];
+const CMAP = Object.assign({ GB: 'GBP', US: 'USD', SA: 'SAR', QA: 'QAR', IN: 'INR', CN: 'CNY', RU: 'RUB', CH: 'CHF', AU: 'AUD', CA: 'CAD', SG: 'SGD', AE: 'AED', JP: 'JPY', KW: 'KWD', BH: 'BHD', OM: 'OMR' }, Object.fromEntries(EURO.map(c => [c, 'EUR'])));
+// Live lookup through the Lab's server-side /api/geoip (MaxMind GeoIP2 Country web service, S3)
+let LIVE = { input: '', busy: false, r: null, err: null };
+function liveCtry() {
+  const r = LIVE.r;
+  if (!r) return { c: '--', n: 'Live lookup', cur: null, ip: '—', res: LIVE.busy ? 'PENDING' : 'NONE', live: true };
+  const res = r.mcpGeoResult || 'ERROR';
+  return { c: r.country || '--', n: r.countryName || 'Live lookup', cur: res === 'FOUND' ? (CMAP[r.country] || null) : null, ip: r.ip || '—', res: res === 'FOUND' ? null : res, live: true, r };
+}
+async function liveLookup(ip) {
+  LIVE.busy = true; LIVE.err = null; LIVE.r = null; S.sel = null; S.paid = null; render();
+  try {
+    const resp = await fetch('/api/geoip' + (ip ? '?ip=' + encodeURIComponent(ip) : ''), { cache: 'no-store' });
+    const j = await resp.json().catch(() => ({}));
+    if (resp.ok) LIVE.r = j;
+    else { LIVE.err = (j && j.error) || ('HTTP ' + resp.status); LIVE.r = { ip: ip || '—', mcpGeoResult: 'ERROR', maxmindCode: 'HTTP_' + resp.status }; }
+  } catch (e) {
+    LIVE.err = location.protocol === 'file:' ? 'Live lookup works on the published Lab only (pgw-feature-lab.vercel.app).' : 'Request failed: ' + e.message;
+    LIVE.r = { ip: ip || '—', mcpGeoResult: 'ERROR', maxmindCode: 'NETWORK' };
+  }
+  LIVE.busy = false; render();
+}
 // rate = AED -> target, markup included, 7 decimals (as in Planet's sample)
 const FILES = {
   today: { date: '20261124', from: '2026-11-24T00:00:00.000Z', to: '2026-11-25T23:59:59.000Z',
@@ -347,7 +380,7 @@ function exactStr(num, den, tmu) { // num/den in target major units, show 9 - ..
 /* ---------- Derivation ---------- */
 function activeFile() { return S.rf === 'none' ? null : FILES[S.rf]; }
 function derive() {
-  const ctry = COUNTRIES.find(x => x.c === S.geo);
+  const ctry = S.geo === 'LIVE' ? liveCtry() : COUNTRIES.find(x => x.c === S.geo);
   const file = activeFile();
   const steps = []; let stop = null; // stop: {kind:'off'|'aed', why}
   const push = (n, t, res, why) => steps.push({ n, t, res, why });
@@ -370,13 +403,23 @@ function derive() {
   // 5
   let proposed = null;
   const T5 = 'MaxMind web service returns a country for the customer IP';
+  const geoRes = ctry.res || 'FOUND';
+  const GEO_WHY = {
+    TIMEOUT: 'No answer within 300 ms (the same applies to an error or no lookup credit left). ',
+    NO_COUNTRY: 'MaxMind returns no country for this IP. ',
+    ERROR: 'MaxMind returned an error' + (ctry.r && ctry.r.maxmindCode ? ' (' + ctry.r.maxmindCode + ')' : '') + '. ',
+    NOT_CALLED: 'Private or reserved IP: PGW does not send it to MaxMind. ',
+    PENDING: 'Live lookup in progress. ',
+    NONE: 'No live lookup yet: use the buttons in card 3. '
+  };
   if (stop) push(5, T5, 'na', 'MaxMind is not called: each lookup is charged, so PGW calls it only after checks 1 to 4 pass (S3).');
-  else if (!ctry.cur) { push(5, T5, 'stop', (ctry.res === 'TIMEOUT' ? 'No answer within 300 ms (the same applies to an error or no lookup credit left). ' : 'MaxMind returns no country for this IP. ') + 'The payment continues as a regular AED payment. MCP_offered = N.'); stop = 'geo'; }
-  else push(5, T5, 'pass', 'GET /country/' + ctry.ip + ' → country.iso_code ' + ctry.c);
+  else if (geoRes !== 'FOUND') { push(5, T5, 'stop', (GEO_WHY[geoRes] || GEO_WHY.ERROR) + 'The payment continues as a regular AED payment. MCP_offered = N.'); stop = 'geo'; }
+  else push(5, T5, 'pass', 'GET /country/' + ctry.ip + ' → country.iso_code ' + ctry.c + (ctry.live ? ' (live, ' + (ctry.r.cached ? 'demo cache' : ctry.r.elapsedMs + ' ms') + ')' : ''));
   // 6
   if (stop) push(6, 'Country maps to an active MCP currency', 'na');
+  else if (!ctry.cur) { push(6, 'Country maps to an active MCP currency', 'stop', ctry.c + ' (' + ctry.n + ') is not in the country-to-currency map. No currency to propose.'); stop = 'nomap'; }
   else if (ctry.cur === 'AED') { push(6, 'Country maps to an active MCP currency', 'stop', 'AE maps to AED, the order currency. Nothing to convert, so MCP is not offered.'); stop = 'home'; }
-  else if (PHASE2.includes(ctry.cur)) { push(6, 'Country maps to an active MCP currency', 'stop', ctry.c + ' → ' + ctry.cur + ' is inactive: 0 and 3-decimal currencies are Phase 2 (PRD v2 5.3).'); stop = 'p2'; }
+  else if (PHASE2.includes(ctry.cur) || ['KWD', 'BHD', 'OMR'].includes(ctry.cur)) { push(6, 'Country maps to an active MCP currency', 'stop', ctry.c + ' → ' + ctry.cur + ' is inactive: 0 and 3-decimal currencies are Phase 2 (PRD v2 5.3).'); stop = 'p2'; }
   else push(6, 'Country maps to an active MCP currency', 'pass', ctry.c + ' → ' + ctry.cur);
   // 7
   if (stop) push(7, 'Currency is selected for this merchant', 'na');
@@ -441,14 +484,39 @@ function renderCfg() {
 }
 
 /* ---------- Render: controls ---------- */
+function renderLive(d) {
+  const c = d.ctry, r = c.r || {};
+  const notCalled = d.steps[4] && d.steps[4].res === 'na';
+  let h = '<div class="live"><div class="live-row"><button class="btn" id="lvMe"' + (LIVE.busy ? ' disabled' : '') + '>Look up my IP</button></div>' +
+    '<div class="live-row"><input id="lvIp" placeholder="IP, e.g. 81.2.69.142" value="' + esc(LIVE.input) + '" aria-label="IP address to look up"><button class="btn sec" id="lvGo"' + (LIVE.busy ? ' disabled' : '') + '>Look up this IP</button></div></div>';
+  if (LIVE.busy) h += '<p class="hint">Calling MaxMind…</p>';
+  if (LIVE.err) h += '<div class="info">' + esc(LIVE.err) + '</div>';
+  if (c.r) {
+    h += '<dl class="kv" style="margin-top:14px"><dt>Customer IP</dt><dd>' + esc(r.ip || '—') + ' <span class="st ' + (r.ipSource === 'caller' ? 'blue' : 'grey') + '">' + (r.ipSource === 'caller' ? 'your IP' : 'typed') + '</span></dd>' +
+      '<dt>MaxMind call</dt><dd>' + (r.mcpGeoResult === 'NOT_CALLED' ? 'Not sent (private or reserved IP)' : 'GET /geoip/v2.1/country/' + esc(r.ip || '')) + (r.httpStatus ? ' → HTTP ' + r.httpStatus : '') + '</dd>' +
+      '<dt>mcpGeoResult</dt><dd>' + esc(r.mcpGeoResult || 'ERROR') + (r.maxmindCode ? ' (' + esc(r.maxmindCode) + ')' : '') + '</dd>' +
+      '<dt>Country</dt><dd>' + (r.country ? esc(r.country) + ' · ' + esc(r.countryName || '') : '—') + '</dd>' +
+      '<dt>Mapped currency</dt><dd>' + (c.cur ? c.cur + (['JPY', 'KWD', 'BHD', 'OMR'].includes(c.cur) ? ' (inactive, Phase 2)' : '') : (r.country ? 'none (not in the map)' : '—')) + '</dd>' +
+      '<dt>Time</dt><dd>' + (r.cached ? 'demo cache (no query used)' : (r.elapsedMs != null ? r.elapsedMs + ' ms (limit ' + (r.timeoutMs || 300) + ' ms)' : '—')) + '</dd>' +
+      (r.queriesRemaining != null ? '<dt>Queries left</dt><dd>' + Number(r.queriesRemaining).toLocaleString('en-US') + ' <span class="st grey">trial account</span></dd>' : '') + '</dl>';
+  }
+  if (notCalled && c.r) h += '<div class="info">In the real flow PGW would not call MaxMind here: an earlier check already stopped MCP (S3). The lookup above was made for the demo.</div>';
+  h += '<p class="hint">Live: the Lab calls the MaxMind GeoIP2 Country web service through its own server (<code>/api/geoip</code>), so the licence key never reaches the browser. Same rules as S3: 300 ms limit, private IPs not sent, any failure means AED. Each new IP uses one query; the same IP within 10 minutes comes from a demo cache (PGW itself does not cache across sessions).</p>';
+  $('geoOut').innerHTML = h;
+  $('lvMe').onclick = () => liveLookup('');
+  $('lvGo').onclick = () => { const v = $('lvIp').value.trim(); if (v) liveLookup(v); };
+  $('lvIp').oninput = e => { LIVE.input = e.target.value; };
+  $('lvIp').onkeydown = e => { if (e.key === 'Enter') { const v = e.target.value.trim(); if (v) liveLookup(v); } };
+}
 function renderControls(d) {
   $('oSrc').value = S.src;
   $('oAmt').value = S.amt;
   $('oCur').innerHTML = ['AED', 'USD'].map(c => '<button class="chip" data-ocur="' + c + '" aria-pressed="' + (S.ocur === c) + '">' + c + '</button>').join('');
   $('oCur').querySelectorAll('[data-ocur]').forEach(b => b.onclick = () => { S.ocur = b.dataset.ocur; S.sel = null; S.paid = null; render(); });
   $('geo').innerHTML = COUNTRIES.map(x => '<button class="chip" data-geo="' + x.c + '" aria-pressed="' + (S.geo === x.c) + '">' + esc(x.n) + (x.cur ? '<small>' + x.cur + '</small>' : '') + '</button>').join('');
-  $('geo').querySelectorAll('[data-geo]').forEach(b => b.onclick = () => { S.geo = b.dataset.geo; S.sel = null; S.paid = null; render(); });
+  $('geo').querySelectorAll('[data-geo]').forEach(b => b.onclick = () => { S.geo = b.dataset.geo; S.sel = null; S.paid = null; if (S.geo === 'LIVE' && !LIVE.r && !LIVE.busy) { liveLookup(''); return; } render(); });
   const c = d.ctry;
+  if (c.live) { renderLive(d); return; }
   $('geoOut').innerHTML = '<dl class="kv" style="margin-top:14px"><dt>Customer IP</dt><dd>' + c.ip + ' <span class="st grey">dummy</span></dd><dt>MaxMind call</dt><dd>' + (d.steps[4] && d.steps[4].res === 'na' ? 'Not called (an earlier check stopped MCP)' : 'GET /geoip/v2.1/country/' + c.ip) + '</dd><dt>mcpGeoResult</dt><dd>' + (d.steps[4] && d.steps[4].res === 'na' ? 'NOT_CALLED' : (c.res || 'FOUND')) + '</dd><dt>Country</dt><dd>' + (c.cur ? c.c : '—') + '</dd><dt>Mapped currency</dt><dd>' + (c.cur ? c.cur + (PHASE2.includes(c.cur) ? ' (inactive, Phase 2)' : '') : '—') + '</dd></dl>' +
     '<p class="hint">PGW calls the MaxMind GeoIP2 Country web service once per session, with a 300 ms limit, and only after checks 1 to 4 pass (each lookup is charged). It maps the country to a currency with its own country-to-currency table. A timeout, an error or no country means a regular AED payment (S3).</p>' +
     (c.c === 'AE' ? '<div class="info">A customer in the UAE maps to AED, the order currency. MCP is not offered: AED only, no selector (25-Nov).</div>' : '');
