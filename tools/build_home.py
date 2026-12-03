@@ -30,9 +30,10 @@ SECTIONS = [
         {
             "name": "Direct Debit", "href": "direct-debit/", "meta": "UAE Direct Debit Marketplace (DDS)",
             "line": "Recurring bank-to-bank collections under a signed contract, with frequency-based debits, from the Merchant Portal.",
-            "systems": ["DD Backend (new)", "DDS", "Merchant Portal", "APEX", "MA", "PGW config"],
+            "systems": ["DD Backend (new)", "DDS", "Merchant Portal", "APEX", "MA", "APM Hub"],
             "docs": [("Product Document", "v2.7", "direct-debit/docs/product.html")],
             "pages": [("Merchant Portal prototype", "https://merchant-portal-replica.vercel.app/direct-debit")],
+            "golive": [("Go-live checklist", "direct-debit/go-live.html")],
             "note": "Visual pages are being built.",
         },
     ]),
@@ -103,14 +104,17 @@ def card(f, status):
     has_lab = bool(f["href"])
     docs = "".join(f'<li>{link(l, h)}<span class="ver">{e(v)}</span></li>' for l, v, h in f["docs"])
     pages = "".join(f"<li>{link(l, h)}</li>" for l, h in f["pages"])
+    golive = "".join(f"<li>{link(l, h)}</li>" for l, h in f.get("golive", []))
     cols = ""
-    if docs or pages:
+    if docs or pages or golive:
         cols = '<div class="feat-cols">'
         if docs:
             cols += f'<div><h4>Documents</h4><ul class="eps">{docs}</ul></div>'
         if pages:
             ttl = "Prototype" if all(h.startswith("http") for _, h in f["pages"]) else "Visual pages"
             cols += f'<div><h4>{ttl}</h4><ul class="eps">{pages}</ul></div>'
+        if golive:
+            cols += f'<div><h4>Go-live</h4><ul class="eps">{golive}</ul></div>'
         cols += "</div>"
     note = f'<p class="note">{e(f["note"])}</p>' if f["note"] else ""
     systems = "".join(f"<li>{e(s)}</li>" for s in f["systems"])
@@ -119,10 +123,10 @@ def card(f, status):
     cls = "feat" + ("" if has_lab else " nolab") + (" small" if status == "next" else "")
     return f"""<article class="{cls}" id="{e(f['name'].lower().replace(' ', '-'))}">
 <p class="feat-meta">{e(f['meta'])}</p>
-<h3>{title}</h3>
+<div class="feat-title"><h3>{title}</h3>{open_}</div>
 <p class="feat-line">{e(f['line'])}</p>
 {cols}{note}
-<div class="feat-foot"><span class="lbl">Systems</span><ul class="sys">{systems}</ul>{open_}</div>
+<div class="feat-foot"><span class="lbl">Systems</span><ul class="sys">{systems}</ul></div>
 </article>"""
 
 
@@ -169,7 +173,7 @@ CSS = """
 .feat h3 a{color:inherit;text-decoration:none}.feat h3 a:hover{color:var(--accent)}
 .feat-line{margin:10px 0 16px;color:var(--text)}
 .feat-cols,.note{margin-bottom:18px}
-.feat-cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;flex:1}
+.feat-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;flex:1}
 .feat h4{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
 .eps{list-style:none;margin:0;padding:0}
 .eps li{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:5px 0}
@@ -182,7 +186,11 @@ CSS = """
 .lbl{font:12px var(--mono);color:var(--muted)}
 .sys{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .sys li{font:12px var(--mono);padding:2px 9px;background:#F1F5F9;color:#334155;border-radius:999px}
-.open{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--accent);text-decoration:none}
+.feat-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-top:2px}
+.feat-title h3{margin:0}
+.open{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--accent);text-decoration:none;white-space:nowrap;padding:6px 12px;border:1px solid #BFDBFE;border-radius:999px;background:#EFF6FF;transition:background .2s,border-color .2s}
+.open:hover{background:#DBEAFE;border-color:var(--accent)}
+.open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .open .ic{width:14px;height:14px}
 .ic{display:inline-block;vertical-align:middle}
 @media (max-width:1100px){.feats{grid-template-columns:minmax(0,1fr)}}

@@ -40,7 +40,7 @@
 .feat h3 a{color:inherit;text-decoration:none}.feat h3 a:hover{color:var(--accent)}
 .feat-line{margin:10px 0 16px;color:var(--text)}
 .feat-cols,.note{margin-bottom:18px}
-.feat-cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;flex:1}
+.feat-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;flex:1}
 .feat h4{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
 .eps{list-style:none;margin:0;padding:0}
 .eps li{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:5px 0}
@@ -53,7 +53,11 @@
 .lbl{font:12px var(--mono);color:var(--muted)}
 .sys{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .sys li{font:12px var(--mono);padding:2px 9px;background:#F1F5F9;color:#334155;border-radius:999px}
-.open{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--accent);text-decoration:none}
+.feat-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-top:2px}
+.feat-title h3{margin:0}
+.open{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--accent);text-decoration:none;white-space:nowrap;padding:6px 12px;border:1px solid #BFDBFE;border-radius:999px;background:#EFF6FF;transition:background .2s,border-color .2s}
+.open:hover{background:#DBEAFE;border-color:var(--accent)}
+.open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .open .ic{width:14px;height:14px}
 .ic{display:inline-block;vertical-align:middle}
 @media (max-width:1100px){.feats{grid-template-columns:minmax(0,1fr)}}
@@ -80,41 +84,41 @@
 <div class="sec-head"><span class="badge b-done"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg>Solutioning complete</span><p class="sec-lead">Solution documents written and agreed.</p></div>
 <div class="feats n2"><article class="feat" id="split-payout">
 <p class="feat-meta">MVP</p>
-<h3 id="split-payout-2"><a href="split-payout/">Split Payout</a></h3>
+<div class="feat-title"><h3 id="split-payout-2"><a href="split-payout/">Split Payout</a></h3><a class="open" href="split-payout/">Open Split Payout <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
 <p class="feat-line">One partner order, paid out to the partner and its vendors from one transaction.</p>
 <div class="feat-cols"><div><h4 id="documents">Documents</h4><ul class="eps"><li><a href="split-payout/docs/product.html">Product document</a><span class="ver">v1.6</span></li><li><a href="split-payout/docs/stories.html">PGW dev stories</a><span class="ver">v0.6</span></li></ul></div><div><h4 id="visual-pages">Visual pages</h4><ul class="eps"><li><a href="split-payout/end-to-end.html">End-to-end view</a></li><li><a href="split-payout/money-flow.html">Money flow</a></li><li><a href="split-payout/onboarding.html">Onboarding</a></li><li><a href="split-payout/split-modes.html">Split modes</a></li><li><a href="split-payout/simulator.html">Config &amp; Payment Simulator</a></li><li><a href="split-payout/advice-lifecycle.html">Advice lifecycle</a></li><li><a href="split-payout/what-can-go-wrong.html">What can go wrong</a></li></ul></div></div>
-<div class="feat-foot"><span class="lbl">Systems</span><ul class="sys"><li>PGW</li><li>APEX</li><li>MA</li><li>Merchant Portal</li></ul><a class="open" href="split-payout/">Open Split Payout <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+<div class="feat-foot"><span class="lbl">Systems</span><ul class="sys"><li>PGW</li><li>APEX</li><li>MA</li><li>Merchant Portal</li></ul></div>
 </article>
 <article class="feat" id="direct-debit">
 <p class="feat-meta">UAE Direct Debit Marketplace (DDS)</p>
-<h3 id="direct-debit-2"><a href="direct-debit/">Direct Debit</a></h3>
+<div class="feat-title"><h3 id="direct-debit-2"><a href="direct-debit/">Direct Debit</a></h3><a class="open" href="direct-debit/">Open Direct Debit <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
 <p class="feat-line">Recurring bank-to-bank collections under a signed contract, with frequency-based debits, from the Merchant Portal.</p>
-<div class="feat-cols"><div><h4 id="documents-2">Documents</h4><ul class="eps"><li><a href="direct-debit/docs/product.html">Product Document</a><span class="ver">v2.7</span></li></ul></div><div><h4 id="prototype">Prototype</h4><ul class="eps"><li><a href="https://merchant-portal-replica.vercel.app/direct-debit" target="_blank" rel="noopener">Merchant Portal prototype<svg class="ic ext" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h4v4M13 3L7 9M11 9.5V13H3V5h3.5"/></svg></a></li></ul></div></div><p class="note">Visual pages are being built.</p>
-<div class="feat-foot"><span class="lbl">Systems</span><ul class="sys"><li>DD Backend (new)</li><li>DDS</li><li>Merchant Portal</li><li>APEX</li><li>MA</li><li>PGW config</li></ul><a class="open" href="direct-debit/">Open Direct Debit <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+<div class="feat-cols"><div><h4 id="documents-2">Documents</h4><ul class="eps"><li><a href="direct-debit/docs/product.html">Product Document</a><span class="ver">v2.7</span></li></ul></div><div><h4 id="prototype">Prototype</h4><ul class="eps"><li><a href="https://merchant-portal-replica.vercel.app/direct-debit" target="_blank" rel="noopener">Merchant Portal prototype<svg class="ic ext" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h4v4M13 3L7 9M11 9.5V13H3V5h3.5"/></svg></a></li></ul></div><div><h4 id="go-live">Go-live</h4><ul class="eps"><li><a href="direct-debit/go-live.html">Go-live checklist</a></li></ul></div></div><p class="note">Visual pages are being built.</p>
+<div class="feat-foot"><span class="lbl">Systems</span><ul class="sys"><li>DD Backend (new)</li><li>DDS</li><li>Merchant Portal</li><li>APEX</li><li>MA</li><li>APM Hub</li></ul></div>
 </article></div>
 </section>
 <section class="sec st-works" id="works">
 <div class="sec-head"><span class="badge b-works"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>In the works</span><p class="sec-lead">Solution being written; pages follow the documents.</p></div>
 <div class="feats n2"><article class="feat" id="mcp">
 <p class="feat-meta">Multi-currency pricing</p>
-<h3 id="mcp-2"><a href="mcp/">MCP</a></h3>
+<div class="feat-title"><h3 id="mcp-2"><a href="mcp/">MCP</a></h3><a class="open" href="mcp/">Open MCP <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
 <p class="feat-line">The customer pays on HPP in their own currency; the merchant stays in AED.</p>
 <div class="feat-cols"><div><h4 id="documents-3">Documents</h4><ul class="eps"><li><a href="mcp/docs/requirements.html">Solution requirements</a><span class="ver">v3.1</span></li><li><a href="mcp/docs/stories.html">PGW dev stories</a><span class="ver">v0.2</span></li></ul></div><div><h4 id="visual-pages-2">Visual pages</h4><ul class="eps"><li><a href="mcp/end-to-end.html">End-to-end view</a></li><li><a href="mcp/hpp-simulator.html">HPP simulator</a></li><li><a href="mcp/calculator.html">Calculator</a></li><li><a href="mcp/order-model.html">Order model</a></li><li><a href="mcp/federation-enrichment.html">Federation and enrichment</a></li></ul></div></div><p class="note">Planned: Rate file lifecycle, What can go wrong. Parked: Federation and enrichment.</p>
-<div class="feat-foot"><span class="lbl">Systems</span><ul class="sys"><li>PGW</li><li>HPP</li><li>MaxMind</li><li>APEX</li><li>Postilion</li><li>Planet</li></ul><a class="open" href="mcp/">Open MCP <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+<div class="feat-foot"><span class="lbl">Systems</span><ul class="sys"><li>PGW</li><li>HPP</li><li>MaxMind</li><li>APEX</li><li>Postilion</li><li>Planet</li></ul></div>
 </article>
 <article class="feat" id="network-tokenization">
 <p class="feat-meta">Visa network token mandate</p>
-<h3 id="network-tokenization-2"><a href="network-tokenization/">Network Tokenization</a></h3>
+<div class="feat-title"><h3 id="network-tokenization-2"><a href="network-tokenization/">Network Tokenization</a></h3><a class="open" href="network-tokenization/">Open Network Tokenization <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
 <p class="feat-line">Saved-card (CIT and MIT) payments sent with the scheme token on MPGS and CyberSource; PGW records it on every transaction.</p>
 <div class="feat-cols"><div><h4 id="documents-4">Documents</h4><ul class="eps"><li><a href="network-tokenization/docs/stories.html">PGW dev stories</a><span class="ver">v1.2</span></li></ul></div><div><h4 id="visual-pages-3">Visual pages</h4><ul class="eps"><li><a href="network-tokenization/token-layers.html">Token layers</a></li><li><a href="network-tokenization/payment-explorer.html">Payment explorer</a></li><li><a href="network-tokenization/what-pgw-records.html">What PGW records</a></li><li><a href="network-tokenization/switches-and-rollout.html">Switches and rollout</a></li><li><a href="network-tokenization/not-yet-defined.html">Not yet defined</a></li></ul></div></div><p class="note">Parked: NT-A1 (APEX keys), NT-X (token status). Guest checkout in POC.</p>
-<div class="feat-foot"><span class="lbl">Systems</span><ul class="sys"><li>PGW</li><li>MPGS</li><li>CyberSource</li><li>PGW config</li><li>APEX (parked)</li></ul><a class="open" href="network-tokenization/">Open Network Tokenization <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+<div class="feat-foot"><span class="lbl">Systems</span><ul class="sys"><li>PGW</li><li>MPGS</li><li>CyberSource</li><li>PGW config</li><li>APEX (parked)</li></ul></div>
 </article></div>
 </section>
 <section class="sec st-next" id="next">
 <div class="sec-head"><span class="badge b-next"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>To work on next</span><p class="sec-lead">Scoping and discovery.</p></div>
 <div class="feats n1"><article class="feat nolab small" id="pay-by-bank">
 <p class="feat-meta">via Lean Technologies</p>
-<h3 id="pay-by-bank-2">Pay by Bank</h3>
+<div class="feat-title"><h3 id="pay-by-bank-2">Pay by Bank</h3></div>
 <p class="feat-line">Account-to-account payment through Open Finance; the customer approves in their bank app.</p>
 
 <div class="feat-foot"><span class="lbl">Systems</span><ul class="sys"><li>PGW</li><li>APEX</li><li>MA</li><li>Merchant Portal</li><li>Lean (new)</li></ul></div>
