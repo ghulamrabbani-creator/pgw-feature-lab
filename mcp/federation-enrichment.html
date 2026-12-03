@@ -60,7 +60,7 @@ ul.open li { margin: 4px 0; }
 <p class="lead">The same purchase and two refunds reach APEX twice: in real time from PGW, and at day end through Postilion's PTLF, built from PGW's enrichment file. Both must carry the same values. This page shows the enrichment record row by row and what APEX receives. The real-time federation is still waiting for APEX's field names.</p>
 <div class="vp-meta">
 <span class="tag warn">Illustrative</span>
-<span class="tag grey">Reflects solution requirements v3.1 and PGW stories v0.2 (01-Dec-2026)</span>
+<span class="tag grey">Reflects solution requirements v3.2 and PGW stories v0.3 (03-Dec-2026)</span>
 <a href="docs/stories.html#s9-be-enrichment-file-to-postilion">Stories: S9 →</a>
 <a href="docs/stories.html#s8-be-federation-to-apex-parked-waiting-on-p4">S8 →</a>
 <a href="docs/requirements.html#postilion-musaad-haider">Requirements 8.4 →</a>
@@ -101,40 +101,40 @@ ul.open li { margin: 4px 0; }
 <tr class="id"><td class="n">5</td><td class="fn">RRN</td><td>Identification only</td><td class="v">633500000001</td><td class="v">633600000002</td><td class="v">633700000003</td></tr>
 <tr class="id"><td class="n">6</td><td class="fn">Auth_Code</td><td>Identification only</td><td class="v">100001</td><td class="v">100002</td><td class="v">100003</td></tr>
 <tr class="id"><td class="n">7</td><td class="fn">Transaction_Date</td><td>Identification only</td><td class="v">24-11-2026</td><td class="v">25-11-2026</td><td class="v">26-11-2026</td></tr>
-<tr><td class="n">8</td><td class="fn">Merchant_Initiated_Amount</td><td>PTLF Amount</td><td class="v">100.00</td><td class="v">60.00</td><td class="v">40.00</td></tr>
-<tr><td class="n">9</td><td class="fn">Merchant_Initiated_Currency</td><td>PTLF Tran Currency Code</td><td class="v">AED</td><td class="v">AED</td><td class="v">AED</td></tr>
+<tr><td class="n">8</td><td class="fn">Merchant_Initiated_Amount</td><td>PTLF field 9 Amount</td><td class="v">100.00</td><td class="v">60.00</td><td class="v">40.00</td></tr>
+<tr><td class="n">9</td><td class="fn">Merchant_Initiated_Currency</td><td>PTLF field 13 Transaction Currency (sent as 784)</td><td class="v">AED</td><td class="v">AED</td><td class="v">AED</td></tr>
 <tr><td class="n">10</td><td class="fn">Processor_Amount</td><td><code>userData</code> TXN_AMT_MCP</td><td class="v">21.37</td><td class="v">12.82</td><td class="v">8.55</td></tr>
 <tr><td class="n">11</td><td class="fn">Processor_Currency</td><td><code>userData</code> TXN_CURR_MCP</td><td class="v">GBP</td><td class="v">GBP</td><td class="v">GBP</td></tr>
-<tr><td class="n">12</td><td class="fn">AED_Equivalent_Amount</td><td>PTLF Settlement Amount</td><td class="e">empty</td><td class="e">empty</td><td class="e">empty</td></tr>
+<tr><td class="n">12</td><td class="fn">AED_Equivalent_Amount</td><td>PTLF field 10 Settlement Amount</td><td class="e">empty</td><td class="e">empty</td><td class="e">empty</td></tr>
 <tr><td class="n">13</td><td class="fn">Exchange_Rate_Applied (Processing currency to AED)</td><td><code>userData</code> EXCH_MCP (PayGlocal's auth → AED rate)</td><td class="e">empty</td><td class="e">empty</td><td class="e">empty</td></tr>
-<tr class="new"><td class="n">14</td><td class="fn">Order_Auth_FX_Rate<span class="pill new">new</span></td><td>Cardholder ConvRate (<code>userData</code> key named by APEX)</td><td class="v">0.2137000</td><td class="v">0.2137000</td><td class="v">0.2137000</td></tr>
+<tr class="new"><td class="n">14</td><td class="fn">Order_Auth_FX_Rate<span class="pill new">new</span></td><td><code>userData</code>, new key put in by Postilion → Cardholder ConvRate <span class="pill hold">key name pending Emcrey</span></td><td class="v">0.2137000</td><td class="v">0.2137000</td><td class="v">0.2137000</td></tr>
 </tbody></table></div>
-<p class="info">Refund rows carry their own RRN, authorization code, date and amounts, and the <b>purchase</b> rate in column 14. Refund 2 is the last-cent refund: 21.37 − 12.82 = 8.55 (<a href="calculator.html#try=refund-60-40">Calculator</a>). PGW copies stored values; nothing is recalculated.</p>
+<p class="info">The file has no <code>userData</code> column: Postilion builds the PTLF <code>userData</code> keys from columns 10, 11, 13 and 14. Refund rows carry their own RRN, authorization code, date and amounts, and the <b>purchase</b> rate in column 14. Refund 2 is the last-cent refund: 21.37 − 12.82 = 8.55 (<a href="calculator.html#try=refund-60-40">Calculator</a>). PGW copies stored values; nothing is recalculated.</p>
 <p class="hint" style="margin-top:14px">As it appears in the files (header shown once; each data line is in the file of its own day):</p>
 <pre class="csv" style="font:12px/1.5 var(--mono);background:#0F172A;color:#E2E8F0;padding:12px 14px;border-radius:8px;overflow-x:auto;white-space:pre">CYBS_MID,CYBS_Order_ID,Network_Tracking_Id,Payglocal_Order_Id,RRN,Auth_Code,Transaction_Date,Merchant_Initiated_Amount,Merchant_Initiated_Currency,Processor_Amount,Processor_Currency,AED_Equivalent_Amount,Exchange_Rate_Applied (Processing currency to AED),Order_Auth_FX_Rate
 100000001,0f3c7a10-0000-4000-8000-000000000001,,0f3c7a10-0000-4000-8000-000000000001,633500000001,100001,24-11-2026,100.00,AED,21.37,GBP,,,0.2137000
 100000001,0f3c7a10-0000-4000-8000-000000000001,,0f3c7a10-0000-4000-8000-000000000001,633600000002,100002,25-11-2026,60.00,AED,12.82,GBP,,,0.2137000
 100000001,0f3c7a10-0000-4000-8000-000000000001,,0f3c7a10-0000-4000-8000-000000000001,633700000003,100003,26-11-2026,40.00,AED,8.55,GBP,,,0.2137000</pre>
-<p class="note"><b>Still to fix with Postilion (P5):</b> where the PTLF settlement currency comes from (the layout has no column for it), delivery path and time, file extension, rate decimals (PGW holds 7, the PTLF takes 5), a header-only file on a day without MCP, unsigned amounts, a purchase voided before clearing, and whether MCP legs also stay in PGW's existing enrichment file.</p>
+<p class="note"><b>Still to fix with Postilion (P5):</b> where the PTLF settlement currency comes from (the layout has no column for it), the <code>userData</code> key for column 14, PTLF field 46 Exchange Rate for MCP rows, delivery path and time, file extension, a header-only file on a day without MCP, unsigned amounts, a purchase voided before clearing, and whether MCP legs also stay in PGW's existing enrichment file.</p>
 </div>
 </section>
 
 <section class="card" id="c-ptlf">
 <header><span class="num">3</span><h2 id="what-apex-receives-in-the-ptlf">What APEX receives in the PTLF</h2><span class="who">Postilion → APEX · requirements 8.3</span></header>
 <div class="in">
-<p class="hint">All other PTLF fields come from the DCF/TC33, as for a regular transaction. Postilion sets <code>IS_MCP</code> = 1 on every row from PGW's file.</p>
+<p class="hint">PTLF v1.5 fields. All other PTLF fields come from the DCF/TC33, as for a regular transaction. Postilion sets <code>IS_MCP</code> = 1 on every row from PGW's file. Currency fields are ISO numeric (N 3), as Postilion sends them today; only <code>TXN_CURR_MCP</code> carries the alpha code. The rate goes in <code>userData</code> with all 7 decimals. APEX's MCP fields come in APEX API v1.31 (Emcrey; v1.30 has none).</p>
 <div class="tw"><table class="rec">
 <thead><tr><th>PTLF field</th><th>Purchase</th><th>Refund 1</th><th>Refund 2</th></tr></thead>
 <tbody>
-<tr><td class="fn">Amount</td><td class="v">100.00</td><td class="v">60.00</td><td class="v">40.00</td></tr>
-<tr><td class="fn">Tran Currency Code</td><td class="v">AED</td><td class="v">AED</td><td class="v">AED</td></tr>
-<tr><td class="fn">Settlement Currency Code<span class="pill hold">source to confirm</span></td><td class="v">SAR</td><td class="v">SAR</td><td class="v">SAR</td></tr>
-<tr><td class="fn">Settlement Amount</td><td class="e">empty: APEX works out settlement on AED</td><td class="e">empty</td><td class="e">empty</td></tr>
+<tr><td class="fn">9 Amount</td><td class="v">100.00</td><td class="v">60.00</td><td class="v">40.00</td></tr>
+<tr><td class="fn">13 Transaction Currency</td><td class="v">784 (AED)</td><td class="v">784</td><td class="v">784</td></tr>
+<tr><td class="fn">14 Settlement Currency<span class="pill hold">source: pending Postilion</span></td><td class="v">682 (SAR)</td><td class="v">682</td><td class="v">682</td></tr>
+<tr><td class="fn">10 Settlement Amount<span class="pill hold">empty accepted: pending Emcrey</span></td><td class="e">empty: APEX works out settlement on AED</td><td class="e">empty</td><td class="e">empty</td></tr>
 <tr><td class="fn">IS_MCP<span class="pill ud">userData</span></td><td class="v">1</td><td class="v">1</td><td class="v">1</td></tr>
 <tr><td class="fn">TXN_AMT_MCP<span class="pill ud">userData</span></td><td class="v">21.37</td><td class="v">12.82</td><td class="v">8.55</td></tr>
 <tr><td class="fn">TXN_CURR_MCP<span class="pill ud">userData</span></td><td class="v">GBP</td><td class="v">GBP</td><td class="v">GBP</td></tr>
 <tr><td class="fn">EXCH_MCP<span class="pill ud">userData</span></td><td class="e">empty</td><td class="e">empty</td><td class="e">empty</td></tr>
-<tr><td class="fn">(rate key from APEX)<span class="pill ud">userData</span><span class="pill hold">name awaited</span></td><td class="v">0.21370</td><td class="v">0.21370</td><td class="v">0.21370</td></tr>
+<tr><td class="fn">(rate key, from column 14)<span class="pill ud">userData</span><span class="pill hold">name pending Emcrey</span></td><td class="v">0.2137000</td><td class="v">0.2137000</td><td class="v">0.2137000</td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -142,7 +142,7 @@ ul.open li { margin: 4px 0; }
 <section class="card" id="c-fed">
 <header><span class="num">4</span><h2 id="real-time-federation">Real-time federation</h2><span class="who"><a href="docs/stories.html#s8-be-federation-to-apex-parked-waiting-on-p4">S8</a> · parked</span></header>
 <div class="in">
-<p class="hint">The content is agreed with APEX (23-Nov). Exact field names, formats and the handling of <code>settlementAmount</code> and <code>exchangeRate</code> were asked on 27-Nov and followed up on 01-Dec. Names below are APEX's working names.</p>
+<p class="hint">The content is agreed with APEX (23-Nov). Exact field names, formats and the handling of <code>settlementAmount</code> and <code>exchangeRate</code> were asked on 27-Nov and followed up on 01-Dec and 03-Dec. Names below are APEX's working names; the final names come in APEX API v1.31 (Emcrey).</p>
 <div class="tw"><table class="rec">
 <thead><tr><th>APEX field</th><th>Working name</th><th>Purchase</th><th>Refund 1</th><th>Refund 2</th></tr></thead>
 <tbody>
@@ -152,14 +152,14 @@ ul.open li { margin: 4px 0; }
 <tr><td class="fn">Cardholder Amount</td><td class="v">txn_amt_mcp</td><td class="v">21.37</td><td class="v">12.82</td><td class="v">8.55</td></tr>
 <tr><td class="fn">Cardholder Currency</td><td class="v">txn_curr_mcp</td><td class="v">GBP</td><td class="v">GBP</td><td class="v">GBP</td></tr>
 <tr><td class="fn">Transaction Identifier</td><td class="v">is_MCP</td><td class="v">Y</td><td class="v">Y</td><td class="v">Y</td></tr>
-<tr><td class="fn">Cardholder ConvRate</td><td class="v">exch_mcp <span class="pill hold">to confirm</span></td><td class="v">0.2137000</td><td class="v">0.2137000</td><td class="v">0.2137000</td></tr>
+<tr><td class="fn">Cardholder ConvRate</td><td class="v">exch_mcp <span class="pill hold">pending Emcrey · 7 decimals</span></td><td class="v">0.2137000</td><td class="v">0.2137000</td><td class="v">0.2137000</td></tr>
 </tbody></table></div>
-<p class="note"><b>To confirm with APEX:</b> the PTLF <code>userData</code> key <code>EXCH_MCP</code> carries PayGlocal's auth → settlement rate and is empty for Geidea MCP. APEX's field for the order → transaction rate must be a different field. APEX uses the 7-decimal rate from this federation for DTF field 20 to Planet; the PTLF carries only 5 decimals.</p>
+<p class="note"><b>To confirm with APEX:</b> the PTLF <code>userData</code> key <code>EXCH_MCP</code> carries PayGlocal's auth → settlement rate and is empty for Geidea MCP. APEX's field for the order → transaction rate must be a different field. Both routes carry the rate with all 7 decimals; APEX uses it for DTF field 20 to Planet. APEX is asked to confirm that ConvRate holds 7 decimals.</p>
 <p class="info">APEX treats the federation's <code>Y</code> and the PTLF's <code>IS_MCP</code> = 1 as the same indicator. A transaction flagged on one route and not the other goes to an exception visible to Operations daily.</p>
 </div>
 </section>
 
-<p class="src">Sources: MCP solution requirements v3.1 sections 8.3 and 8.4; PGW stories v0.2 S8 and S9 (01-Dec-2026, drafts); enrichment mapping agreed with Postilion 27-Nov-2026 and sent to APEX the same day.</p>
+<p class="src">Sources: MCP solution requirements v3.2 sections 8.3 and 8.4; PGW stories v0.3 S8 and S9 (03-Dec-2026, drafts); Emcrey PTLF v1.5; enrichment mapping agreed with Postilion 27-Nov-2026 and sent to APEX the same day.</p>
 </main>
 <script src="../assets/search.js" defer></script>
 </body>

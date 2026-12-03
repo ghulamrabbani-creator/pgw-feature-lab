@@ -62,7 +62,7 @@
 <li class="l1"><a href="#s8-be-federation-to-apex-parked-waiting-on-p4">S8 — BE – Federation to APEX (parked: waiting on P4)</a></li>
 <li class="l2"><a href="#background-7">Background</a></li>
 <li class="l2"><a href="#story-summary-7">Story summary</a></li>
-<li class="l2"><a href="#what-is-known-to-complete-when-p4-is-received">What is known (to complete when P4 is received)</a></li>
+<li class="l2"><a href="#what-is-known-to-complete-when-p4-is-received-apex-api-v1.31">What is known (to complete when P4 is received: APEX API v1.31)</a></li>
 <li class="l2"><a href="#acceptance-criteria-7">Acceptance criteria</a></li>
 <li class="l1"><a href="#s9-be-enrichment-file-to-postilion">S9 — BE – Enrichment file to Postilion</a></li>
 <li class="l2"><a href="#background-8">Background</a></li>
@@ -73,21 +73,21 @@
 <li class="l1"><a href="#open-points">Open points</a></li>
 </ol></aside>
 <main>
-<div class="doc-meta"><span class="tag">v0.2</span><span class="tag grey">01-Dec-2026</span><span class="tag grey">Source: MCP - PGW Dev Stories v0.2 (01-Dec-2026).docx</span></div>
+<div class="doc-meta"><span class="tag">v0.3</span><span class="tag grey">03-Dec-2026</span><span class="tag grey">Source: MCP - PGW Dev Stories v0.3 (03-Dec-2026).docx</span></div>
 <article class="doc">
-<p>Version 0.2 draft · 01-Dec-2026 · Prepared by Ghulam Rabbani (Product)<br />
+<p>Version 0.3 draft · 03-Dec-2026 · Prepared by Ghulam Rabbani (Product)<br />
 Team: PGW engineering<br />
-Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
-<p>Changes from 0.1: S1 currency selection is a dual list of all ISO 4217 currencies; which currencies a merchant gets is controlled operationally (no system flag). S3 is now a MaxMind web service lookup, one per HPP session, replacing the downloaded database; the country lookup moves from S4 to S3. S9 written in Postilion’s PayGlocal file layout (13 columns) plus one column. S8 lists what is known so far. P2, P4, P5 and the open points updated.</p>
+Reference: MCP – Solution Requirements v3.2 (03-Dec-2026)</p>
+<p>Changes from 0.2: S9 column 14 is passed with all 7 decimals, and Postilion puts it into a PTLF <code>userData</code> key; S9 shows where each column goes in the PTLF. S8 lists the APEX fields expected in APEX API v1.31 (Emcrey). S6 and S9: manual refunds through Postilion are allowed for MCP, outside PGW. P4, P5 and the open points updated.</p>
 <p>These stories are the requirement. Each story can be read alone. A story refers to another story only for work that must be built first.</p>
 <h1 id="story-map">Story map</h1>
 <table>
 <colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
+<col style="width: 1%" />
+<col style="width: 15%" />
+<col style="width: 55%" />
+<col style="width: 3%" />
+<col style="width: 23%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -153,7 +153,7 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 <td>BE – Federation to APEX</td>
 <td>MCP fields in createTransaction.</td>
 <td>S5, P4</td>
-<td>Parked: waiting on APEX field names and the <code>settlementAmount</code> answer</td>
+<td>Parked: waiting on APEX API v1.31 (Emcrey) and the <code>settlementAmount</code> answer</td>
 </tr>
 <tr class="odd">
 <td>S9</td>
@@ -166,12 +166,12 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 </table>
 <p><strong>Build order:</strong> S1, S2 and S3 in parallel → S4 → S5 → S6, S7, S9. S8 after P4.</p>
 <h1 id="prerequisites-not-pgw-work">Prerequisites (not PGW work)</h1>
-<table>
+<table style="width:100%;">
 <colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
+<col style="width: 1%" />
+<col style="width: 82%" />
+<col style="width: 5%" />
+<col style="width: 10%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -202,13 +202,13 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 </tr>
 <tr class="even">
 <td>P4</td>
-<td>APEX field names and formats for the cardholder fields; whether PGW keeps sending <code>settlementAmount</code> and <code>exchangeRate</code> for MCP.</td>
+<td>APEX field names and formats for the cardholder fields, expected in APEX API v1.31 (Emcrey; v1.30 has none), including ConvRate with 7 decimals; whether PGW keeps sending <code>settlementAmount</code> and <code>exchangeRate</code> for MCP.</td>
 <td>S8</td>
-<td>APEX team (followed up 01-Dec)</td>
+<td>APEX team (followed up 01-Dec and 03-Dec)</td>
 </tr>
 <tr class="odd">
 <td>P5</td>
-<td>Enrichment file, remaining details: delivery path and time, file extension, rate decimals (7 or 5), empty file on a day with no MCP leg, voided purchases, whether MCP legs also stay in PGW’s existing enrichment file, and where Postilion takes the merchant’s settlement currency from (the layout has no column for it). Layout, header, delimiter and date format known from Postilion’s PayGlocal file.</td>
+<td>Enrichment file, remaining details: the PTLF <code>userData</code> key that carries column 14 (after P4), delivery path and time, file extension, empty file on a day with no MCP leg, voided purchases, whether MCP legs also stay in PGW’s existing enrichment file, and where Postilion takes the merchant’s settlement currency from (the layout has no column for it). Layout, header, delimiter and date format known from Postilion’s PayGlocal file.</td>
 <td>S9 (go-live)</td>
 <td>Ghulam Rabbani with the Postilion team</td>
 </tr>
@@ -246,8 +246,8 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 <h2 id="story-summary">Story summary</h2>
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 20%" />
+<col style="width: 79%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -290,10 +290,10 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 <h3 id="settings-in-data-live-and-test-separately">1. Settings in <code>data</code> (Live and Test separately)</h3>
 <table>
 <colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
+<col style="width: 22%" />
+<col style="width: 15%" />
+<col style="width: 8%" />
+<col style="width: 53%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -326,9 +326,9 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 <p>Store as configuration. Do not write the values in code.</p>
 <table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 8%" />
+<col style="width: 23%" />
+<col style="width: 68%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -364,8 +364,8 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 </ol>
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 21%" />
+<col style="width: 78%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -413,9 +413,9 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 <h3 id="checks-on-save-changes">4. Checks on <em>Save changes</em></h3>
 <table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 5%" />
+<col style="width: 56%" />
+<col style="width: 37%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -444,8 +444,8 @@ Reference: MCP – Solution Requirements v3.1 (01-Dec-2026)</p>
 <h3 id="effect-of-a-saved-change">5. Effect of a saved change</h3>
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 27%" />
+<col style="width: 72%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -496,8 +496,8 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h2 id="story-summary-1">Story summary</h2>
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 12%" />
+<col style="width: 87%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -542,8 +542,8 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h3 id="basic-checks">2. Basic checks</h3>
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 6%" />
+<col style="width: 93%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -572,9 +572,9 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <p><strong>Records</strong></p>
 <table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 15%" />
+<col style="width: 12%" />
+<col style="width: 71%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -614,10 +614,10 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <p><strong>Fields of a detail record (in file order)</strong></p>
 <table>
 <colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
+<col style="width: 5%" />
+<col style="width: 19%" />
+<col style="width: 14%" />
+<col style="width: 60%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -694,10 +694,10 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <p>One row per detail record. Example: the Geidea file of 24-Nov-2026, Visa row for GBP.</p>
 <table>
 <colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
+<col style="width: 9%" />
+<col style="width: 11%" />
+<col style="width: 62%" />
+<col style="width: 16%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -806,8 +806,8 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h2 id="story-summary-2">Story summary</h2>
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 14%" />
+<col style="width: 85%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -856,8 +856,8 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h3 id="request">2. Request</h3>
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 6%" />
+<col style="width: 93%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -892,8 +892,8 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h3 id="response-http-200">3. Response (HTTP 200)</h3>
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 57%" />
+<col style="width: 42%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -927,9 +927,9 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h3 id="results">4. Results</h3>
 <table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 79%" />
+<col style="width: 11%" />
+<col style="width: 9%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -999,10 +999,10 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h3 id="session-fields">5. Session fields</h3>
 <table>
 <colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
+<col style="width: 18%" />
+<col style="width: 12%" />
+<col style="width: 55%" />
+<col style="width: 13%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1064,8 +1064,8 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h2 id="story-summary-3">Story summary</h2>
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 18%" />
+<col style="width: 81%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1100,14 +1100,15 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <p>The classic MCP path: a UK customer pays an AED 100.00 order in GBP.</p>
 <p><img src="media-stories/media/rId58.png" alt="MCP payment on HPP" /></p>
 <p>MCP payment on HPP</p>
+<p>MCP payment on HPP</p>
 <h2 id="requirements-3">Requirements</h2>
 <h3 id="decide-the-offer-when-hpp-first-loads">1. Decide the offer (when HPP first loads)</h3>
 <p>PGW runs these checks in order. The first “no” stops the check: MCP is not offered and HPP shows AED only, with no selector.</p>
 <table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 3%" />
+<col style="width: 89%" />
+<col style="width: 6%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1171,8 +1172,8 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <p>When MCP is offered, build one quote for each currency in <code>dynamicMcpCurrencies</code> that has a rate (section 2), at the time HPP first loads:</p>
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 40%" />
+<col style="width: 59%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1238,9 +1239,9 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h3 id="display">4. Display</h3>
 <table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 3%" />
+<col style="width: 11%" />
+<col style="width: 85%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1295,9 +1296,9 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h3 id="backend-checks-when-hpp-submits-the-payment">5. Backend checks when HPP submits the payment</h3>
 <table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 3%" />
+<col style="width: 52%" />
+<col style="width: 44%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1356,8 +1357,8 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h2 id="story-summary-4">Story summary</h2>
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 10%" />
+<col style="width: 89%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1404,9 +1405,9 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <p><strong>Order</strong></p>
 <table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 23%" />
+<col style="width: 10%" />
+<col style="width: 65%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1431,9 +1432,9 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <p><strong>Transaction (every transaction of the order: purchase and refund)</strong></p>
 <table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 37%" />
+<col style="width: 8%" />
+<col style="width: 53%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1511,8 +1512,8 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h2 id="story-summary-5">Story summary</h2>
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 10%" />
+<col style="width: 89%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1539,7 +1540,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 </tr>
 <tr class="odd">
 <td>Out of scope</td>
-<td>Manual refunds by FinOps through Postilion (not allowed for MCP). Void (as today).</td>
+<td>Manual refunds by FinOps through Postilion (allowed for MCP; done outside PGW at the stored rate). Void (as today).</td>
 </tr>
 </tbody>
 </table>
@@ -1548,9 +1549,9 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <div class="visual-links" data-auto><a class="visual-link" href="../calculator.html#try=over"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Calculator: refund too much</a></div>
 <table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 3%" />
+<col style="width: 82%" />
+<col style="width: 13%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1588,9 +1589,9 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <div class="visual-links" data-auto><a class="visual-link" href="../calculator.html#try=refund-60-40"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Calculator: 60 + 40</a><a class="visual-link" href="../calculator.html#try=thirds"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Calculator: thirds</a></div>
 <table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 24%" />
+<col style="width: 56%" />
+<col style="width: 19%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1670,8 +1671,8 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h2 id="story-summary-6">Story summary</h2>
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 5%" />
+<col style="width: 94%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1745,17 +1746,17 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 </tr>
 </tbody>
 </table>
-<h2 id="what-is-known-to-complete-when-p4-is-received">What is known (to complete when P4 is received)</h2>
+<h2 id="what-is-known-to-complete-when-p4-is-received-apex-api-v1.31">What is known (to complete when P4 is received: APEX API v1.31)</h2>
 <table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 19%" />
+<col style="width: 14%" />
+<col style="width: 66%" />
 </colgroup>
 <thead>
 <tr class="header">
 <th>APEX field</th>
-<th>Working name from APEX (23-Nov, to confirm)</th>
+<th>Working name from APEX (23-Nov; final name in v1.31, pending Emcrey)</th>
 <th>PGW source (MCP transaction)</th>
 </tr>
 </thead>
@@ -1800,7 +1801,8 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <ol type="1">
 <li>Purchases and refunds carry the same fields. A refund sends its own converted amount and the purchase rate.</li>
 <li>Non-MCP transactions: as today.</li>
-<li>APEX produces the DTF to Planet from these records, as for DCC. APEX uses the 7-decimal rate from this federation for DTF field 20, because the PTLF carries only 5 decimals. No PGW file to Planet.</li>
+<li>APEX produces the DTF to Planet from these records, as for DCC. APEX uses the 7-decimal rate for DTF field 20. No PGW file to Planet.</li>
+<li>Send <code>mcpRate</code> with all 7 decimals. APEX is asked to confirm that ConvRate holds 7 decimals (P4).</li>
 </ol>
 <p><strong>Note on</strong> <code>exch_mcp</code><strong>.</strong> In the PTLF, Postilion’s <code>userData</code> key <code>EXCH_MCP</code> carries PayGlocal’s auth → settlement rate and is empty for Geidea MCP (S9). APEX is asked to confirm that its field for the order → transaction rate is a different field, and its name.</p>
 <h2 id="acceptance-criteria-7">Acceptance criteria</h2>
@@ -1817,8 +1819,8 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h2 id="story-summary-8">Story summary</h2>
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 11%" />
+<col style="width: 88%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1849,7 +1851,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 </tr>
 <tr class="even">
 <td>Out of scope</td>
-<td>PGW’s existing enrichment file (no change in this story; see P5). Manual Postilion refunds (not allowed for MCP).</td>
+<td>PGW’s existing enrichment file (no change in this story; see P5). Manual Postilion refunds (allowed for MCP; they have no row in this file).</td>
 </tr>
 </tbody>
 </table>
@@ -1871,10 +1873,10 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h3 id="columns">3. Columns</h3>
 <table>
 <colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
+<col style="width: 1%" />
+<col style="width: 19%" />
+<col style="width: 39%" />
+<col style="width: 38%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1967,7 +1969,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <td>14</td>
 <td><code>Order_Auth_FX_Rate</code></td>
 <td><code>mcpRate</code> of the purchase (order → transaction rate, markup included). Refund rows carry the purchase rate.</td>
-<td>Decimal, 7 decimals as stored (Postilion reads up to 5; to confirm in P5)</td>
+<td>Decimal, all 7 decimals as stored (<code>0.2137000</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -1976,8 +1978,83 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <li>Empty columns (3, 12, 13) are empty, not zero: two commas with nothing between them.</li>
 <li>Amounts have no sign. Postilion identifies purchase or refund from the scheme record matched by RRN and authorization code (to confirm in P5).</li>
 <li>Columns 12 and 13 stay empty: for PayGlocal they carry the AED equivalent at PayGlocal’s own rate. For Geidea MCP the order amount is already AED (column 8) and APEX settles from it.</li>
+<li>Currencies in columns 9 and 11 are ISO 4217 alpha codes, as in the PayGlocal file. Postilion converts the PTLF currency fields to ISO numeric, as it does today.</li>
 </ol>
-<h3 id="example">4. Example</h3>
+<h3 id="where-the-columns-go-postilion-ptlf-apex-for-reference">4. Where the columns go (Postilion → PTLF → APEX, for reference)</h3>
+<p>Postilion builds the PTLF. PGW does not write the PTLF. This table shows where each value of PGW’s file ends up, so the PGW team can check end to end in testing. The file has no <code>userData</code> column: Postilion builds the PTLF <code>userData</code> keys from the columns.</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 30%" />
+<col style="width: 26%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>PTLF (v1.5)</th>
+<th>APEX field</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8 <code>Merchant_Initiated_Amount</code></td>
+<td>Field 9 Amount</td>
+<td><code>amount</code></td>
+<td>Agreed</td>
+</tr>
+<tr class="even">
+<td>9 <code>Merchant_Initiated_Currency</code></td>
+<td>Field 13 Transaction Currency (ISO numeric, 784)</td>
+<td><code>transactionCurrency</code></td>
+<td>Agreed</td>
+</tr>
+<tr class="odd">
+<td>10 <code>Processor_Amount</code></td>
+<td>Field 35 <code>userData</code> <code>TXN_AMT_MCP</code></td>
+<td>Cardholder Amount (<code>txn_amt_mcp</code>)</td>
+<td>APEX field name pending Emcrey</td>
+</tr>
+<tr class="even">
+<td>11 <code>Processor_Currency</code></td>
+<td>Field 35 <code>userData</code> <code>TXN_CURR_MCP</code> (alpha)</td>
+<td>Cardholder Currency (<code>txn_curr_mcp</code>)</td>
+<td>APEX field name pending Emcrey</td>
+</tr>
+<tr class="odd">
+<td>12 <code>AED_Equivalent_Amount</code> (empty)</td>
+<td>Field 10 Settlement Amount (empty)</td>
+<td>—</td>
+<td>APEX to accept empty: pending Emcrey</td>
+</tr>
+<tr class="even">
+<td>13 <code>Exchange_Rate_Applied …</code> (empty)</td>
+<td>Field 35 <code>userData</code> <code>EXCH_MCP</code> (empty)</td>
+<td>Not used for Geidea MCP</td>
+<td>Agreed</td>
+</tr>
+<tr class="odd">
+<td>14 <code>Order_Auth_FX_Rate</code></td>
+<td>Field 35 <code>userData</code>, new key</td>
+<td>Cardholder ConvRate (<code>exch_mcp</code>, to confirm)</td>
+<td>Key name pending Emcrey, then Postilion (P5)</td>
+</tr>
+<tr class="even">
+<td>—</td>
+<td>Field 35 <code>userData</code> <code>IS_MCP</code> = 1, set by Postilion for every row</td>
+<td>Transaction Identifier (<code>is_MCP</code>)</td>
+<td>APEX field name pending Emcrey</td>
+</tr>
+<tr class="odd">
+<td>1 to 7</td>
+<td>Identification only. PTLF Merchant Id, RRN, authorization code and the other fields come from the DCF/TC33.</td>
+<td>—</td>
+<td>Agreed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="example">5. Example</h3>
 <p>Order AED 100.00 paid in GBP 21.37, refunded AED 60.00 then AED 40.00. Dummy IDs. Each line is in the file of its own day.</p>
 <pre><code>CYBS_MID,CYBS_Order_ID,Network_Tracking_Id,Payglocal_Order_Id,RRN,Auth_Code,Transaction_Date,Merchant_Initiated_Amount,Merchant_Initiated_Currency,Processor_Amount,Processor_Currency,AED_Equivalent_Amount,Exchange_Rate_Applied (Processing currency to AED),Order_Auth_FX_Rate
 100000001,0f3c7a10-0000-4000-8000-000000000001,,0f3c7a10-0000-4000-8000-000000000001,633500000001,100001,24-11-2026,100.00,AED,21.37,GBP,,,0.2137000
@@ -1997,10 +2074,10 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h1 id="open-points">Open points</h1>
 <table>
 <colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
+<col style="width: 1%" />
+<col style="width: 81%" />
+<col style="width: 2%" />
+<col style="width: 14%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -2039,11 +2116,11 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <td>5</td>
 <td>APEX field names and <code>settlementAmount</code> / <code>exchangeRate</code> for MCP (P4); meaning of <code>exch_mcp</code>.</td>
 <td>S8</td>
-<td>APEX team – followed up 01-Dec</td>
+<td>APEX team – followed up 01-Dec and 03-Dec; APEX API v1.31 expected</td>
 </tr>
 <tr class="even">
 <td>6</td>
-<td>Enrichment file (P5): delivery path and time, extension, rate decimals, header-only file, voided purchases, unsigned amounts, whether MCP legs also stay in PGW’s existing enrichment file, and where Postilion takes the settlement currency from.</td>
+<td>Enrichment file (P5): <code>userData</code> key for column 14, delivery path and time, extension, header-only file, voided purchases, unsigned amounts, whether MCP legs also stay in PGW’s existing enrichment file, and where Postilion takes the settlement currency from.</td>
 <td>S9</td>
 <td>Rabbani with Postilion team</td>
 </tr>
