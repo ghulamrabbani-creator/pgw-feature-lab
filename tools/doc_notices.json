@@ -1,0 +1,12 @@
+{
+  "direct-debit/docs/product.html": {
+    "ids": [
+      "direct-debit-at-geidea-product-functional-and-technical-reference",
+      "a9.-merchant-enablement-and-configuration",
+      "merchant-direct-debit-configuration-per-mid",
+      "s1-dd-merchant-enablement-configuration",
+      "merchant-direct-debit-configuration"
+    ],
+    "html": "<strong>Changed on 3-Dec-2026, after this document version.</strong> The per-MID Direct Debit configuration is not in PGW Config. The DD Backend stores it. A Geidea back-office user sets it on a Direct Debit screen in MA, next to the APM Hub configuration (built by the APM Hub team), through <code>GET</code> / <code>POST /direct-debit/v1/configuration</code>. On the screen: enable, OIC, disable credit card, maximum contract amount, and three toggles stored for a later phase (suppress merchant notification, bulk upload, rollover). From MA, read-only: merchant ID, store ID, MCC, legal name, trading name. The DD Backend assigns the 5-digit reference code when it creates the record, and holds the minimum first-collection lead time and the contract review expiry. The merchant legal name is used everywhere; the trading name is stored only. Where this document says PGW Config for these settings, read the above. Current requirement: <a href=\"../go-live.html\">Go-live checklist</a> GL-01, GL-02 and GL-05."
+  }
+}
