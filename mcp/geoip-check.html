@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MaxMind lookup check · MCP · PGW Feature Lab</title>
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; max-width: 760px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.row input { font: 14px var(--mono); padding: 8px 10px; border: 1px solid var(--border-2); border-radius: 8px; min-width: 220px; }
+.row button { font: 600 14px var(--sans); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.row button.sec { background: #fff; color: var(--accent); }
+pre#out { font: 12.5px/1.5 var(--mono); background: #0F172A; color: #E2E8F0; padding: 14px; border-radius: 8px; overflow-x: auto; min-height: 60px; }
+.hint { font-size: 13px; color: var(--text-2); }
+</style>
+</head>
+<body>
+<header class="lab-header"><div class="inner">
+<a class="lab-brand" href="../"><span>pgw/</span>Feature Lab</a>
+<nav class="lab-crumbs"><a href="./">MCP</a> / MaxMind lookup check</nav>
+</div></header>
+<main class="wrap">
+<p class="eyebrow">mcp · utility</p>
+<h1 class="page">MaxMind lookup check</h1>
+<p class="lead">Calls the Lab's server-side lookup (<code>/api/geoip</code>), which calls the MaxMind GeoIP2 Country web service as in story S3. Each lookup uses one MaxMind query. Repeated lookups of the same IP are served from a 10-minute demo cache.</p>
+<div class="box">
+<div class="row"><button id="me">Look up my IP</button></div>
+<div class="row"><input id="ip" placeholder="e.g. 81.2.69.142" aria-label="IP address"><button id="go" class="sec">Look up this IP</button></div>
+<p class="hint">Sample IPs from MaxMind's test data: 81.2.69.142 (GB), 2.125.160.216 (GB), 216.160.83.56 (US), 89.160.20.112 (SE). A private IP such as 10.0.0.1 returns NOT_CALLED.</p>
+<pre id="out">—</pre>
+</div>
+</main>
+<script>
+async function look(ip) {
+  const out = document.getElementById('out');
+  out.textContent = 'Looking up…';
+  try {
+    const r = await fetch('/api/geoip' + (ip ? '?ip=' + encodeURIComponent(ip) : ''), { cache: 'no-store' });
+    out.textContent = 'HTTP ' + r.status + '\n' + JSON.stringify(await r.json(), null, 2);
+  } catch (e) { out.textContent = 'Request failed: ' + e.message; }
+}
+document.getElementById('me').onclick = () => look('');
+document.getElementById('go').onclick = () => look(document.getElementById('ip').value.trim());
+</script>
+</body>
+</html>
