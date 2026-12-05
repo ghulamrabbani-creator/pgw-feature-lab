@@ -86,7 +86,7 @@ const ST=['Not started','In progress','Dev done','Verified','Blocked'];
 let rows=[],editing=new Set();
 const $=s=>document.querySelector(s);
 const esc=s=>(s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function md(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>`<a href="${u}">${t}</a>`).replace(/\b(GL-\d+)\b(?![^<]*<\/a>)/g,'<a href="#$1">$1</a>')}
+function md(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>`<a href="${u}"${/^https?:/.test(u)?' target="_blank" rel="noopener"':''}>${t}</a>`).replace(/\b(GL-\d+)\b(?![^<]*<\/a>)/g,'<a href="#$1">$1</a>')}
 function fmt(src){const L=(src||'').split('\n');let o='',ul=[],tb=[],code=null;
   const fu=()=>{if(ul.length){o+='<ul>'+ul.map(x=>`<li>${md(x)}</li>`).join('')+'</ul>';ul=[]}};
   const ft=()=>{if(tb.length){const r=tb.filter(x=>!/^\|[\s\-|:]+\|$/.test(x)).map(x=>x.replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));
@@ -116,7 +116,7 @@ function render(){
   const v=rows.filter(r=>(!g||r.gate===g)&&(!t||r.team===t)&&(!s||(r.status||'Not started')===s)&&(!q||[r.code,r.title,r.requirement,r.notes].join(' ').toLowerCase().includes(q)));
   $('#tb').innerHTML=v.length?v.map(r=>`<tr id="${esc(r.code)}" data-id="${r.id}" class="${stc(r.status)}">
 <td class="id">${esc(r.code)}${r.is_new?'<span class="new">added</span>':''}</td>
-<td class="req" data-l="Requirement"><span class="t">${esc(r.title)}</span>${fmt(r.requirement)}${r.doc_ref?`<span class="ref">Product Document: ${md(r.doc_ref)}</span>`:''}</td>
+<td class="req" data-l="Requirement"><span class="t">${esc(r.title)}</span>${fmt(r.requirement)}${r.doc_ref?`<span class="ref">Product Document: ${md(r.doc_ref)}</span>`:''}${r.proto_ref?`<span class="ref">Prototype (Go-live scope): ${md(r.proto_ref)}</span>`:''}</td>
 <td data-l="Team"><span class="pill">${esc(r.team)}</span></td>
 <td class="dep" data-l="Depends on">${(r.depends_on||'').split(',').filter(Boolean).map(d=>`<a href="#${esc(d.trim())}">${esc(d.trim())}</a>`).join('')||'—'}</td>
 <td data-l="Gate"><span class="pill ${r.gate==='DDS checklist'?'gD':'gG'}">${esc(r.gate)}</span></td>
