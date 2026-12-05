@@ -23,7 +23,14 @@ table.gl{width:100%;border-collapse:collapse;font-size:14px;min-width:960px}
 .gl tr:target td{background:#FFFBEB}
 .gl td.id{font:600 12px var(--mono);color:var(--muted);white-space:nowrap}
 .gl .t{font-weight:600;color:var(--ink);display:block;margin-bottom:6px;font-size:14.5px}
-.gl ul{margin:0;padding-left:18px}.gl li{margin:3px 0;line-height:1.45}
+.gl ul{margin:0 0 6px;padding-left:18px}.gl li{margin:3px 0;line-height:1.45}
+.gl .sh{font:600 12px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 4px}
+.gl .sh:first-of-type{margin-top:2px}
+.gl code{font:12.5px var(--mono);background:#F1F5F9;padding:1px 4px;border-radius:4px}
+.gl pre{font:12px/1.5 var(--mono);background:var(--code-bg);color:var(--code-fg);padding:10px 12px;border-radius:10px;overflow-x:auto;margin:6px 0 8px}
+.gl table.mini{border-collapse:collapse;font-size:12.5px;margin:6px 0 8px;width:100%}
+.gl table.mini th,.gl table.mini td{border:1px solid var(--border);padding:4px 6px;text-align:left;vertical-align:top;position:static;background:none;white-space:normal}
+.gl table.mini th{background:#F8FAFC;font-weight:600}
 .gl td.req{width:52%}
 .gl td.notes{width:26%;min-width:240px}
 .pill{display:inline-block;font:600 11px var(--mono);padding:2px 8px;border-radius:999px;white-space:nowrap;background:#F1F5F9;color:#475569;margin:0 4px 4px 0}
@@ -52,20 +59,20 @@ table.gl{width:100%;border-collapse:collapse;font-size:14px;min-width:960px}
 <main class="wrap wide">
 <span class="eyebrow">Direct Debit · go-live work list</span>
 <h1 style="font:700 32px var(--head);color:var(--ink);margin:0 0 10px">Go-live Checklist</h1>
-<p class="lead">The work needed to take Direct Debit live, and only that: items on DDS's go-live checklist and items Geidea must have. Each item says what the feature must do, which team works on it, what it depends on and where the full detail is in the <a href="docs/product.html">Product Document</a>. An item is closed when its requirement is shown working in the test environment and QA has verified it.</p>
-<div class="note">Status and notes save automatically and show on every device. Agreed in the team session on 02-Dec-2026. Out of go-live scope: pause and resume, bulk upload, activity history, TBFC. Payout status per collection added on 03-Dec-2026 (GL-27).</div>
+<p class="lead">The work needed to take Direct Debit live, and only that: items on DDS's go-live checklist and items Geidea must have. Each item says what the feature must do, which team works on it, what it depends on and where the full detail is in the <a href="docs/product.html">Product Document</a>. An item is closed when QA has verified it in the test environment.</p>
+<div class="note">Status and notes save automatically and show on every device. This list is the starting point for go-live tracking (refinement, 06-Dec-2026). Out of go-live scope: pause and resume (so no Skipped collections), bulk upload, activity history, TBFC and Credit Card.</div>
 <div class="err" id="err"></div>
 <div class="counts" id="counts"></div>
 <div class="bar">
 <span class="lab">Gate</span><select id="fg"><option value="">All</option><option>DDS checklist</option><option>Geidea must</option></select>
-<span class="lab">Team</span><select id="ft"><option value="">All</option><option>FE</option><option>BE</option><option>FE + BE</option><option>APM Hub</option><option>MP FE</option><option>QA</option></select>
+<span class="lab">Team</span><select id="ft"><option value="">All</option><option>FE + BE</option><option>BE</option><option>APM Hub</option><option>MP FE</option></select>
 <span class="lab">Status</span><select id="fs"><option value="">All</option></select>
 <input id="q" type="search" placeholder="Search">
 </div>
 <div class="tw"><table class="gl"><thead><tr><th>ID</th><th>Requirement</th><th>Team</th><th>Depends on</th><th>Gate</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb"><tr><td colspan="7">Loading…</td></tr></tbody></table></div>
 <form class="add" id="add">
 <h3 id="add-an-item">Add an item</h3>
-<div class="g"><input name="title" placeholder="Title" required><select name="team"><option>FE + BE</option><option>FE</option><option>BE</option><option>APM Hub</option><option>MP FE</option><option>QA</option></select><select name="gate"><option>DDS checklist</option><option selected>Geidea must</option></select><input name="depends_on" placeholder="Depends on (e.g. GL-04, GL-09)"></div>
+<div class="g"><input name="title" placeholder="Title" required><select name="team"><option>FE + BE</option><option>FE</option><option>BE</option><option>APM Hub</option><option>MP FE</option></select><select name="gate"><option>DDS checklist</option><option selected>Geidea must</option></select><input name="depends_on" placeholder="Depends on (e.g. GL-04, GL-09)"></div>
 <textarea name="requirement" placeholder="What the feature must do. One sentence per line."></textarea>
 <textarea name="notes" placeholder="Notes" style="min-height:50px"></textarea>
 <button class="btn" type="submit">Add item</button> <span class="saved" id="addmsg"></span>
@@ -79,7 +86,19 @@ const ST=['Not started','In progress','Dev done','Verified','Blocked'];
 let rows=[],editing=new Set();
 const $=s=>document.querySelector(s);
 const esc=s=>(s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function md(s){return esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>`<a href="${u}">${t}</a>`).replace(/\b(GL-\d+)\b(?![^<]*<\/a>)/g,'<a href="#$1">$1</a>')}
+function md(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>`<a href="${u}">${t}</a>`).replace(/\b(GL-\d+)\b(?![^<]*<\/a>)/g,'<a href="#$1">$1</a>')}
+function fmt(src){const L=(src||'').split('\n');let o='',ul=[],tb=[],code=null;
+  const fu=()=>{if(ul.length){o+='<ul>'+ul.map(x=>`<li>${md(x)}</li>`).join('')+'</ul>';ul=[]}};
+  const ft=()=>{if(tb.length){const r=tb.filter(x=>!/^\|[\s\-|:]+\|$/.test(x)).map(x=>x.replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));
+    o+='<table class="mini"><thead><tr>'+r[0].map(c=>`<th>${md(c)}</th>`).join('')+'</tr></thead><tbody>'+r.slice(1).map(x=>'<tr>'+x.map(c=>`<td>${md(c)}</td>`).join('')+'</tr>').join('')+'</tbody></table>';tb=[]}};
+  for(const x of L){
+    if(code!==null){if(x.trim().startsWith('```')){o+=`<pre>${esc(code.join('\n'))}</pre>`;code=null}else code.push(x);continue}
+    if(x.trim().startsWith('```')){fu();ft();code=[];continue}
+    if(x.startsWith('|')){fu();tb.push(x.trim());continue}
+    ft();
+    if(x.startsWith('## ')){fu();o+=`<div class="sh">${esc(x.slice(3))}</div>`;continue}
+    if(x.trim())ul.push(x)}
+  fu();ft();if(code)o+=`<pre>${esc(code.join('\n'))}</pre>`;return o}
 function stc(s){return 'st-'+(s||'Not started').replace(/ /g,'')}
 function counts(){const c={};ST.forEach(s=>c[s]=0);rows.forEach(r=>c[r.status||'Not started']++);
   $('#counts').innerHTML=`<div class="c"><b>${rows.length}</b><span>Items</span></div>`+ST.map(s=>`<div class="c ${stc(s)}"><b>${c[s]}</b><span>${s}</span></div>`).join('')}
@@ -97,7 +116,7 @@ function render(){
   const v=rows.filter(r=>(!g||r.gate===g)&&(!t||r.team===t)&&(!s||(r.status||'Not started')===s)&&(!q||[r.code,r.title,r.requirement,r.notes].join(' ').toLowerCase().includes(q)));
   $('#tb').innerHTML=v.length?v.map(r=>`<tr id="${esc(r.code)}" data-id="${r.id}" class="${stc(r.status)}">
 <td class="id">${esc(r.code)}${r.is_new?'<span class="new">added</span>':''}</td>
-<td class="req" data-l="Requirement"><span class="t">${esc(r.title)}</span><ul>${(r.requirement||'').split('\n').filter(x=>x.trim()).map(x=>`<li>${md(x)}</li>`).join('')}</ul>${r.doc_ref?`<span class="ref">Product Document: ${md(r.doc_ref)}</span>`:''}</td>
+<td class="req" data-l="Requirement"><span class="t">${esc(r.title)}</span>${fmt(r.requirement)}${r.doc_ref?`<span class="ref">Product Document: ${md(r.doc_ref)}</span>`:''}</td>
 <td data-l="Team"><span class="pill">${esc(r.team)}</span></td>
 <td class="dep" data-l="Depends on">${(r.depends_on||'').split(',').filter(Boolean).map(d=>`<a href="#${esc(d.trim())}">${esc(d.trim())}</a>`).join('')||'—'}</td>
 <td data-l="Gate"><span class="pill ${r.gate==='DDS checklist'?'gD':'gG'}">${esc(r.gate)}</span></td>

@@ -1,12 +1,33 @@
 {
-  "direct-debit/docs/product.html": {
-    "ids": [
-      "direct-debit-at-geidea-product-functional-and-technical-reference",
-      "a9.-merchant-enablement-and-configuration",
-      "merchant-direct-debit-configuration-per-mid",
-      "s1-dd-merchant-enablement-configuration",
-      "merchant-direct-debit-configuration"
-    ],
-    "html": "<strong>Changed on 3-Dec-2026, after this document version.</strong> The per-MID Direct Debit configuration is not in PGW Config. The DD Backend stores it. A Geidea back-office user sets it on a Direct Debit screen in MA, next to the APM Hub configuration (built by the APM Hub team), through <code>GET</code> / <code>POST /direct-debit/v1/configuration</code>. On the screen: enable, OIC, disable credit card, maximum contract amount, and three toggles stored for a later phase (suppress merchant notification, bulk upload, rollover). From MA, read-only: merchant ID, store ID, MCC, legal name, trading name. The DD Backend assigns the 5-digit reference code when it creates the record, and holds the minimum first-collection lead time and the contract review expiry. The merchant legal name is used everywhere; the trading name is stored only. Where this document says PGW Config for these settings, read the above. Current requirement: <a href=\"../go-live.html\">Go-live checklist</a> GL-01, GL-02 and GL-05."
-  }
+  "direct-debit/docs/product.html": [
+    {
+      "ids": [
+        "direct-debit-at-geidea-product-functional-and-technical-reference"
+      ],
+      "html": "<strong>Master reference.</strong> This Lab page is the master reference for Direct Debit. Go-live decisions of 05-Dec-2026 are shown in boxes like this one, and the customer message wording is in <a href=\"#customer-messages-for-go-live\">B11</a>. The work to go live is listed in the <a href=\"../go-live.html\">Go-live checklist</a>."
+    },
+    {
+      "ids": [
+        "a9.-merchant-enablement-and-configuration",
+        "merchant-direct-debit-configuration-per-mid",
+        "s1-dd-merchant-enablement-configuration",
+        "merchant-direct-debit-configuration"
+      ],
+      "html": "<strong>Go-live decision (05-Dec-2026).</strong> The per-MID Direct Debit configuration is not in PGW Config. The DD Backend stores it. A Geidea back-office user sets it on a Direct Debit screen in MA, next to the APM Hub configuration (built by the APM Hub team), through <code>GET</code> / <code>POST /direct-debit/v1/configuration</code>. On the screen: enable, OIC, disable credit card, maximum contract amount, and three toggles stored for a later phase (suppress merchant notification, bulk upload, rollover). From MA, read-only: merchant ID, store ID, MCC, legal name, trading name. The DD Backend assigns the 5-digit reference code (random, unique, never changed or reused) when it creates the record. Minimum first-collection lead time (4 working days) and contract review expiry (7 days) are global DD Backend settings for all merchants, not per MID. The merchant legal name is used everywhere; the trading name is stored only. Where this document says otherwise, read the above. Go-live requirement: <a href=\"../go-live.html#GL-01\">GL-01</a>, <a href=\"../go-live.html#GL-02\">GL-02</a>, <a href=\"../go-live.html#GL-03\">GL-03</a>."
+    },
+    {
+      "ids": [
+        "payout-status",
+        "payout-read-back"
+      ],
+      "html": "<strong>Go-live decision (05-Dec-2026).</strong> The Merchant Portal reads the payout status from APEX directly, with one Transactions Inquiry call per contract (the API the Transactions tab uses): MID, <code>scheme</code> = [\"DD\"], terminal ID 00000000, order ID = the contract reference sent to DDS. Records are matched to collections by interSystemID, ignoring letter case. Payout Inquiry is not used. A Paid collection with no payout status from APEX shows Payout pending. This closes the open point on how the payout status is read. Go-live requirement: <a href=\"../go-live.html#GL-10\">GL-10</a>."
+    },
+    {
+      "ids": [
+        "pause-and-resume",
+        "start-a-cancellation"
+      ],
+      "html": "<strong>Go-live decision (05-Dec-2026).</strong> Pause and resume are not in go-live, so no collection becomes Skipped. The cancel pop-up has no pause option; it says: “Payment collection will continue until the customer signs the cancellation.” Go-live requirement: <a href=\"../go-live.html#GL-07\">GL-07</a>."
+    }
+  ]
 }
