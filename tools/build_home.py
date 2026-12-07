@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SECTIONS = [
     ("done", "Solutioning complete", "Solution documents written and agreed.", [
         {
-            "name": "Split Payout", "href": "split-payout/", "meta": "MVP",
+            "name": "Split Payout", "href": "split-payout/", "overview": "split-payout/overview.html", "meta": "MVP",
             "line": "One partner order, paid out to the partner and its vendors from one transaction.",
             "systems": ["PGW", "APEX", "MA", "Merchant Portal"],
             "docs": [("Product document", "v1.6", "split-payout/docs/product.html"),
@@ -119,7 +119,10 @@ def card(f, status):
     note = f'<p class="note">{e(f["note"])}</p>' if f["note"] else ""
     systems = "".join(f"<li>{e(s)}</li>" for s in f["systems"])
     title = f'<a href="{f["href"]}">{e(f["name"])}</a>' if has_lab else e(f["name"])
-    open_ = f'<a class="open" href="{f["href"]}">Open {e(f["name"])} {icon("arrow")}</a>' if has_lab else ""
+    if f.get("overview"):
+        open_ = f'<a class="open" href="{f["overview"]}">Product Overview {icon("arrow")}</a>'
+    else:
+        open_ = f'<a class="open" href="{f["href"]}">Open {e(f["name"])} {icon("arrow")}</a>' if has_lab else ""
     cls = "feat" + ("" if has_lab else " nolab") + (" small" if status == "next" else "")
     return f"""<article class="{cls}" id="{e(f['name'].lower().replace(' ', '-'))}">
 <p class="feat-meta">{e(f['meta'])}</p>
