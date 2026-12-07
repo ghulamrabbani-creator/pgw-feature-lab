@@ -74,12 +74,12 @@
 <li class="l1"><a href="#open-points">Open points</a></li>
 </ol></aside>
 <main>
-<div class="doc-meta"><span class="tag">v0.4</span><span class="tag grey">07-Dec-2026</span><span class="tag grey">Source: MCP - PGW Dev Stories v0.4 (07-Dec-2026).docx</span></div>
+<div class="doc-meta"><span class="tag">v0.5</span><span class="tag grey">07-Dec-2026</span><span class="tag grey">Source: MCP - PGW Dev Stories v0.5 (07-Dec-2026).docx</span></div>
 <article class="doc">
-<p>Version 0.4 draft · 07-Dec-2026 · Prepared by Ghulam Rabbani (Product)<br />
+<p>Version 0.5 draft · 07-Dec-2026 · Prepared by Ghulam Rabbani (Product)<br />
 Team: PGW engineering<br />
-Reference: MCP – Solution Requirements v3.3 (07-Dec-2026)</p>
-<p>Changes from 0.3: S8 written with the APEX field names agreed with APEX and Postilion on 07-Dec-2026 (<code>IS_MCP</code> = <code>Y</code>, <code>TXN_AMT_MCP</code>, <code>TXN_CURR_MCP</code> in ISO numeric, <code>Order_Auth_FX_Rate</code>) and settlement as for today’s multi-currency transactions. S9: settlement amount in column 12 and two new columns (15 <code>Settlement_Currency</code>, 16 <code>Order_Settle_FX_Rate</code>); field names agreed. P4, P5 and the open points updated.</p>
+Reference: MCP – Solution Requirements v3.4 (07-Dec-2026)</p>
+<p>Changes from 0.4: mapping closed. S9 column 2 = gateway (MPGS / CyberSource) order ID; column 11 in ISO numeric; column 15 confirmed. Manual (offline) refunds are out of PGW scope. Changes from 0.3: S8 written with the APEX field names agreed with APEX and Postilion on 07-Dec-2026 (<code>IS_MCP</code> = <code>Y</code>, <code>TXN_AMT_MCP</code>, <code>TXN_CURR_MCP</code> in ISO numeric, <code>Order_Auth_FX_Rate</code>) and settlement as for today’s multi-currency transactions. S9: settlement amount in column 12 and two new columns (15 <code>Settlement_Currency</code>, 16 <code>Order_Settle_FX_Rate</code>); field names agreed. P4, P5 and the open points updated.</p>
 <p>These stories are the requirement. Each story can be read alone. A story refers to another story only for work that must be built first.</p>
 <h1 id="story-map">Story map</h1>
 <table>
@@ -203,13 +203,13 @@ Reference: MCP – Solution Requirements v3.3 (07-Dec-2026)</p>
 </tr>
 <tr class="even">
 <td>P4</td>
-<td>APEX API v1.31 (Emcrey) issued with the MCP fields agreed on 07-Dec (<code>IS_MCP</code>, <code>TXN_AMT_MCP</code>, <code>TXN_CURR_MCP</code>, <code>Order_Auth_FX_Rate</code>), and <code>Order_Auth_FX_Rate</code> holding 7 decimals.</td>
+<td>APEX creates the four MCP fields agreed on 07-Dec (<code>IS_MCP</code>, <code>TXN_AMT_MCP</code>, <code>TXN_CURR_MCP</code>, <code>Order_Auth_FX_Rate</code>) and maps the <code>userData</code> keys into them; Emcrey issues APEX API v1.31.</td>
 <td>S8</td>
 <td>APEX team</td>
 </tr>
 <tr class="odd">
 <td>P5</td>
-<td>Enrichment file, remaining details (not covered on 07-Dec): column 15 to PTLF field 14, column 2 content, column 11 alpha or numeric, delivery path and time, file extension, empty file on a day with no MCP leg, voided purchases, records processed before the DCF/TC33. Field names and the rest of the mapping agreed on 07-Dec.</td>
+<td>File delivery details (not the mapping, which is agreed): delivery path and time, file extension, empty file on a day with no MCP leg, voided purchases, records processed before the DCF/TC33. Default: as the PayGlocal file.</td>
 <td>S9 (go-live)</td>
 <td>Ghulam Rabbani with the Postilion team</td>
 </tr>
@@ -1542,7 +1542,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 </tr>
 <tr class="odd">
 <td>Out of scope</td>
-<td>Manual refunds by FinOps through Postilion (allowed for MCP; done outside PGW at the stored rate). Void (as today).</td>
+<td>Manual (offline) refunds through Postilion: they never reach PGW; handled between Postilion and APEX. Void (as today).</td>
 </tr>
 </tbody>
 </table>
@@ -1884,7 +1884,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 </tr>
 <tr class="even">
 <td>Out of scope</td>
-<td>PGW’s existing enrichment file (no change in this story; see P5). Manual Postilion refunds (allowed for MCP; they have no row in this file).</td>
+<td>PGW’s existing enrichment file (no change in this story; see P5). Manual (offline) refunds: they never reach PGW and have no row in this file.</td>
 </tr>
 </tbody>
 </table>
@@ -1929,7 +1929,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <tr class="even">
 <td>2</td>
 <td><code>CYBS_Order_ID</code></td>
-<td>PGW order ID (to confirm in P5)</td>
+<td>Gateway order ID: the order ID PGW used with MPGS or CyberSource for this transaction. On MPGS it equals the PGW order ID; on CyberSource it is the CyberSource order / reference ID.</td>
 <td>String</td>
 </tr>
 <tr class="odd">
@@ -1984,7 +1984,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <td>11</td>
 <td><code>Processor_Currency</code></td>
 <td><code>currency</code> of this leg</td>
-<td>ISO 4217 alpha, as in the PayGlocal file (Postilion sends it to APEX as numeric; to confirm in P5)</td>
+<td>ISO 4217 numeric (e.g. <code>826</code>)</td>
 </tr>
 <tr class="even">
 <td>12</td>
@@ -2026,7 +2026,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <li>Columns 12, 15 and 16 carry the same values as <code>settlementAmount</code>, <code>settlementCurrency</code> and <code>exchangeRate</code> in the federation (S8).</li>
 </ol>
 <h3 id="where-the-columns-go-postilion-ptlf-apex-for-reference">4. Where the columns go (Postilion → PTLF → APEX, for reference)</h3>
-<p>Postilion builds the PTLF. PGW does not write the PTLF. This table shows where each value of PGW’s file ends up, so the PGW team can check end to end in testing. Agreed with Postilion and APEX on 07-Dec-2026 unless marked. The file has no <code>userData</code> column: Postilion builds the PTLF <code>userData</code> keys from the columns.</p>
+<p>Postilion builds the PTLF. PGW does not write the PTLF. This table shows where each value of PGW’s file ends up, so the PGW team can check end to end in testing. Agreed with Postilion and APEX on 07-Dec-2026. The file has no <code>userData</code> column: Postilion builds the PTLF <code>userData</code> keys from the columns.</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 25%" />
@@ -2089,7 +2089,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <td>15 <code>Settlement_Currency</code></td>
 <td>Field 14 Settlement Currency (682)</td>
 <td><code>settlementCurrency</code></td>
-<td>To confirm (P5)</td>
+<td>Agreed</td>
 </tr>
 <tr class="odd">
 <td>16 <code>Order_Settle_FX_Rate</code></td>
@@ -2112,11 +2112,11 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 </tbody>
 </table>
 <h3 id="example">5. Example</h3>
-<p>Order AED 100.00 paid in GBP 21.37, refunded AED 60.00 then AED 40.00. Merchant settled in SAR at AED → SAR 1.0210000 (dummy). Dummy IDs. Each line is in the file of its own day.</p>
+<p>Order AED 100.00 paid in GBP 21.37, refunded AED 60.00 then AED 40.00. Merchant settled in SAR at AED → SAR 1.0210000 (dummy). Dummy IDs (column 2 shown equal to column 4, as on MPGS). Each line is in the file of its own day.</p>
 <pre><code>CYBS_MID,CYBS_Order_ID,Network_Tracking_Id,Payglocal_Order_Id,RRN,Auth_Code,Transaction_Date,Merchant_Initiated_Amount,Merchant_Initiated_Currency,Processor_Amount,Processor_Currency,AED_Equivalent_Amount,Exchange_Rate_Applied (Processing currency to AED),Order_Auth_FX_Rate,Settlement_Currency,Order_Settle_FX_Rate
-100000001,0f3c7a10-0000-4000-8000-000000000001,,0f3c7a10-0000-4000-8000-000000000001,633500000001,100001,24-11-2026,100.00,AED,21.37,GBP,102.10,,0.2137000,SAR,1.0210000
-100000001,0f3c7a10-0000-4000-8000-000000000001,,0f3c7a10-0000-4000-8000-000000000001,633600000002,100002,25-11-2026,60.00,AED,12.82,GBP,61.26,,0.2137000,SAR,1.0210000
-100000001,0f3c7a10-0000-4000-8000-000000000001,,0f3c7a10-0000-4000-8000-000000000001,633700000003,100003,26-11-2026,40.00,AED,8.55,GBP,40.84,,0.2137000,SAR,1.0210000</code></pre>
+100000001,0f3c7a10-0000-4000-8000-000000000001,,0f3c7a10-0000-4000-8000-000000000001,633500000001,100001,24-11-2026,100.00,AED,21.37,826,102.10,,0.2137000,SAR,1.0210000
+100000001,0f3c7a10-0000-4000-8000-000000000001,,0f3c7a10-0000-4000-8000-000000000001,633600000002,100002,25-11-2026,60.00,AED,12.82,826,61.26,,0.2137000,SAR,1.0210000
+100000001,0f3c7a10-0000-4000-8000-000000000001,,0f3c7a10-0000-4000-8000-000000000001,633700000003,100003,26-11-2026,40.00,AED,8.55,826,40.84,,0.2137000,SAR,1.0210000</code></pre>
 <h2 id="acceptance-criteria-8">Acceptance criteria</h2>
 <ol type="1">
 <li>The example: three rows, each in the file of its day (<code>Geidea_MCP_24112026</code>, <code>…25112026</code>, <code>…26112026</code>), with the values above.</li>
@@ -2129,6 +2129,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <li>Amounts have two decimals for 2-decimal currencies (<code>100.00</code>, not <code>100</code>).</li>
 <li>A merchant settled in AED: column 15 AED, column 16 <code>1.0000000</code>, column 12 = column 8.</li>
 <li>Columns 12, 15 and 16 equal <code>settlementAmount</code>, <code>settlementCurrency</code> and <code>exchangeRate</code> in the federation of the same leg (S8).</li>
+<li>Column 11 holds the ISO numeric code (<code>826</code>, not <code>GBP</code>).</li>
 </ol>
 <h1 id="open-points">Open points</h1>
 <table>
@@ -2179,7 +2180,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 </tr>
 <tr class="even">
 <td>6</td>
-<td>Enrichment file (P5): column 15, column 2 content, column 11 format, delivery path and time, extension, header-only file, voided purchases, unsigned amounts, records processed before the DCF/TC33.</td>
+<td>Enrichment file delivery (P5): path and time, extension, header-only file, voided purchases, unsigned amounts, records processed before the DCF/TC33.</td>
 <td>S9</td>
 <td>Rabbani with Postilion team</td>
 </tr>

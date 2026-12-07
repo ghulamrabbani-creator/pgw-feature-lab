@@ -39,10 +39,10 @@
 <li class="l1"><a href="#open-items">10. Open items</a></li>
 </ol></aside>
 <main>
-<div class="doc-meta"><span class="tag">v3.3</span><span class="tag grey">07-Dec-2026</span><span class="tag grey">Source: MCP - Solution Requirements v3.3 (07-Dec-2026).docx</span></div>
+<div class="doc-meta"><span class="tag">v3.4</span><span class="tag grey">07-Dec-2026</span><span class="tag grey">Source: MCP - Solution Requirements v3.4 (07-Dec-2026).docx</span></div>
 <article class="doc">
-<p>Version 3.3 · 07-Dec-2026 · Prepared by Ghulam Rabbani (Product)</p>
-<p>Changes from 3.2: enrichment file, PTLF and APEX field names agreed with Postilion and APEX in the joint review of 07-Dec-2026 (sections 8.3, 8.4): <code>IS_MCP</code> = <code>Y</code>; <code>TXN_CURR_MCP</code> in ISO numeric; the order → transaction rate travels as <code>Order_Auth_FX_Rate</code>; settlement amount, currency and rate supplied by PGW from openexchangerates.org, as for today’s multi-currency transactions (new columns 15 and 16); <code>EXCH_MCP</code> carries PayGlocal’s <code>Auth_Settle_FX_Rate</code> and is empty for Geidea MCP. Open items updated (section 10).</p>
+<p>Version 3.4 · 07-Dec-2026 · Prepared by Ghulam Rabbani (Product)</p>
+<p>Changes from 3.3: mapping closed after the PGW–Postilion–APEX review of 07-Dec-2026: column 2 = gateway (MPGS / CyberSource) order ID; column 11 sent in ISO numeric; column 15 confirmed; <code>Order_Auth_FX_Rate</code> sent with 7 decimals; manual (offline) refunds handled between Postilion and APEX only (sections 8.3, 8.4, 8.6, 10). Changes from 3.2: field names agreed (<code>IS_MCP</code> = <code>Y</code>, <code>TXN_AMT_MCP</code>, <code>TXN_CURR_MCP</code> numeric, <code>Order_Auth_FX_Rate</code>); settlement amount, currency and rate supplied by PGW from openexchangerates.org (columns 12, 15, 16); <code>EXCH_MCP</code> = PayGlocal’s <code>Auth_Settle_FX_Rate</code>, empty for Geidea MCP.</p>
 <h1 id="objective">1. Objective</h1>
 <p>A customer on Geidea’s hosted payment page (HPP) is offered the price in the currency of the country they are in, and can pay in that currency. The merchant keeps pricing, reporting and settlement in its own order currency (AED). Geidea earns an FX markup on every converted payment. Planet Payment provides the rates and holds the markup, as it does for POS DCC today.</p>
 <p>This document sets out what each Geidea system and team must deliver. It is organized by system. The PGW dev stories (MCP – PGW Dev Stories) give the PGW requirements at build level.</p>
@@ -462,12 +462,11 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Still to confirm with APEX</strong></p>
+<p><strong>APEX delivery</strong></p>
 <ul>
-<li>APEX API v1.31 issued with the agreed fields; <code>Order_Auth_FX_Rate</code> holds all 7 decimals (APEX rate fields are Number 12; the decimals are not stated).</li>
-<li>How APEX applies a manual refund of an MCP transaction made through Postilion (section 8.6).</li>
-<li>That the DTF change is in APEX’s scope.</li>
-<li>How APEX tells Geidea MCP apart from PayGlocal (with Postilion). For Geidea MCP <code>EXCH_MCP</code> is empty.</li>
+<li>APEX creates the four new fields (<code>IS_MCP</code>, <code>TXN_AMT_MCP</code>, <code>TXN_CURR_MCP</code>, <code>Order_Auth_FX_Rate</code>) and maps the <code>userData</code> keys into them. Emcrey issues APEX API v1.31 with these fields. <code>Order_Auth_FX_Rate</code> holds 7 decimals, as PGW sends it.</li>
+<li>The DTF change (MCP rows to Planet) is in APEX’s scope.</li>
+<li>How APEX tells Geidea MCP apart from PayGlocal is for APEX and Postilion (for Geidea MCP <code>EXCH_MCP</code> is empty).</li>
 <li>Still open from 24-Nov: rounding for partial chargebacks (AED = transaction amount ÷ rate); exception handling for MCP mismatches.</li>
 </ul>
 <h2 id="postilion-musaad-haider">8.4 Postilion: Postilion team</h2>
@@ -478,7 +477,6 @@
 <p>Status used in the tables below:</p>
 <ul>
 <li><strong>Agreed</strong>: agreed with Postilion and APEX (27-Nov and 07-Dec-2026) or fixed by the PTLF v1.5 specification.</li>
-<li><strong>To confirm</strong>: not covered in the 07-Dec review.</li>
 </ul>
 <h3 id="enrichment-file-pgw-postilion">8.4.1 Enrichment file: PGW → Postilion</h3>
 <table style="width:100%;">
@@ -513,9 +511,9 @@
 <td>2</td>
 <td><code>CYBS_Order_ID</code></td>
 <td>Order / reference ID sent to CyberSource</td>
-<td>PGW order ID</td>
+<td>Gateway order ID: the order ID at MPGS or CyberSource (on MPGS it equals the PGW order ID; on CyberSource it differs)</td>
 <td>Identification only</td>
-<td>To confirm: PGW order ID or the order / reference ID sent to MPGS / CyberSource</td>
+<td>Agreed</td>
 </tr>
 <tr class="odd">
 <td>3</td>
@@ -585,9 +583,9 @@
 <td>11</td>
 <td><code>Processor_Currency</code></td>
 <td>Currency authorized and cleared with the scheme</td>
-<td>Transaction currency: GBP</td>
+<td>Transaction currency, ISO numeric: 826 (GBP)</td>
 <td>PTLF <code>userData</code> <code>TXN_CURR_MCP</code>, ISO numeric (826)</td>
-<td>Agreed. To confirm: PGW sends the alpha code (as PayGlocal) and Postilion converts, or PGW sends 826</td>
+<td>Agreed. PGW sends the ISO numeric code (826).</td>
 </tr>
 <tr class="even">
 <td>12</td>
@@ -619,7 +617,7 @@
 <td>Not in PayGlocal’s file</td>
 <td>Merchant settlement currency: SAR</td>
 <td>PTLF field 14 Settlement Currency (682)</td>
-<td>To confirm (not covered on 07-Dec)</td>
+<td>Agreed</td>
 </tr>
 <tr class="even">
 <td>16</td>
@@ -689,7 +687,7 @@
 <td>N 3</td>
 <td>682 (SAR)</td>
 <td>Enrichment column 15</td>
-<td>To confirm</td>
+<td>Agreed</td>
 </tr>
 <tr class="odd">
 <td>16</td>
@@ -789,7 +787,7 @@
 <td><code>0.2137000</code> (7 decimals)</td>
 <td>Enrichment column 14</td>
 <td><code>Order_Auth_FX_Rate</code></td>
-<td>Agreed. 7 decimals held by APEX: to confirm with v1.31</td>
+<td>Agreed. PGW sends 7 decimals.</td>
 </tr>
 </tbody>
 </table>
@@ -801,16 +799,11 @@
 <li>Clearing is unchanged: Postilion receives the DCF/TC33 in the transaction currency and clears in it.</li>
 <li>PGW sends one record per MCP leg: purchase, full refund, partial refund. PayGlocal does full refunds only. Partial refunds work because MPGS and CyberSource return a unique authorization code for each partial refund, except an offline refund (Postilion team).</li>
 <li>Postilion copies the values with no recalculation.</li>
-<li>A manual refund made through Postilion (section 8.6) has no row in PGW’s file. Postilion sends it to APEX in the PTLF as it does today.</li>
+<li>A manual (offline) refund never reaches PGW. It has no row in PGW’s file and is handled between Postilion and APEX (section 8.6).</li>
 <li>Non-MCP ecommerce, PayGlocal, POS, and POS DCC with Planet are unchanged.</li>
 </ul>
-<p><strong>Still to confirm with Postilion (not covered in the 07-Dec review)</strong></p>
-<ul>
-<li>Column 15 <code>Settlement_Currency</code> → PTLF field 14.</li>
-<li>Column 2 content; column 11 sent as alpha (Postilion converts) or numeric.</li>
-<li>A manual MCP refund through Postilion carrying the MCP <code>userData</code> keys and the AED amount.</li>
-<li>File handling as the PayGlocal file: delivery path and time, file extension, MCP records processed before the matching DCF/TC33, amounts without a sign, a purchase voided before clearing, a file with the header only on a day with no MCP leg.</li>
-</ul>
+<p><strong>File delivery (to set with Postilion during the build)</strong></p>
+<p>These are operational details of the file, not the mapping: delivery path and time, file extension, MCP records processed before the matching DCF/TC33, amounts without a sign, a purchase voided before clearing, a file with the header only on a day with no MCP leg. Default: as Postilion’s PayGlocal file.</p>
 <h2 id="planet-payment-jose-albarran-sierra">8.5 Planet Payment: Jose Albarran Sierra</h2>
 <table>
 <colgroup>
@@ -867,7 +860,7 @@
 <li><strong>PGW enablement.</strong> After Planet confirms, ask the PGW integration team to switch MCP on and set the merchant’s MCP currencies.</li>
 <li>Act on alerts when a rate file fails or MCP is suspended.</li>
 <li>Markup changes for a merchant go through Planet and take effect from the rate file.</li>
-<li><strong>Manual refunds through Postilion.</strong> Allowed for MCP transactions. FinOps refunds in the transaction currency at the rate stored on the original transaction, which reaches APEX as the Cardholder ConvRate from PGW and Postilion (sections 8.3, 8.4). The refund does not go through PGW, so PGW does not show it on the order, as for any manual refund today. It has no row in PGW’s enrichment file. How APEX applies it is asked of APEX (section 8.3).</li>
+<li><strong>Manual (offline) refunds through Postilion.</strong> Allowed for MCP transactions. An offline refund never reaches PGW: everything about it is handled between Postilion and APEX, using the rate stored on the original transaction (<code>Order_Auth_FX_Rate</code>). PGW does not show it on the order, as for any offline refund today.</li>
 </ul>
 <h2 id="merchant-portal-derya-gungor">8.7 Merchant Portal: Merchant Portal team</h2>
 <ul>
@@ -924,14 +917,14 @@ Refund: merchant refunds AED 60.00, then AED 40.00
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td>APEX API v1.31 with the agreed MCP fields (<code>IS_MCP</code>, <code>TXN_AMT_MCP</code>, <code>TXN_CURR_MCP</code>, <code>Order_Auth_FX_Rate</code>), with <code>Order_Auth_FX_Rate</code> holding 7 decimals; DTF change in APEX scope; telling Geidea MCP apart from PayGlocal (with Postilion); partial-chargeback rounding; MCP mismatch exception.</td>
+<td>APEX creates the four MCP fields and maps the <code>userData</code> keys into them; Emcrey issues APEX API v1.31. DTF change in APEX scope; telling Geidea MCP apart from PayGlocal (with Postilion); partial-chargeback rounding; MCP mismatch exception.</td>
 <td>8.3</td>
 <td>APEX</td>
 <td>APEX team</td>
 </tr>
 <tr class="even">
 <td>2</td>
-<td>Not covered in the 07-Dec review: column 15 → PTLF field 14; column 2 content; column 11 alpha or numeric; MCP records processed before the DCF/TC33; delivery path and time, extension; header-only file; unsigned amounts; voided purchases.</td>
+<td>File delivery details (not the mapping): path and time, extension, records processed before the DCF/TC33, header-only file, unsigned amounts, voided purchases. Default: as the PayGlocal file.</td>
 <td>8.4</td>
 <td>Postilion</td>
 <td>Postilion team</td>
@@ -984,13 +977,6 @@ Refund: merchant refunds AED 60.00, then AED 40.00
 <td>8.4</td>
 <td>APEX, Postilion</td>
 <td>—</td>
-</tr>
-<tr class="even">
-<td>10</td>
-<td>Manual refunds of MCP transactions through Postilion: how FinOps applies the stored rate and how APEX books the refund</td>
-<td>8.6</td>
-<td>Operations &amp; Finance, APEX</td>
-<td>FinOps, APEX team</td>
 </tr>
 </tbody>
 </table>
