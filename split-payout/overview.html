@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split Payout overview (alternate view) · PGW Feature Lab</title>
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.tag.grey, .lab-footer { color: #475569; }
+.ov { max-width: var(--page); margin: 0 auto; padding: 40px 24px 80px; }
+.ov h2 { font-family: var(--head); font-size: 26px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); margin: 0 0 6px; }
+.ov h3 { font-family: var(--head); font-size: 18px; font-weight: 700; color: var(--ink); margin: 0 0 6px; }
+.ov section { margin-top: 64px; scroll-margin-top: 80px; }
+.ov .intro { font-size: 17px; color: var(--text-2); max-width: 760px; margin: 0 0 24px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.hero h1 { font-family: var(--head); font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; color: var(--ink); margin: 0 0 14px; }
+.hero .promise { font-family: var(--head); font-size: 24px; line-height: 1.35; color: var(--ink); max-width: 860px; margin: 0 0 10px; font-weight: 600; }
+.hero .promise em { font-style: normal; color: var(--money); }
+.hero p.lead2 { font-size: 17px; color: var(--text-2); max-width: 780px; margin: 0 0 28px; }
+.roles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.roles span { font-size: 14px; color: var(--text-2); margin-right: 4px; }
+.roles a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border-2); background: #fff; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; }
+.roles a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 1px 2px rgba(15,23,42,.04); padding: 24px; }
+.draft { font-size: 14px; color: var(--warn-fg); background: var(--warn-bg); border-radius: 8px; padding: 8px 12px; margin: 12px 0 0; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ic { width: 18px; height: 18px; flex: none; }
+
+/* before / after */
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.ba .card h3 { display: flex; align-items: center; gap: 8px; }
+.flow { display: flex; align-items: stretch; gap: 10px; margin-top: 16px; }
+.flow .col { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.node { border: 1px solid var(--border-2); border-radius: 10px; padding: 8px 12px; font-size: 14px; background: #fff; color: var(--ink); font-weight: 500; }
+.node small { display: block; font-weight: 400; color: var(--text-2); font-size: 13px; }
+.node.money { border-color: var(--money); background: var(--money-bg); }
+.node.held { border: 3px double var(--s-held); background: var(--s-held-bg); }
+.node.manual { border-style: dashed; }
+.arr { align-self: center; color: var(--text-2); }
+.arr svg { width: 22px; height: 22px; }
+.arr.money { color: var(--money); }
+.blocked { margin-top: 16px; display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--s-rejected); background: var(--s-rejected-bg); color: #9F1239; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.blocked svg { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+.pains { margin: 14px 0 0; padding-left: 18px; color: var(--text); font-size: 15px; }
+.pains li { margin: 2px 0; }
+
+/* value columns */
+.vals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.val .who { font-family: var(--mono); font-size: 13px; color: var(--text-2); }
+.val h3 { margin-top: 6px; }
+.val ul { margin: 10px 0 0; padding-left: 18px; font-size: 15px; color: var(--text); }
+.val li { margin: 4px 0; }
+.val.p-c { border-top: 4px solid #94A3B8; }
+.val.p-p { border-top: 4px solid var(--accent); }
+.val.p-v { border-top: 4px solid var(--money); }
+.val.p-g { border-top: 4px solid #475569; }
+
+/* money */
+.money-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.sankey { width: 100%; height: auto; display: block; }
+.sankey text { stroke: none; font-family: var(--sans); }
+.sankey .lbl { fill: var(--ink); font-size: 18px; font-weight: 600; }
+.sankey .lbl.s { font-size: 16px; fill: #475569; }
+.sankey .amt { fill: var(--ink); font-family: var(--mono); font-size: 16px; font-weight: 500; }
+.sankey .sub { fill: #475569; font-size: 15px; }
+.sk-wrap { overflow-x: auto; }
+.sankey .n-src { fill: #94A3B8; stroke: none; }
+.sankey .n-money { fill: var(--money); stroke: none; }
+.sankey .n-kept { fill: #475569; stroke: none; }
+.sankey .b-money { fill: #047857; opacity: .16; stroke: none; }
+.sankey .b-kept { fill: #475569; opacity: .28; stroke: none; }
+.ledger { font-size: 15px; }
+.ledger table { width: 100%; border-collapse: collapse; }
+.ledger td { padding: 6px 0; border-top: 1px solid var(--border); vertical-align: top; }
+.ledger td.n { text-align: right; font-family: var(--mono); font-size: 14px; white-space: nowrap; padding-left: 10px; }
+.ledger tr.tot td { font-weight: 600; color: var(--ink); border-top: 2px solid var(--ink); }
+.earn { margin-top: 16px; border: 1px solid #CBD5E1; background: #F1F5F9; border-radius: 10px; padding: 12px 14px; }
+.earn b { font-family: var(--mono); font-size: 20px; color: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: var(--text-2); margin-top: 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* steps */
+.rail { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; counter-reset: s; }
+.step { position: relative; padding: 0 16px 0 0; }
+.step .dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--head); font-weight: 700; color: #fff; background: var(--accent); position: relative; z-index: 1; }
+.step.held .dot { background: #fff; color: var(--s-held); border: 3px double var(--s-held); }
+.step.paid .dot { background: var(--money); }
+.step::before { content: ""; position: absolute; top: 19px; left: 40px; right: 0; height: 2px; background: var(--border-2); }
+.step:last-child::before { display: none; }
+.step h3 { margin: 14px 0 6px; font-size: 17px; }
+.step p { margin: 0; font-size: 15px; color: var(--text); }
+.step .sys { display: block; margin-top: 8px; font-size: 13px; color: var(--text-2); }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+.modes .card { padding: 18px 20px; }
+.modes p { margin: 4px 0 0; font-size: 15px; }
+.modes .eg { color: var(--text-2); font-size: 14px; margin-top: 8px; }
+
+/* safeguards */
+.guards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.guard { display: flex; gap: 12px; }
+.guard .ic-wrap { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; background: var(--money-bg); color: var(--money); flex: none; }
+.guard .ic-wrap svg { width: 18px; height: 18px; }
+.guard p { margin: 4px 0 0; font-size: 15px; color: var(--text); }
+
+/* marketing */
+.mk { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+.mk blockquote { margin: 0; font-family: var(--head); font-size: 22px; line-height: 1.35; color: var(--ink); font-weight: 600; }
+.mk ul { margin: 8px 0 0; padding-left: 18px; }
+.mk li { margin: 6px 0; }
+.mk .label { font-size: 14px; color: var(--text-2); font-weight: 600; margin: 18px 0 2px; }
+.copy { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-2); background: #fff; color: var(--ink); font: 500 14px var(--sans); cursor: pointer; }
+.copy:hover { border-color: var(--accent); color: var(--accent); }
+.copy svg { width: 16px; height: 16px; }
+.dont li { color: #9F1239; }
+.dont li span { color: var(--text); }
+
+/* go deeper */
+.deeper { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.deeper a.card { display: block; text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s; }
+.deeper a.card:hover { border-color: #BFDBFE; box-shadow: 0 8px 24px rgba(15,23,42,.08); }
+.deeper .q { font-family: var(--head); font-size: 17px; font-weight: 700; color: var(--ink); }
+.deeper .p { font-size: 14px; color: var(--accent); margin-top: 6px; font-weight: 500; }
+.deeper .d { font-size: 15px; color: var(--text-2); margin-top: 4px; }
+.aud { font-size: 13px; color: var(--text-2); margin-top: 10px; }
+dl.gloss { display: grid; grid-template-columns: 200px 1fr; gap: 8px 20px; margin: 0; font-size: 15px; }
+dl.gloss dt { font-weight: 600; color: var(--ink); }
+dl.gloss dd { margin: 0; color: var(--text); }
+details.eng { margin-top: 16px; }
+details.eng summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: 14px 20px; }
+details.eng .rows { margin: 0 20px 20px; }
+details.eng a { text-decoration: underline; }
+.foot-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 15px; }
+.ov p a, .ov li a, .ov dd a { text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 1100px) {
+  .vals { grid-template-columns: repeat(2, 1fr); }
+  .money-grid { grid-template-columns: minmax(0, 1fr); }
+  .guards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 800px) {
+  .hero h1 { font-size: 34px; }
+  .hero .promise { font-size: 20px; }
+  .ba, .mk, .deeper, .modes { grid-template-columns: minmax(0, 1fr); }
+  .rail { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .step { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; padding: 0; }
+  .step::before { top: 40px; bottom: -18px; left: 19px; right: auto; width: 2px; height: auto; }
+  .step h3 { margin-top: 8px; }
+  .step p, .step .sys { grid-column: 2; }
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  dl.gloss { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .sankey { min-width: 680px; }
+  dl.gloss dd { margin-bottom: 10px; }
+}
+@media (max-width: 560px) {
+  .vals, .guards { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<header class="lab-header"><div class="inner">
+<a class="lab-brand" href="../"><span>pgw/</span>Feature Lab</a>
+<nav class="lab-crumbs"><a href="./">Split Payout</a> / Overview</nav>
+</div></header>
+<main class="ov">
+
+<div class="hero">
+<div class="meta"><span class="tag">Solutioning complete</span><span class="tag warn">Draft alternate view</span><span class="tag grey">Reflects product doc v1.6</span></div>
+<h1>Split Payout</h1>
+<p class="promise">The customer pays once. <em>Geidea pays every vendor directly</em>, and the partner gets the rest.</p>
+<p class="lead2">For marketplaces, delivery platforms and aggregators whose one sale belongs to several businesses. Geidea splits the money at settlement and pays each vendor into its own UAE bank account. Nothing changes for the customer.</p>
+<nav class="roles" aria-label="Start here by role"><span>Start here:</span>
+<a href="#problem">Business</a><a href="#marketing">Marketing</a><a href="#safeguards">Compliance &amp; Risk</a><a href="#money">Finance</a><a href="onboarding.html">Operations</a><a href="#engineering">Engineering</a>
+</nav>
+</div>
+
+<section id="problem">
+<h2 id="the-problem-it-solves">The problem it solves</h2>
+<p class="intro">One payment comes in, but the money belongs to several businesses. Geidea can't simply send part of a partner's settlement to someone else's account, so until now the partner has had to pay its vendors itself.</p>
+<div class="ba">
+<div class="card">
+<h3 id="without-split-payout">Without Split Payout</h3>
+<div class="flow">
+<div class="col"><div class="node">Customer</div></div>
+<div class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="col"><div class="node">Partner<small>receives everything</small></div></div>
+<div class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="col"><div class="node manual">Vendor A<small>paid by hand</small></div><div class="node manual">Vendor B<small>paid by hand</small></div><div class="node manual">Vendor C<small>paid by hand</small></div></div>
+</div>
+<ul class="pains"><li>Manual transfers and reconciliation for the partner.</li><li>Vendors wait on the partner, not on settlement.</li></ul>
+<div class="blocked"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><div><b>Not allowed:</b> Geidea paying a vendor's IBAN straight from the partner's MID. That is third-party settlement, and Compliance does not permit it.</div></div>
+<p class="draft">Draft: the "without" picture is to be confirmed by Business.</p>
+</div>
+<div class="card">
+<h3 id="with-split-payout">With Split Payout</h3>
+<div class="flow">
+<div class="col"><div class="node">Customer<small>pays once</small></div></div>
+<div class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="col"><div class="node">Partner MID<small>sends the split</small></div></div>
+<div class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="col"><div class="node held">Geidea<small>holds, checks, splits</small></div></div>
+<div class="arr money"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="col"><div class="node money">Vendor A</div><div class="node money">Vendor B</div><div class="node money">Vendor C</div><div class="node money">Partner<small>the rest</small></div></div>
+</div>
+<ul class="pains"><li>Vendors are screened and defined by Geidea, so every payout goes to a legitimate beneficiary.</li><li>Fully automated: no manual finance step for the partner or for Geidea.</li></ul>
+</div>
+</div>
+</section>
+
+<section id="value">
+<h2 id="what-each-party-gets">What each party gets</h2>
+<p class="intro">One feature, four winners.</p>
+<div class="vals">
+<div class="card val p-c"><div class="who">Customer</div><h3 id="nothing-changes">Nothing changes</h3><ul><li>One checkout, one payment.</li><li>The card payment is authorized and cleared exactly as today.</li></ul></div>
+<div class="card val p-p"><div class="who">Partner (Geidea merchant)</div><h3 id="no-more-paying-vendors-by-hand">No more paying vendors by hand</h3><ul><li>Tell Geidea the split with the order, or send it later.</li><li>Its commission from each vendor is taken automatically.</li><li>Reports from Geidea show every payout.</li></ul></div>
+<div class="card val p-v"><div class="who">Vendor</div><h3 id="paid-directly-on-time">Paid directly, on time</h3><ul><li>Its share lands in its own UAE bank account.</li><li>Paid with settlement, not when the partner gets round to it.</li></ul></div>
+<div class="card val p-g"><div class="who">Geidea</div><h3 id="a-reason-for-platforms-to-choose-geidea">A reason for platforms to choose Geidea</h3><ul><li>MDR on the full sale, plus a remittance fee per payout.</li><li>A compliant way to pay third parties.</li><li>Stronger hold on marketplace and platform merchants.</li></ul><p class="draft">Draft: commercial framing to be confirmed.</p></div>
+</div>
+</section>
+
+<section id="money">
+<h2 id="where-the-money-goes">Where the money goes</h2>
+<p class="intro">One AED 1,000 order with three vendors, drawn to scale. Two vendors pay the partner a commission. Geidea's MDR is 1% and the remittance fee is AED 1.00 per payout. All numbers are illustrative.</p>
+<div class="money-grid">
+<div class="card"><div class="sk-wrap" tabindex="0" aria-label="Money flow diagram"><svg class="sankey" viewBox="0 0 1040 556" role="img" aria-labelledby="sk-t sk-d"><title id="sk-t">Where AED 1,000 goes</title><desc id="sk-d">The customer pays AED 1,000. Geidea keeps MDR of 10.00. Of the partner's 990.00 net, Vendor A gets 490.00, Vendor B 295.50, Vendor C 100.00, Geidea keeps 4.00 remittance fees, and the partner gets a residual of 100.50.</desc><rect x="170" y="30" width="14" height="360.0" rx="3" class="n-src"/><text x="158" y="204.0" text-anchor="end" class="lbl">Customer pays</text><text x="158" y="226.0" text-anchor="end" class="amt">AED 1,000.00</text><rect x="450" y="30" width="14" height="3.6" rx="2" class="n-kept"/><rect x="450" y="49.6" width="14" height="356.4" rx="3" class="n-money"/><path class="b-kept" d="M184,30.0 C317.0,30.0 317.0,30.0 450,30.0 L450,33.6 C317.0,33.6 317.0,33.6 184,33.6 Z"/><path class="b-money" d="M184,33.6 C317.0,33.6 317.0,49.6 450,49.6 L450,406.0 C317.0,406.0 317.0,390.0 184,390.0 Z"/><text x="472" y="26.0" class="lbl s">Geidea MDR 1% · AED 10.00</text><text x="442" y="221.8" text-anchor="end" class="lbl">Partner net</text><text x="442" y="243.8" text-anchor="end" class="amt">AED 990.00</text><path class="b-money" d="M464,49.6 C582.0,49.6 582.0,39.6 700,39.6 L700,216.0 C582.0,216.0 582.0,226.0 464,226.0 Z"/><rect x="700" y="39.6" width="14" height="176.4" rx="2" class="n-money"/><text x="724" y="124.8" class="lbl">Vendor A <tspan class="amt">490.00</tspan></text><text x="724" y="144.8" class="sub">500.00 less 2% commission</text><path class="b-money" d="M464,226.0 C582.0,226.0 582.0,246.0 700,246.0 L700,352.4 C582.0,352.4 582.0,332.4 464,332.4 Z"/><rect x="700" y="246.0" width="14" height="106.4" rx="2" class="n-money"/><text x="724" y="296.2" class="lbl">Vendor B <tspan class="amt">295.50</tspan></text><text x="724" y="316.2" class="sub">300.00 less 1.5% commission</text><path class="b-money" d="M464,332.4 C582.0,332.4 582.0,382.4 700,382.4 L700,418.4 C582.0,418.4 582.0,368.4 464,368.4 Z"/><rect x="700" y="382.4" width="14" height="36.0" rx="2" class="n-money"/><text x="724" y="397.4" class="lbl">Vendor C <tspan class="amt">100.00</tspan></text><text x="724" y="417.4" class="sub">100.00, no commission</text><path class="b-money" d="M464,368.4 C582.0,368.4 582.0,448.4 700,448.4 L700,484.6 C582.0,484.6 582.0,404.6 464,404.6 Z"/><rect x="700" y="448.4" width="14" height="36.2" rx="2" class="n-money"/><text x="724" y="463.5" class="lbl">Partner residual <tspan class="amt">100.50</tspan></text><text x="724" y="483.5" class="sub">includes the 14.50 commission</text><path class="b-kept" d="M464,404.6 C582.0,404.6 582.0,514.6 700,514.6 L700,516.0 C582.0,516.0 582.0,406.0 464,406.0 Z"/><rect x="700" y="514.6" width="14" height="2.0" rx="2" class="n-kept"/><text x="724" y="512.6" class="lbl">Remittance fees <tspan class="amt">4.00</tspan></text><text x="724" y="532.6" class="sub">4 payouts × 1.00, to Geidea</text></svg></div>
+<div class="legend"><span><i style="background:#047857"></i>Money paid out</span><span><i style="background:#475569"></i>Kept by Geidea</span><span><i style="background:#94A3B8"></i>Customer payment</span></div>
+</div>
+<div class="card ledger">
+<h3 id="the-partner-s-settlement">The partner's settlement</h3>
+<table>
+<tr><td>Sale</td><td class="n">1,000.00</td></tr>
+<tr><td>Less Geidea MDR (1%)</td><td class="n">−10.00</td></tr>
+<tr><td>Partner net</td><td class="n">990.00</td></tr>
+<tr><td>Less vendor payouts (A, B, C)</td><td class="n">−885.50</td></tr>
+<tr><td>Less remittance fees (4 × 1.00)</td><td class="n">−4.00</td></tr>
+<tr class="tot"><td>Paid to the partner</td><td class="n">100.50</td></tr>
+</table>
+<p style="font-size:14px;color:var(--text-2);margin:10px 0 0">The partner's 100.50 is the 90.00 it didn't allocate, plus 14.50 commission, less 4.00 fees.</p>
+<div class="earn">Geidea earns <b>AED 14.00</b><br><span style="font-size:14px;color:var(--text-2)">MDR 10.00 + remittance fees 4.00</span></div>
+<p style="margin:14px 0 0;font-size:15px"><a href="money-flow.html">Change the numbers in Money flow</a></p>
+</div>
+</div>
+</section>
+
+<section id="how">
+<h2 id="how-it-works">How it works</h2>
+<p class="intro">Five steps, from set-up to payout. Step 1 happens once per partner, and steps 2 to 5 happen for every order.</p>
+<div class="rail">
+<div class="step"><div class="dot">1</div><h3 id="set-up-once">Set up once</h3><p>Risk approves the partner. Operations screens each vendor and records its bank account. Each vendor gets a beneficiary ID.</p><span class="sys">Operations, Risk &amp; Compliance, APEX</span></div>
+<div class="step"><div class="dot">2</div><h3 id="customer-pays">Customer pays</h3><p>The partner says who gets what, by beneficiary ID and amount. It can do this with the order, or later through the Payout Advice API.</p><span class="sys">Partner, PGW</span></div>
+<div class="step"><div class="dot">3</div><h3 id="geidea-checks-and-marks-it">Geidea checks and marks it</h3><p>The gateway checks the split against the partner's set-up and marks the transaction as a split.</p><span class="sys">PGW</span></div>
+<div class="step held"><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></div><h3 id="the-money-is-held">The money is held</h3><p>Settlement holds the marked transaction until a valid split arrives. If none arrives within N days, the money goes to the partner.</p><span class="sys">APEX</span></div>
+<div class="step paid"><div class="dot">5</div><h3 id="everyone-is-paid">Everyone is paid</h3><p>At settlement, Geidea deducts MDR, commission and fees, pays each vendor and settles the rest to the partner.</p><span class="sys">APEX</span></div>
+</div>
+<p style="margin:20px 0 0;font-size:15px"><a href="end-to-end.html">Follow one order step by step in the End-to-end view</a></p>
+<div class="modes">
+<div class="card"><h3 id="dynamic">Dynamic</h3><p>The split comes with each order.</p><p class="eg">Marketplace, delivery platform</p></div>
+<div class="card"><h3 id="fixed">Fixed</h3><p>The same split for every order.</p><p class="eg">A standing revenue share with a supplier</p></div>
+<div class="card"><h3 id="profile">Profile</h3><p>The partner picks a pre-agreed split by ID.</p><p class="eg">An insurance aggregator, one profile per provider</p></div>
+</div>
+<p style="margin:12px 0 0;font-size:15px"><a href="split-modes.html">Compare the modes side by side</a></p>
+</section>
+
+<section id="safeguards">
+<h2 id="safeguards-2">Safeguards</h2>
+<p class="intro">What Risk, Compliance and Finance need to know: who can be paid, and what stops money going to the wrong place.</p>
+<div class="guards">
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="geidea-controls-who-is-paid">Geidea controls who is paid</h3><p>Vendors are verified and defined by Geidea. A partner can only pay vendors defined against its own MID.</p></div></div>
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="a-vendor-is-not-a-merchant">A vendor is not a merchant</h3><p>Vendors have no products, channels, users or portal access. They exist only to be paid.</p></div></div>
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="payouts-never-exceed-the-partner-s-net">Payouts never exceed the partner's net</h3><p>The partner's residual can never go negative, and no vendor's payout can be wiped out by commission or fees.</p></div></div>
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="all-or-nothing">All or nothing</h3><p>A split is paid in full or rejected in full. A partial split is never paid.</p></div></div>
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="fail-safe">Fail safe</h3><p>A missing or failed split delays the partner's settlement. It never sends vendor money to the partner.</p></div></div>
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="risk-approves-every-partner">Risk approves every partner</h3><p>Select large partners only, case by case. The service is never on by default, and unlicensed aggregators are excluded.</p></div></div>
+</div>
+<p style="margin:16px 0 0;font-size:15px">Source: <a href="docs/product.html#design-principles">Product document 3.3, Design principles</a>.</p>
+</section>
+
+<section id="marketing">
+<h2 id="how-to-talk-about-it">How to talk about it</h2>
+<p class="intro">For marketing and sales. Copy what you need, and check the limits before you promise anything.</p>
+<div class="mk">
+<div class="card" id="mk-copy">
+<div class="label">Headline</div>
+<blockquote>One payment in. Every vendor paid.</blockquote>
+<div class="label">Short description</div>
+<p style="margin:4px 0 0">Split Payout lets platforms take one payment and have Geidea pay each of their vendors straight into their bank account at settlement. No manual transfers, no reconciliation headaches.</p>
+<div class="label">Three benefits</div>
+<ul><li><b>Stop paying vendors by hand.</b> Geidea makes every vendor transfer for you.</li><li><b>Your commission, collected automatically.</b> It's taken from each vendor's share before payout.</li><li><b>Vendors paid on time, every time.</b> Payouts run with settlement, straight to their own account.</li></ul>
+<div class="label">Who it's for</div>
+<ul><li>Marketplaces with many sellers in one checkout</li><li>Delivery platforms sharing each order with the restaurant or store</li><li>Insurance aggregators with pre-agreed terms per provider</li><li>Businesses sharing every sale with a supplier</li></ul>
+<button class="copy" type="button" data-copy="mk-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 011-1h10"/></svg><span>Copy this text</span></button>
+</div>
+<div class="card">
+<h3 id="before-you-promise-anything">Before you promise anything</h3>
+<div class="label">What's in scope today</div>
+<ul><li>Online payments through the Geidea payment gateway</li><li>AED only</li><li>Vendors must be UAE businesses with a trade licence, paid to UAE bank accounts</li><li>By approval only: select partners, reviewed one by one</li></ul>
+<div class="label">Don't say</div>
+<ul class="dont"><li><span>Any launch date (not set yet)</span></li><li><span>"Pay anyone" (only screened, defined vendors)</span></li><li><span>"Instant payouts" (payouts run with settlement)</span></li><li><span>Mixing "MDR" (what Geidea charges the partner) with "commission" (what the partner charges a vendor)</span></li></ul>
+<p class="draft">Draft messaging. Needs Marketing and Business sign-off.</p>
+</div>
+</div>
+</section>
+
+<section id="glossary">
+<h2 id="words-we-use">Words we use</h2>
+<div class="card">
+<dl class="gloss">
+<dt>Partner</dt><dd>The Geidea merchant that sells to the customer and tells Geidea how to split the money. The dev stories call it the merchant.</dd>
+<dt>Vendor</dt><dd>A business the partner pays out to. It's defined by Geidea in APEX and isn't a merchant. The dev stories call it the partner.</dd>
+<dt>Beneficiary ID</dt><dd>The ID APEX gives each vendor. It's the only way a partner can refer to a vendor. The dev stories' field is <code>partnerId</code>.</dd>
+<dt>MDR</dt><dd>What Geidea deducts from the partner for the sale.</dd>
+<dt>Commission</dt><dd>What the partner takes from a vendor's share.</dd>
+<dt>Remittance fee</dt><dd>A fee per payout: each vendor transfer and the partner's own payout.</dd>
+<dt>Residual</dt><dd>What's left for the partner after vendor payouts and fees.</dd>
+<dt>Split advice</dt><dd>The partner's instruction: which vendors get how much from one transaction.</dd>
+<dt>N days</dt><dd>How long Geidea holds a marked transaction without a valid split before releasing it to the partner. It's set per partner.</dd>
+</dl>
+</div>
+</section>
+
+<section id="go-deeper">
+<h2 id="go-deeper-2">Go deeper</h2>
+<p class="intro">Every page below is interactive and reflects product doc v1.6.</p>
+<div class="deeper">
+<a class="card" href="end-to-end.html"><div class="q">How does one order get paid out?</div><div class="p">End-to-end view</div><div class="d">Follow a single order through every team and system. Switch the scenario to see deferred splits and rejections.</div><div class="aud">Everyone</div></a>
+<a class="card" href="money-flow.html"><div class="q">Who gets how much?</div><div class="p">Money flow</div><div class="d">Change the amounts, commissions and fees, and see every payout recalculated.</div><div class="aud">Finance, Business</div></a>
+<a class="card" href="onboarding.html"><div class="q">How do we set a partner up?</div><div class="p">Onboarding</div><div class="d">Operational and system steps, from the partner's request to go-live.</div><div class="aud">Operations, Risk &amp; Compliance</div></a>
+<a class="card" href="split-modes.html"><div class="q">Which split mode fits which partner?</div><div class="p">Split modes</div><div class="d">Dynamic, Fixed and Profile side by side.</div><div class="aud">Business, Sales</div></a>
+<a class="card" href="advice-lifecycle.html"><div class="q">What happens to a split after it is sent?</div><div class="p">Advice lifecycle</div><div class="d">Statuses at APEX, and day by day: deferred split, update, rejection, release.</div><div class="aud">Operations, Engineering</div></a>
+<a class="card" href="what-can-go-wrong.html"><div class="q">What can go wrong?</div><div class="p">What can go wrong</div><div class="d">Every rejection and exception, where the money sits, and how to fix it.</div><div class="aud">Operations, QA, Engineering</div></a>
+</div>
+</section>
+
+<section id="engineering">
+<h2 id="for-engineering">For engineering</h2>
+<p class="intro">The documents, the simulator and the dev stories.</p>
+<div class="rows">
+<a class="row" href="docs/product.html"><div class="grow"><div class="t">Product document</div><div class="d">Vendor Payout Service, MVP</div></div><span class="tag grey">v1.6 · 10-Nov-2026</span></a>
+<a class="row" href="docs/stories.html"><div class="grow"><div class="t">PGW dev stories</div><div class="d">Vendor Payout Service, PGW stories</div></div><span class="tag grey">v0.6</span></a>
+<a class="row" href="simulator.html"><div class="grow"><div class="t">Config &amp; Payment Simulator</div><div class="d">One section per PGW work item, with 25 ready-made scenarios</div></div><span class="tag grey">interactive</span></a>
+</div>
+<details class="card eng" style="padding:0">
+<summary>Stories and where to see them</summary>
+<div class="rows">
+<div class="row"><div class="grow"><div class="t"><a href="docs/stories.html#prerequisites-not-pgw-work">Prerequisites P1, P2</a> · Operations, Risk and APEX set-up</div><div class="d"><a href="onboarding.html">Onboarding</a></div></div></div>
+<div class="row"><div class="grow"><div class="t"><a href="docs/stories.html#sp-1-fe-split-payout-configuration-screen">SP-1</a> · Configuration screen</div><div class="d"><a href="simulator.html#cfg=dynamic">Simulator 1</a></div></div></div>
+<div class="row"><div class="grow"><div class="t"><a href="docs/stories.html#sp-2-be-split-payout-configuration-setup">SP-2</a> · Configuration settings and limits</div><div class="d"><a href="simulator.html#cfg=dynamic">Simulator 1</a> · <a href="onboarding.html">Onboarding</a></div></div></div>
+<div class="row"><div class="grow"><div class="t"><a href="docs/stories.html#sp-3-febe-enable-split-partner-ids-and-dynamic-mode">SP-3</a> · Enable split, Partner IDs, Dynamic</div><div class="d"><a href="simulator.html#cfg=dynamic">Simulator 1</a> · <a href="split-modes.html">Split modes</a> · <a href="what-can-go-wrong.html#stage-cfg">What can go wrong</a></div></div></div>
+<div class="row"><div class="grow"><div class="t"><a href="docs/stories.html#sp-4-febe-fixed-mode">SP-4</a> · Fixed mode</div><div class="d"><a href="simulator.html#cfg=fixed">Simulator 1</a> · <a href="split-modes.html">Split modes</a> · <a href="what-can-go-wrong.html#cfg-fixed">What can go wrong</a></div></div></div>
+<div class="row"><div class="grow"><div class="t"><a href="docs/stories.html#sp-5-febe-profile-mode">SP-5</a> · Profile mode</div><div class="d"><a href="simulator.html#cfg=profile">Simulator 1</a> · <a href="split-modes.html">Split modes</a> · <a href="what-can-go-wrong.html#cfg-profile">What can go wrong</a></div></div></div>
+<div class="row"><div class="grow"><div class="t"><a href="docs/stories.html#sp-6-be-create-session-with-split-payout">SP-6</a> · Create Session with split</div><div class="d"><a href="end-to-end.html">End-to-end view</a> · <a href="simulator.html#s2">Simulator 2–3</a> · <a href="split-modes.html">Split modes</a> · <a href="money-flow.html">Money flow</a> · <a href="what-can-go-wrong.html#stage-cs">What can go wrong</a></div></div></div>
+<div class="row"><div class="grow"><div class="t"><a href="docs/stories.html#sp-7-be-apex-payout-advice-api-integration-waiting-on-emcrey-p3">SP-7</a> · Advice to APEX</div><div class="d"><a href="end-to-end.html#a=down">End-to-end view</a> · <a href="simulator.html#s4">Simulator 3</a> · <a href="advice-lifecycle.html">Advice lifecycle</a> · <a href="what-can-go-wrong.html#stage-send">What can go wrong</a></div></div></div>
+<div class="row"><div class="grow"><div class="t"><a href="docs/stories.html#sp-8-be-pgw-split-payout-api">SP-8</a> · Payout Advice API</div><div class="d"><a href="end-to-end.html#s=deferred">End-to-end view</a> · <a href="simulator.html#s4b">Simulator 4</a> · <a href="advice-lifecycle.html#sc=deferred">Advice lifecycle</a> · <a href="what-can-go-wrong.html#stage-api">What can go wrong</a></div></div></div>
+<div class="row"><div class="grow"><div class="t"><a href="docs/stories.html#sp-9-be-day-end-split-advice-file-waiting-on-emcrey-p3">SP-9</a> · Day-end advice file</div><div class="d"><a href="end-to-end.html#a=down">End-to-end view</a> · <a href="simulator.html#s5">Simulator 5</a> · <a href="advice-lifecycle.html#sc=down">Advice lifecycle</a> · <a href="what-can-go-wrong.html#stage-file">What can go wrong</a></div></div></div>
+</div>
+</details>
+</section>
+
+<nav class="foot-nav" aria-label="Page navigation"><a href="./">Back to the current Split Payout page</a><a href="end-to-end.html">Next: End-to-end view</a></nav>
+</main>
+<footer class="lab-footer">Alternate view drafted from an Impeccable design critique, 07-Dec-2026. Illustrative figures from product doc v1.6 section 4.2. Items marked Draft need confirmation.</footer>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var src = document.getElementById(b.getAttribute('data-copy')).cloneNode(true);
+    src.querySelectorAll('button').forEach(function (x) { x.remove(); });
+    var label = b.querySelector('span');
+    try {
+      navigator.clipboard.writeText(src.innerText.trim()).then(function () { label.textContent = 'Copied'; setTimeout(function () { label.textContent = 'Copy this text'; }, 1600); });
+    } catch (e) { label.textContent = 'Select and copy the text'; }
+  });
+});
+</script>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
