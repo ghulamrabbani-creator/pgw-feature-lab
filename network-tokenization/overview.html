@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Tokenization overview · PGW Feature Lab</title>
+<meta name="description" content="Network tokenization at Geidea: why tokenize, who it protects, why Visa requires it, the token types, Geidea's gateway-token implementation, and what is left.">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.tag.grey, .lab-footer { color: #475569; }
+.ov { max-width: var(--page); margin: 0 auto; padding: 40px 24px 80px; }
+.ov h2 { font-family: var(--head); font-size: 26px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); margin: 0 0 6px; }
+.ov h3 { font-family: var(--head); font-size: 18px; font-weight: 700; color: var(--ink); margin: 0 0 6px; }
+.ov section { margin-top: 64px; scroll-margin-top: 80px; }
+.ov .intro { font-size: 17px; color: var(--text-2); max-width: 760px; margin: 0 0 24px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.hero h1 { font-family: var(--head); font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; color: var(--ink); margin: 0 0 14px; }
+.hero .promise { font-family: var(--head); font-size: 24px; line-height: 1.35; color: var(--ink); max-width: 860px; margin: 0 0 10px; font-weight: 600; }
+.hero .promise em { font-style: normal; color: var(--money); }
+.hero p.lead2 { font-size: 17px; color: var(--text-2); max-width: 780px; margin: 0 0 28px; }
+.roles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.roles span { font-size: 14px; color: var(--text-2); margin-right: 4px; }
+.roles a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border-2); background: #fff; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; }
+.roles a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 1px 2px rgba(15,23,42,.04); padding: 24px; }
+.draft { font-size: 14px; color: var(--warn-fg); background: var(--warn-bg); border-radius: 8px; padding: 8px 12px; margin: 12px 0 0; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ic { width: 18px; height: 18px; flex: none; }
+
+/* before / after */
+.ba { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.ba .node { white-space: nowrap; }
+.ba .flow .col:last-child { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.ba .card h3 { display: flex; align-items: center; gap: 8px; }
+.flow { display: flex; align-items: stretch; gap: 10px; margin-top: 16px; }
+.flow .col { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.node { border: 1px solid var(--border-2); border-radius: 10px; padding: 8px 12px; font-size: 14px; background: #fff; color: var(--ink); font-weight: 500; }
+.node small { display: block; font-weight: 400; color: var(--text-2); font-size: 13px; }
+.node.money { border-color: var(--money); background: var(--money-bg); }
+.node.held { border: 3px double var(--s-held); background: var(--s-held-bg); }
+.node.manual { border-style: dashed; }
+.arr { align-self: center; color: var(--text-2); }
+.arr svg { width: 22px; height: 22px; }
+.arr.money { color: var(--money); }
+.blocked { margin-top: 16px; display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--s-rejected); background: var(--s-rejected-bg); color: #9F1239; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.blocked svg { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+.pains { margin: 14px 0 0; padding-left: 18px; color: var(--text); font-size: 15px; }
+.pains li { margin: 2px 0; }
+
+/* value columns */
+.vals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.val .who { font-family: var(--mono); font-size: 13px; color: var(--text-2); }
+.val h3 { margin-top: 6px; }
+.val ul { margin: 10px 0 0; padding-left: 18px; font-size: 15px; color: var(--text); }
+.val li { margin: 4px 0; }
+.val.p-c { border-top: 4px solid #94A3B8; }
+.val.p-p { border-top: 4px solid var(--accent); }
+.val.p-v { border-top: 4px solid var(--money); }
+.val.p-g { border-top: 4px solid #475569; }
+
+/* steps */
+.rail { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; counter-reset: s; }
+.step { position: relative; padding: 0 16px 0 0; }
+.step .dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--head); font-weight: 700; color: #fff; background: var(--accent); position: relative; z-index: 1; }
+.step.held .dot { background: #fff; color: var(--s-held); border: 3px double var(--s-held); }
+.step.paid .dot { background: var(--money); }
+.step::before { content: ""; position: absolute; top: 19px; left: 40px; right: 0; height: 2px; background: var(--border-2); }
+.step:last-child::before { display: none; }
+.step h3 { margin: 14px 0 6px; font-size: 17px; }
+.step p { margin: 0; font-size: 15px; color: var(--text); }
+.step .sys { display: block; margin-top: 8px; font-size: 13px; color: var(--text-2); }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+.modes .card { padding: 18px 20px; }
+.modes p { margin: 4px 0 0; font-size: 15px; }
+.modes .eg { color: var(--text-2); font-size: 14px; margin-top: 8px; }
+
+/* safeguards */
+.guards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.guard { display: flex; gap: 12px; }
+.guard .ic-wrap { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; background: var(--money-bg); color: var(--money); flex: none; }
+.guard .ic-wrap svg { width: 18px; height: 18px; }
+.guard p { margin: 4px 0 0; font-size: 15px; color: var(--text); }
+
+/* marketing */
+.mk { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+.mk blockquote { margin: 0; font-family: var(--head); font-size: 22px; line-height: 1.35; color: var(--ink); font-weight: 600; }
+.mk ul { margin: 8px 0 0; padding-left: 18px; }
+.mk li { margin: 6px 0; }
+.mk .label { font-size: 14px; color: var(--text-2); font-weight: 600; margin: 18px 0 2px; }
+.copy { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-2); background: #fff; color: var(--ink); font: 500 14px var(--sans); cursor: pointer; }
+.copy:hover { border-color: var(--accent); color: var(--accent); }
+.copy svg { width: 16px; height: 16px; }
+.dont li { color: #9F1239; }
+.dont li span { color: var(--text); }
+
+/* go deeper */
+.deeper { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.deeper a.card { display: block; text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s; }
+.deeper a.card:hover { border-color: #BFDBFE; box-shadow: 0 8px 24px rgba(15,23,42,.08); }
+.deeper .q { font-family: var(--head); font-size: 17px; font-weight: 700; color: var(--ink); }
+.deeper .p { font-size: 14px; color: var(--accent); margin-top: 6px; font-weight: 500; }
+.deeper .d { font-size: 15px; color: var(--text-2); margin-top: 4px; }
+.aud { font-size: 13px; color: var(--text-2); margin-top: 10px; }
+dl.gloss { display: grid; grid-template-columns: 200px 1fr; gap: 8px 20px; margin: 0; font-size: 15px; }
+dl.gloss dt { font-weight: 600; color: var(--ink); }
+dl.gloss dd { margin: 0; color: var(--text); }
+details.eng { margin-top: 16px; }
+details.eng summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: 14px 20px; }
+details.eng .rows { margin: 0 20px 20px; }
+details.eng a { text-decoration: underline; }
+.foot-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 15px; }
+.ov p a, .ov li a, .ov dd a { text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 1100px) {
+  .vals { grid-template-columns: repeat(2, 1fr); }
+  .guards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 800px) {
+  .hero h1 { font-size: 34px; }
+  .hero .promise { font-size: 20px; }
+  .ba, .mk, .deeper, .modes { grid-template-columns: minmax(0, 1fr); }
+  .rail { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .step { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; padding: 0; }
+  .step::before { top: 40px; bottom: -18px; left: 19px; right: auto; width: 2px; height: auto; }
+  .step h3 { margin-top: 8px; }
+  .step p, .step .sys { grid-column: 2; }
+  .flow { flex-direction: column; }
+  .ba .flow .col:last-child { flex-direction: column; align-items: stretch; }
+  .ba .node { white-space: normal; }
+  .flow .arr { transform: rotate(90deg); }
+  dl.gloss { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  dl.gloss dd { margin-bottom: 10px; }
+}
+@media (max-width: 560px) {
+  .vals, .guards { grid-template-columns: minmax(0, 1fr); }
+}
+
+.lab-crumbs a { text-decoration: underline; text-underline-offset: 2px; }
+.tag.works { background: var(--s-released-bg); color: var(--s-released); }
+.ov h1, .ov h2, .ov h3, .deeper .q { text-wrap: balance; }
+.ov p, .ov li, .ov dd, .ov td { text-wrap: pretty; }
+.vals.three { grid-template-columns: repeat(3, 1fr); }
+.val.p-s { border-top: 4px solid var(--money); }
+/* analogy */
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.keys .card { padding: 20px; }
+.keys .layer { font-family: var(--mono); font-size: 13px; color: var(--text-2); }
+.keys h3 { margin: 6px 0 6px; }
+.keys p { margin: 0; font-size: 15px; }
+.keys .card.nt { border-color: var(--money); background: var(--money-bg); }
+/* facts row */
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.facts .card { padding: 20px; }
+.facts .big { font-family: var(--mono); font-size: 22px; color: var(--ink); font-weight: 500; }
+.facts p { margin: 6px 0 0; font-size: 15px; }
+/* token table */
+.tbl { overflow-x: auto; }
+.tbl table { width: 100%; border-collapse: collapse; font-size: 15px; background: #fff; }
+.tbl th, .tbl td { text-align: left; vertical-align: top; padding: 12px 14px; border-top: 1px solid var(--border); }
+.tbl thead th { background: #F1F5F9; font-size: 14px; color: var(--text-2); font-weight: 600; border-top: 0; }
+.tbl tbody th { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.tbl tr.nt th, .tbl tr.nt td { background: var(--money-bg); }
+.tbl code { font-size: 13px; }
+/* gateways */
+.gw { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.gw .k { font-family: var(--mono); font-size: 13px; color: var(--text-2); }
+.gw h3 { margin: 6px 0; }
+.gw p { margin: 0 0 8px; font-size: 15px; }
+.gw ul { margin: 0; padding-left: 18px; font-size: 15px; }
+.both { margin-top: 16px; }
+.both p { margin: 4px 0 0; font-size: 15px; }
+/* compliance status */
+.status { display: grid; gap: 12px; }
+.st { display: grid; grid-template-columns: 130px 1fr; gap: 16px; align-items: start; padding: 16px 20px; }
+.st .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid; justify-self: start; }
+.st .badge svg { width: 14px; height: 14px; }
+.st.ok .badge { color: var(--s-pass); background: var(--s-pass-bg); }
+.st.part .badge { color: var(--s-held); background: var(--s-held-bg); border-style: double; border-width: 3px; }
+.st.no .badge { color: var(--s-rejected); background: var(--s-rejected-bg); }
+.st h3 { margin: 0 0 4px; font-size: 17px; }
+.st p { margin: 0; font-size: 15px; }
+/* left over */
+.left { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.left .card { padding: 18px 20px; }
+.left .k { font-family: var(--mono); font-size: 12px; color: var(--text-2); }
+.left h3 { margin: 4px 0 4px; font-size: 17px; }
+.left p { margin: 0; font-size: 15px; }
+.rollout { margin: 20px 0 0; padding-left: 22px; font-size: 15px; }
+.rollout li { margin: 6px 0; }
+@media (max-width: 1100px) { .keys { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .vals.three, .facts, .gw, .left { grid-template-columns: minmax(0, 1fr); } .st { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+@media (max-width: 560px) { .keys { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="lab-header"><div class="inner">
+<a class="lab-brand" href="../"><span>pgw/</span>Feature Lab</a>
+<nav class="lab-crumbs"><a href="./">Network Tokenization</a> / Overview</nav>
+</div></header>
+<main class="ov">
+
+<div class="hero">
+<div class="meta"><span class="tag works">In the works</span><span class="tag grey">Reflects PGW dev stories v1.2</span></div>
+<h1>Network Tokenization</h1>
+<p class="promise">Saved cards are paid with a token from Visa or Mastercard, <em>never with the card number</em>.</p>
+<p class="lead2">Visa now requires network tokens for saved cards and charges a fee on Visa online payments made without one. Phase 1 makes every saved-card payment through Geidea's gateway go out with the network token, on MPGS and Cybersource.</p>
+<nav class="roles" aria-label="Start here by role"><span>Start here:</span>
+<a href="#why">Business</a><a href="#compliance">Compliance &amp; Risk</a><a href="#scheme">Finance</a><a href="#implementation">Operations</a><a href="#tokens">Engineering</a>
+</nav>
+</div>
+
+<section id="what">
+<h2 id="what-tokenization-is">What tokenization is</h2>
+<p class="intro">Tokenization replaces the card number with a stand-in value that is useless if stolen. One saved card can have up to four identities, each held by a different party. Think of the card number as a house key.</p>
+<div class="keys">
+<div class="card"><div class="layer">Card number (PAN)</div><h3 id="the-house-key">The house key</h3><p>Whoever copies it can open the door anywhere. This is what fraudsters want.</p></div>
+<div class="card"><div class="layer">Geidea token</div><h3 id="a-ticket-from-the-key-desk">A ticket from the key desk</h3><p>What the merchant gets when a card is saved. Useless outside Geidea.</p></div>
+<div class="card"><div class="layer">Gateway token</div><h3 id="the-gateway-s-locker-number">The gateway's locker number</h3><p>Where MPGS or Cybersource keeps the card. Geidea pays saved cards with it.</p></div>
+<div class="card nt"><div class="layer">Network token</div><h3 id="a-key-cut-for-one-door">A key cut for one door</h3><p>Made by Visa or Mastercard. Works only for this merchant, and each use needs a one-time code (cryptogram).</p></div>
+</div>
+</section>
+
+<section id="why">
+<h2 id="why-tokenize-and-who-it-protects">Why tokenize, and who it protects</h2>
+<p class="intro">A network token can't be used anywhere else, and Visa or Mastercard keep it up to date when a card is replaced. Everyone in the chain is better off.</p>
+<div class="vals three">
+<div class="card val p-s"><div class="who">Cardholder</div><h3 id="their-card-number-stays-hidden">Their card number stays hidden</h3><ul><li>A stolen token is worthless: it only works for one merchant, with a one-time code.</li><li>A renewed or replaced card can keep working for saved payments.</li></ul></div>
+<div class="card val p-p"><div class="who">Merchant</div><h3 id="safer-saved-cards-fewer-failed-renewals">Safer saved cards, fewer failed renewals</h3><ul><li>Holds only the Geidea token, never card data.</li><li>Subscriptions and repeat payments can keep working after a card is reissued.</li><li>Avoids Visa's fee on saved-card payments.</li></ul></div>
+<div class="card val p-g"><div class="who">Geidea</div><h3 id="lower-risk-and-no-penalty">Lower risk and no penalty</h3><ul><li>Meets Visa's mandate for saved cards.</li><li>Less card data in use means less fraud exposure.</li><li>Network tokens can lift approval rates (a potential, not a promise).</li></ul></div>
+</div>
+</section>
+
+<section id="scheme">
+<h2 id="why-visa-wants-it">Why Visa wants it</h2>
+<p class="intro">Visa wants card numbers out of online payments, so that a data breach exposes nothing usable. In the UAE it enforces this with a mandate and a fee.</p>
+<div class="facts">
+<div class="card"><div class="big">18-Apr-2026</div><p>Network tokens required for saved cards (card on file) in the UAE.</p></div>
+<div class="card"><div class="big">17-Oct-2026</div><p>Visa's PAN Integrity Fee starts. It also covers guest-checkout payments made without a network token.</p></div>
+<div class="card"><div class="big">0.05%</div><p>Visa's fee on each eligible online Visa purchase made with the card number instead of a Visa network token.</p></div>
+</div>
+<p style="margin:16px 0 0;font-size:15px">A plain gateway token is not enough: only a Visa network token avoids the fee. Mastercard's network tokens (MDES) use the same set-up, so Geidea enables both.</p>
+</section>
+
+<section id="should">
+<h2 id="why-geidea-should-do-it">Why Geidea should do it</h2>
+<div class="guards">
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="avoid-the-fee">Avoid the fee</h3><p>Every saved-card Visa payment without a network token costs a fee that lands on Geidea and its merchants.</p></div></div>
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="stay-compliant">Stay compliant</h3><p>The UAE card-on-file mandate is already in force. Network tokens are mandatory for new card-on-file merchants.</p></div></div>
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="already-certified">Already certified</h3><p>Geidea is certified for network tokens on both MPGS and Cybersource. What remains is the gateway build.</p></div></div>
+</div>
+</section>
+
+<section id="tokens">
+<h2 id="the-tokens-involved">The tokens involved</h2>
+<p class="intro">Who creates each one, who holds it, and where it is used. The merchant only ever sees the Geidea token.</p>
+<div class="card tbl" style="padding:0" tabindex="0" role="region" aria-label="The tokens involved, scrolls sideways on small screens">
+<table>
+<thead><tr><th scope="col">Token</th><th scope="col">Created by</th><th scope="col">Held by</th><th scope="col">Used for</th></tr></thead>
+<tbody>
+<tr><th scope="row">Card number (PAN)</th><td>The card issuer</td><td>The cardholder; stored safely by Geidea and the gateway</td><td>The first payment, and saved-card payments today without network tokens</td></tr>
+<tr><th scope="row">Geidea token</th><td>Geidea, when a card is saved</td><td>The merchant</td><td>Every later payment the merchant asks for</td></tr>
+<tr><th scope="row">Gateway token</th><td>MPGS (the MPGS token) or Cybersource (the instrument identifier)</td><td>The gateway; Geidea maps it to the Geidea token</td><td>What Geidea sends to the gateway to pay a saved card</td></tr>
+<tr class="nt"><th scope="row">Network token</th><td>Visa (VTS) or Mastercard (MDES), requested by the gateway</td><td>The gateway</td><td>What the gateway sends to the scheme, with a one-time cryptogram</td></tr>
+</tbody></table>
+</div>
+<p style="margin:14px 0 0;font-size:15px"><b>PAR</b> (Payment Account Reference) is one value per card, the same for the card number and every network token of it. It links payments to one card without the card number. <a href="token-layers.html">See the four layers side by side</a></p>
+</section>
+
+<section id="implementation">
+<h2 id="our-implementation-the-gateway-token">Our implementation: the gateway token</h2>
+<p class="intro">Geidea pays saved cards with the gateway token, and the gateway swaps in the network token. The merchant's integration doesn't change: it still sends the Geidea token.</p>
+<div class="gw">
+<div class="card"><div class="k">MPGS · record only</div><h3 id="the-request-doesn-t-change">The request doesn't change</h3><p>Geidea already pays saved cards with the MPGS token. Once network tokens are set up for the merchant at MPGS, MPGS sends the network token by itself.</p><ul><li>New: the gateway records that the payment went out with a network token.</li><li>Proven through Geidea's gateway for Visa and Mastercard (Nov 2026).</li></ul></div>
+<div class="card"><div class="k">Cybersource · pay differently</div><h3 id="pay-with-the-instrument-identifier">Pay with the instrument identifier</h3><p>Today Geidea sends the card number on saved-card payments, so Cybersource can't use a network token.</p><ul><li>New: create the instrument identifier when the card is saved, and pay with it.</li><li>Proven in tests for Visa and Mastercard (Nov 2026).</li></ul></div>
+</div>
+<div class="card both"><h3 id="on-both-gateways">On both gateways</h3><p>The merchant gets a new <code>networkTokenDetails</code> object on each transaction, showing whether a network token was used. One switch per merchant (MID) in the gateway configuration, off by default, controls the rollout.</p></div>
+<ol class="rollout">
+<li>Release with the switch off for every merchant: everything works as today.</li>
+<li>Switch on for Geidea's production test merchant and test live.</li>
+<li>Switch on merchant by merchant for card-on-file merchants, after review with Business and Risk &amp; Compliance.</li>
+<li>New card-on-file merchants: network tokens are mandatory.</li>
+<li>A later release removes the switch.</li>
+</ol>
+<p style="margin:12px 0 0;font-size:15px"><a href="payment-explorer.html">Follow save card, CIT and MIT in the Payment explorer</a> · <a href="switches-and-rollout.html">Switches and rollout</a></p>
+</section>
+
+<section id="compliance">
+<h2 id="how-it-makes-us-compliant">How it makes us compliant</h2>
+<p class="intro">Phase 1 covers saved cards, which is what the UAE card-on-file mandate requires. Guest checkout is not covered yet.</p>
+<div class="status">
+<div class="card st ok"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Covered</span><div><h3 id="saved-card-payments-through-geidea-s-gateway">Saved-card payments through Geidea's gateway</h3><p>Customer-initiated (CIT) and merchant-initiated (MIT) payments on a saved card go out with the network token, on MPGS and Cybersource, once switched on for the merchant.</p></div></div>
+<div class="card st ok"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Covered</span><div><h3 id="partners-on-geidea-s-mso">Partners on Geidea's MSO</h3><p>Geidea switches network tokens on for their MIDs at the gateway, sends an advisory and spot-checks their saved-card payments.</p></div></div>
+<div class="card st part"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>Their action</span><div><h3 id="partners-on-their-own-mso">Partners on their own MSO</h3><p>Risk &amp; Compliance sends an advisory. The partner must generate and use network tokens on its own set-up.</p></div></div>
+<div class="card st no"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Not covered</span><div><h3 id="guest-checkout">Guest checkout</h3><p>A card typed in for a one-off payment still goes out with the card number, so Visa's fee applies. Visa's answer is Click to Pay; a tokenize-before-pay route is in proof of concept.</p></div></div>
+</div>
+</section>
+
+<section id="left">
+<h2 id="what-s-left-and-out-of-scope">What's left and out of scope</h2>
+<p class="intro">Not part of the current build. Each item is parked, in proof of concept, or planned for a later phase.</p>
+<div class="left">
+<div class="card"><div class="k">In proof of concept</div><h3 id="guest-checkout-click-to-pay">Guest checkout and Click to Pay</h3><p>Tokenize every new card before the first payment, so it already goes out with a network token. Proven in tests on MPGS and Cybersource; cost and compliance still being assessed.</p></div>
+<div class="card"><div class="k">Parked · APEX team</div><h3 id="network-token-data-to-settlement">Network token data to settlement</h3><p>Sending the network token flag and provider to APEX (NT-A1).</p></div>
+<div class="card"><div class="k">Parked · Risk &amp; Compliance</div><h3 id="token-status-and-retry-rules">Token status and retry rules</h3><p>Stop using a token after a do-not-retry decline (NT-X). The status fields are added now but not used.</p></div>
+<div class="card"><div class="k">Phase 2</div><h3 id="card-lifecycle-and-token-status-checks">Card lifecycle and token status checks</h3><p>Updates from the scheme when a card is replaced or closed, and token status checks with the gateway.</p></div>
+<div class="card"><div class="k">Phase 2</div><h3 id="tokens-for-merchants">Tokens for merchants</h3><p>Sending gateway or network tokens to merchants, or accepting tokens they bring.</p></div>
+<div class="card"><div class="k">To verify during build</div><h3 id="cybersource-without-token-permission">Cybersource without token permission</h3><p>On a merchant without network-token permission, the payment must fall back to the card number. Not yet tested on a Geidea merchant.</p></div>
+</div>
+<p style="margin:16px 0 0;font-size:15px"><a href="not-yet-defined.html">See the parked items and the guest-checkout tests</a></p>
+</section>
+
+<section id="glossary">
+<h2 id="words-we-use">Words we use</h2>
+<div class="card">
+<dl class="gloss">
+<dt>Network token</dt><dd>A token made by Visa (VTS) or Mastercard (MDES) that replaces the card number for one merchant.</dd>
+<dt>Cryptogram</dt><dd>A one-time code sent with each network-token payment.</dd>
+<dt>Gateway token</dt><dd>The gateway's own token for a saved card: the MPGS token, or the Cybersource instrument identifier.</dd>
+<dt>Geidea token</dt><dd>The token Geidea gives the merchant when a card is saved.</dd>
+<dt>VTS / MDES</dt><dd>Visa Token Service and Mastercard Digital Enablement Service: the schemes' token services.</dd>
+<dt>Card on file (COF)</dt><dd>A card the customer has saved with the merchant for later payments.</dd>
+<dt>CIT / MIT</dt><dd>Customer-initiated and merchant-initiated payment on a saved card (e.g. one-click pay, or a monthly charge).</dd>
+<dt>Guest checkout</dt><dd>A one-off payment where the card is typed in and not saved.</dd>
+<dt>PAR</dt><dd>Payment Account Reference: one value per card that links all its tokens.</dd>
+<dt>PAN Integrity Fee</dt><dd>Visa's fee on online Visa payments made with the card number instead of a network token.</dd>
+<dt>Click to Pay</dt><dd>Visa's and Mastercard's checkout for guest payments, built on network tokens.</dd>
+</dl>
+</div>
+</section>
+
+<section id="go-deeper">
+<h2 id="go-deeper-2">Go deeper</h2>
+<p class="intro">The interactive pages and stories behind this overview.</p>
+<div class="deeper">
+<a class="card" href="token-layers.html"><div class="q">Who holds which token?</div><div class="p">Token layers</div><div class="d">The four identities of one saved card, how each is created, and PAR.</div><div class="aud">Everyone</div></a>
+<a class="card" href="payment-explorer.html"><div class="q">What happens on each payment?</div><div class="p">Payment explorer</div><div class="d">Save card, CIT, MIT and refund per gateway. Switch the toggles and see the result.</div><div class="aud">Engineering, QA, Product</div></a>
+<a class="card" href="what-pgw-records.html"><div class="q">What does the gateway record?</div><div class="p">What PGW records</div><div class="d">The gateway response mapped to <code>networkTokenDetails</code>, field by field.</div><div class="aud">Engineering, Integration</div></a>
+<a class="card" href="switches-and-rollout.html"><div class="q">Who decides if a network token is used?</div><div class="p">Switches and rollout</div><div class="d">The gateway switch, gateway set-up, rollout steps and partners.</div><div class="aud">Operations, Risk &amp; Compliance</div></a>
+<a class="card" href="not-yet-defined.html"><div class="q">What isn't decided yet?</div><div class="p">Not yet defined</div><div class="d">Parked stories, the open point and the guest-checkout tests.</div><div class="aud">Product, Risk &amp; Compliance</div></a>
+</div>
+<div class="rows" style="margin-top:16px">
+<a class="row" href="docs/stories.html"><div class="grow"><div class="t">PGW dev stories</div><div class="d">NT-0, MPGS NT-M1 to NT-M5, Cybersource NT-C1 to NT-C5</div></div><span class="tag grey">v1.2 · 25-Nov-2026</span></a>
+</div>
+</section>
+
+<nav class="foot-nav" aria-label="Page navigation"><a href="./">Back to the Network Tokenization page</a><a href="token-layers.html">Next: Token layers</a></nav>
+</main>
+<footer class="lab-footer">Facts from the PGW dev stories v1.2 and Visa's UAE network token requirements. Illustrative analogy.</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

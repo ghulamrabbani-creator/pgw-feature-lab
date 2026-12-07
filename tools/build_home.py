@@ -52,7 +52,7 @@ SECTIONS = [
             "note": "Planned: Rate file lifecycle, What can go wrong. Parked: Federation and enrichment.",
         },
         {
-            "name": "Network Tokenization", "href": "network-tokenization/", "meta": "Visa network token mandate",
+            "name": "Network Tokenization", "href": "network-tokenization/", "overview": "network-tokenization/overview.html", "meta": "Visa network token mandate",
             "line": "Saved-card (CIT and MIT) payments sent with the scheme token on MPGS and CyberSource; PGW records it on every transaction.",
             "systems": ["PGW", "MPGS", "CyberSource", "PGW config", "APEX (parked)"],
             "docs": [("PGW dev stories", "v1.2", "network-tokenization/docs/stories.html")],
