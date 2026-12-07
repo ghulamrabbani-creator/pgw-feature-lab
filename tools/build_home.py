@@ -39,7 +39,7 @@ SECTIONS = [
     ]),
     ("works", "In the works", "Solution being written; pages follow the documents.", [
         {
-            "name": "MCP", "href": "mcp/", "meta": "Multi-currency pricing",
+            "name": "MCP", "href": "mcp/", "overview": "mcp/overview.html", "meta": "Multi-currency pricing",
             "line": "The customer pays on HPP in their own currency; the merchant stays in AED.",
             "systems": ["PGW", "HPP", "MaxMind", "APEX", "Postilion", "Planet"],
             "docs": [("Solution requirements", "v3.4", "mcp/docs/requirements.html"),

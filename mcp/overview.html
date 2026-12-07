@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP overview · PGW Feature Lab</title>
+<meta name="description" content="Multi-Currency Pricing on Geidea's payment page: shoppers abroad pay in their own currency, the merchant still gets AED.">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.tag.grey, .lab-footer { color: #475569; }
+.ov { max-width: var(--page); margin: 0 auto; padding: 40px 24px 80px; }
+.ov h2 { font-family: var(--head); font-size: 26px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); margin: 0 0 6px; }
+.ov h3 { font-family: var(--head); font-size: 18px; font-weight: 700; color: var(--ink); margin: 0 0 6px; }
+.ov section { margin-top: 64px; scroll-margin-top: 80px; }
+.ov .intro { font-size: 17px; color: var(--text-2); max-width: 760px; margin: 0 0 24px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.hero h1 { font-family: var(--head); font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; color: var(--ink); margin: 0 0 14px; }
+.hero .promise { font-family: var(--head); font-size: 24px; line-height: 1.35; color: var(--ink); max-width: 860px; margin: 0 0 10px; font-weight: 600; }
+.hero .promise em { font-style: normal; color: var(--money); }
+.hero p.lead2 { font-size: 17px; color: var(--text-2); max-width: 780px; margin: 0 0 28px; }
+.roles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.roles span { font-size: 14px; color: var(--text-2); margin-right: 4px; }
+.roles a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border-2); background: #fff; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; }
+.roles a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 1px 2px rgba(15,23,42,.04); padding: 24px; }
+.draft { font-size: 14px; color: var(--warn-fg); background: var(--warn-bg); border-radius: 8px; padding: 8px 12px; margin: 12px 0 0; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ic { width: 18px; height: 18px; flex: none; }
+
+/* before / after */
+.ba { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.ba .node { white-space: nowrap; }
+.ba .flow .col:last-child { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.ba .card h3 { display: flex; align-items: center; gap: 8px; }
+.flow { display: flex; align-items: stretch; gap: 10px; margin-top: 16px; }
+.flow .col { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.node { border: 1px solid var(--border-2); border-radius: 10px; padding: 8px 12px; font-size: 14px; background: #fff; color: var(--ink); font-weight: 500; }
+.node small { display: block; font-weight: 400; color: var(--text-2); font-size: 13px; }
+.node.money { border-color: var(--money); background: var(--money-bg); }
+.node.held { border: 3px double var(--s-held); background: var(--s-held-bg); }
+.node.manual { border-style: dashed; }
+.arr { align-self: center; color: var(--text-2); }
+.arr svg { width: 22px; height: 22px; }
+.arr.money { color: var(--money); }
+.blocked { margin-top: 16px; display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--s-rejected); background: var(--s-rejected-bg); color: #9F1239; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.blocked svg { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+.pains { margin: 14px 0 0; padding-left: 18px; color: var(--text); font-size: 15px; }
+.pains li { margin: 2px 0; }
+
+/* value columns */
+.vals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.val .who { font-family: var(--mono); font-size: 13px; color: var(--text-2); }
+.val h3 { margin-top: 6px; }
+.val ul { margin: 10px 0 0; padding-left: 18px; font-size: 15px; color: var(--text); }
+.val li { margin: 4px 0; }
+.val.p-c { border-top: 4px solid #94A3B8; }
+.val.p-p { border-top: 4px solid var(--accent); }
+.val.p-v { border-top: 4px solid var(--money); }
+.val.p-g { border-top: 4px solid #475569; }
+
+/* steps */
+.rail { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; counter-reset: s; }
+.step { position: relative; padding: 0 16px 0 0; }
+.step .dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--head); font-weight: 700; color: #fff; background: var(--accent); position: relative; z-index: 1; }
+.step.held .dot { background: #fff; color: var(--s-held); border: 3px double var(--s-held); }
+.step.paid .dot { background: var(--money); }
+.step::before { content: ""; position: absolute; top: 19px; left: 40px; right: 0; height: 2px; background: var(--border-2); }
+.step:last-child::before { display: none; }
+.step h3 { margin: 14px 0 6px; font-size: 17px; }
+.step p { margin: 0; font-size: 15px; color: var(--text); }
+.step .sys { display: block; margin-top: 8px; font-size: 13px; color: var(--text-2); }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+.modes .card { padding: 18px 20px; }
+.modes p { margin: 4px 0 0; font-size: 15px; }
+.modes .eg { color: var(--text-2); font-size: 14px; margin-top: 8px; }
+
+/* safeguards */
+.guards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.guard { display: flex; gap: 12px; }
+.guard .ic-wrap { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; background: var(--money-bg); color: var(--money); flex: none; }
+.guard .ic-wrap svg { width: 18px; height: 18px; }
+.guard p { margin: 4px 0 0; font-size: 15px; color: var(--text); }
+
+/* marketing */
+.mk { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+.mk blockquote { margin: 0; font-family: var(--head); font-size: 22px; line-height: 1.35; color: var(--ink); font-weight: 600; }
+.mk ul { margin: 8px 0 0; padding-left: 18px; }
+.mk li { margin: 6px 0; }
+.mk .label { font-size: 14px; color: var(--text-2); font-weight: 600; margin: 18px 0 2px; }
+.copy { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-2); background: #fff; color: var(--ink); font: 500 14px var(--sans); cursor: pointer; }
+.copy:hover { border-color: var(--accent); color: var(--accent); }
+.copy svg { width: 16px; height: 16px; }
+.dont li { color: #9F1239; }
+.dont li span { color: var(--text); }
+
+/* go deeper */
+.deeper { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.deeper a.card { display: block; text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s; }
+.deeper a.card:hover { border-color: #BFDBFE; box-shadow: 0 8px 24px rgba(15,23,42,.08); }
+.deeper .q { font-family: var(--head); font-size: 17px; font-weight: 700; color: var(--ink); }
+.deeper .p { font-size: 14px; color: var(--accent); margin-top: 6px; font-weight: 500; }
+.deeper .d { font-size: 15px; color: var(--text-2); margin-top: 4px; }
+.aud { font-size: 13px; color: var(--text-2); margin-top: 10px; }
+dl.gloss { display: grid; grid-template-columns: 200px 1fr; gap: 8px 20px; margin: 0; font-size: 15px; }
+dl.gloss dt { font-weight: 600; color: var(--ink); }
+dl.gloss dd { margin: 0; color: var(--text); }
+details.eng { margin-top: 16px; }
+details.eng summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: 14px 20px; }
+details.eng .rows { margin: 0 20px 20px; }
+details.eng a { text-decoration: underline; }
+.foot-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 15px; }
+.ov p a, .ov li a, .ov dd a { text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 1100px) {
+  .vals { grid-template-columns: repeat(2, 1fr); }
+    .guards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 800px) {
+  .hero h1 { font-size: 34px; }
+  .hero .promise { font-size: 20px; }
+  .ba, .mk, .deeper, .modes { grid-template-columns: minmax(0, 1fr); }
+  .rail { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .step { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; padding: 0; }
+  .step::before { top: 40px; bottom: -18px; left: 19px; right: auto; width: 2px; height: auto; }
+  .step h3 { margin-top: 8px; }
+  .step p, .step .sys { grid-column: 2; }
+  .flow { flex-direction: column; }
+  .ba .flow .col:last-child { flex-direction: column; align-items: stretch; }
+  .ba .node { white-space: normal; }
+  .flow .arr { transform: rotate(90deg); }
+  dl.gloss { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  dl.gloss dd { margin-bottom: 10px; }
+}
+@media (max-width: 560px) {
+  .vals, .guards { grid-template-columns: minmax(0, 1fr); }
+}
+
+.lab-crumbs a { text-decoration: underline; text-underline-offset: 2px; }
+.tag.works { background: var(--s-released-bg); color: var(--s-released); }
+.vals.three { grid-template-columns: repeat(3, 1fr); }
+.val.p-s { border-top: 4px solid var(--money); }
+.ba .node.big { font-family: var(--mono); }
+/* three currencies */
+.cur { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cur .card { display: flex; flex-direction: column; gap: 6px; }
+.cur .k { font-size: 14px; color: var(--text-2); font-weight: 600; }
+.cur .amt { font-family: var(--mono); font-size: 26px; color: var(--ink); font-weight: 500; }
+.cur .amt.money { color: var(--money); }
+.cur p { margin: 0; font-size: 15px; }
+.cur .who2 { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text-2); }
+.rate { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 15px; color: var(--text-2); }
+.rate a { text-decoration: underline; text-underline-offset: 2px; }
+.rate code { font-size: 15px; color: var(--ink); background: #F1F5F9; padding: 2px 8px; border-radius: 6px; }
+.fallback { margin-top: 24px; display: flex; gap: 12px; align-items: flex-start; border: 1px dashed var(--border-2); background: #F8FAFC; border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+.fallback svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--text-2); }
+.fallback b { color: var(--ink); }
+.ov h1, .ov h2, .ov h3, .deeper .q, .mk blockquote { text-wrap: balance; }
+.ov p, .ov li, .ov dd { text-wrap: pretty; }
+@media (max-width: 1100px) { .vals.three { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px) { .vals.three, .cur { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="lab-header"><div class="inner">
+<a class="lab-brand" href="../"><span>pgw/</span>Feature Lab</a>
+<nav class="lab-crumbs"><a href="./">MCP</a> / Overview</nav>
+</div></header>
+<main class="ov">
+
+<div class="hero">
+<div class="meta"><span class="tag works">In the works</span><span class="tag grey">Reflects solution requirements v3.4</span></div>
+<h1>Multi-Currency Pricing</h1>
+<p class="promise">Shoppers abroad see the price in their own currency and pay in it. <em>The merchant still gets AED.</em></p>
+<p class="lead2">For merchants with customers outside the UAE: travel and hospitality, cross-border online shops and education. Geidea's payment page finds where the shopper is and offers their currency. The merchant changes nothing.</p>
+<nav class="roles" aria-label="Start here by role"><span>Start here:</span>
+<a href="#problem">Business</a><a href="#marketing">Marketing</a><a href="#safeguards">Compliance &amp; Risk</a><a href="#currencies">Finance</a><a href="#how">Operations</a><a href="#go-deeper">Engineering</a>
+</nav>
+</div>
+
+<section id="problem">
+<h2 id="the-problem-it-solves">The problem it solves</h2>
+<p class="intro">A shopper from abroad sees the price in AED only. Their bank converts it later, at its own rate and often with a foreign-transaction fee, so they don't know what they really paid until their statement arrives.</p>
+<div class="ba">
+<div class="card">
+<h3 id="without-mcp">Without MCP</h3>
+<div class="flow">
+<div class="col"><div class="node">Shopper in the UK</div></div>
+<div class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="col"><div class="node">Payment page<small>AED 100.00 only</small></div></div>
+<div class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="col"><div class="node">Card charged<small>AED 100.00</small></div></div>
+<div class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="col"><div class="node manual">Shopper's bank converts<small>its own rate, often a fee</small></div></div>
+<div class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="col"><div class="node manual">Statement<small>real amount known later</small></div></div>
+</div>
+<ul class="pains"><li>The shopper pays in an unfamiliar currency and can't see the final amount at checkout.</li><li>The shopper's bank decides the rate and any fee.</li></ul>
+</div>
+<div class="card">
+<h3 id="with-mcp">With MCP</h3>
+<div class="flow">
+<div class="col"><div class="node">Shopper in the UK</div></div>
+<div class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="col"><div class="node">Payment page<small>GBP 21.37 · AED 100.00 · rate shown</small></div></div>
+<div class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="col"><div class="node money">Card charged<small>GBP 21.37</small></div></div>
+<div class="arr money"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="col"><div class="node money">Merchant<small>gets AED, as today</small></div></div>
+</div>
+<ul class="pains"><li>The shopper knows the exact amount in their own currency before paying.</li><li>The shopper can switch back to AED at any time.</li></ul>
+</div>
+</div>
+</section>
+
+<section id="value">
+<h2 id="what-each-party-gets">What each party gets</h2>
+<p class="intro">One feature, three winners.</p>
+<div class="vals three">
+<div class="card val p-s"><div class="who">Shopper</div><h3 id="a-price-they-understand">A price they understand</h3><ul><li>Sees the total in their own currency, with the AED amount and the rate.</li><li>Knows what they pay before they pay.</li><li>Can always choose AED instead.</li></ul></div>
+<div class="card val p-p"><div class="who">Merchant</div><h3 id="more-confident-foreign-shoppers-no-change">More confident foreign shoppers, no change</h3><ul><li>A better checkout for customers abroad.</li><li>Orders, reports, refunds and settlement stay in AED.</li><li>Nothing to build: it works on Geidea's payment page.</li></ul></div>
+<div class="card val p-g"><div class="who">Geidea</div><h3 id="new-fx-revenue">New FX revenue</h3><ul><li>Geidea earns an FX markup on every converted payment.</li><li>A reason for merchants with international customers to choose Geidea.</li></ul></div>
+</div>
+</section>
+
+<section id="currencies">
+<h2 id="one-payment-three-currencies">One payment, three currencies</h2>
+<p class="intro">MCP adds a currency for the shopper. The merchant's two currencies don't change. Illustrative numbers.</p>
+<div class="cur">
+<div class="card"><div class="k">Order currency</div><div class="amt">AED 100.00</div><p>What the merchant priced the order in.</p><div class="who2">Seen by the merchant, everywhere</div></div>
+<div class="card"><div class="k">Transaction currency</div><div class="amt money">GBP 21.37</div><p>What the shopper pays in. The card scheme processes the payment in it.</p><div class="who2">Seen by the shopper. Never shown to the merchant</div></div>
+<div class="card"><div class="k">Settlement currency</div><div class="amt">As today</div><p>What the merchant is paid out in. MCP doesn't change it.</p><div class="who2">Seen by the merchant, as today</div></div>
+</div>
+<div class="rate"><span>Rate AED → GBP <code>0.2137</code>, markup included</span><span>AED 100.00 × 0.2137 = <b>GBP 21.37</b></span><a href="calculator.html">Try other amounts in the Calculator</a></div>
+</section>
+
+<section id="how">
+<h2 id="how-it-works">How it works</h2>
+<p class="intro">Five steps on every payment. Once per merchant, Operations enables MCP with Planet Payment and the merchant's currencies are set in the gateway configuration.</p>
+<div class="rail">
+<div class="step"><div class="dot">1</div><h3 id="find-the-country">Find the country</h3><p>The gateway looks up the shopper's country from their IP address, once per payment.</p><span class="sys">PGW, MaxMind</span></div>
+<div class="step"><div class="dot">2</div><h3 id="offer-the-currency">Offer the currency</h3><p>If the merchant offers that country's currency, the payment page shows the converted amount, the AED amount and the rate.</p><span class="sys">PGW, Planet daily rate file</span></div>
+<div class="step"><div class="dot">3</div><h3 id="shopper-chooses">Shopper chooses</h3><p>Keep the offered currency, pick another one the merchant offers, or go back to AED.</p><span class="sys">Payment page</span></div>
+<div class="step paid"><div class="dot">4</div><h3 id="pay-in-that-currency">Pay in that currency</h3><p>The card is charged in the chosen currency. The gateway stores the rate on the payment.</p><span class="sys">PGW, MPGS, Cybersource</span></div>
+<div class="step paid"><div class="dot">5</div><h3 id="merchant-gets-aed">Merchant gets AED</h3><p>The merchant sees and is settled on the AED amount, as today. A refund in AED uses the original rate.</p><span class="sys">APEX, Postilion</span></div>
+</div>
+<div class="fallback"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><div><b>When MCP isn't offered, the payment is a normal AED payment.</b> This happens when the shopper is in the UAE, their country can't be found, the merchant doesn't offer that currency, or no valid rate file is available. Tabby and Tamara always stay in AED.</div></div>
+<p style="margin:16px 0 0;font-size:15px"><a href="hpp-simulator.html">See what the shopper sees in the HPP simulator</a> · <a href="end-to-end.html">Follow one payment in the End-to-end view</a></p>
+</section>
+
+<section id="safeguards">
+<h2 id="safeguards-2">Safeguards</h2>
+<p class="intro">What Risk, Compliance and Finance need to know.</p>
+<div class="guards">
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="the-merchant-stays-in-aed">The merchant stays in AED</h3><p>No merchant-facing response, webhook, report or portal screen shows the shopper's currency, the rate or an MCP flag.</p></div></div>
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="outside-dcc">Outside DCC</h3><p>The currency comes from the shopper's location, not from the card. The AED amount is always shown, and the shopper can switch back to AED.</p></div></div>
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="location-decides-the-offer">Location decides the offer</h3><p>MCP is offered only when the shopper's location gives a currency the merchant offers.</p></div></div>
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="never-blocks-a-payment">Never blocks a payment</h3><p>Any lookup failure or missing rate file gives a normal AED payment.</p></div></div>
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="one-conversion">One conversion</h3><p>The gateway converts once and stores the result. No other system recalculates the amount.</p></div></div>
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="refunds-use-the-original-rate">Refunds use the original rate</h3><p>A refund is converted at the rate stored on the original payment, never at a newer one.</p></div></div>
+</div>
+<p style="margin:16px 0 0;font-size:15px">Source: <a href="docs/requirements.html#design-principles">Solution requirements 6.3, Design principles</a> and <a href="docs/requirements.html#scheme-position-and-known-risks">7, Scheme position and known risks</a>.</p>
+</section>
+
+<section id="marketing">
+<h2 id="how-to-talk-about-it">How to talk about it</h2>
+<p class="intro">For marketing and sales. Copy what you need, and check the limits before you promise anything.</p>
+<div class="mk">
+<div class="card" id="mk-copy">
+<div class="label">Headline</div>
+<blockquote>Their currency at checkout. Your AED in the bank.</blockquote>
+<div class="label">Short description</div>
+<p style="margin:4px 0 0">Geidea Multi-Currency Pricing shows shoppers from abroad the price in their own currency on Geidea's payment page, so they know exactly what they pay. You keep pricing, reporting and settlement in AED, with nothing to change.</p>
+<div class="label">Three benefits</div>
+<ul><li><b>No surprises for your shoppers.</b> They see the exact amount in their own currency before they pay.</li><li><b>Nothing changes for you.</b> Orders, refunds, reports and settlement stay in AED.</li><li><b>Always their choice.</b> Shoppers can switch back to AED at any time.</li></ul>
+<div class="label">Who it's for</div>
+<ul><li>Travel and hospitality: hotels, airlines, tours and attractions</li><li>Cross-border ecommerce: UAE online shops selling abroad</li><li>Education: fees paid by international students and families</li></ul>
+<button class="copy" type="button" data-copy="mk-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 011-1h10"/></svg><span>Copy this text</span></button>
+</div>
+<div class="card">
+<h3 id="before-you-promise-anything">Before you promise anything</h3>
+<div class="label">What's in scope today</div>
+<ul><li>AED orders paid on Geidea's payment page: from a website, an SDK that shows the page, or Pay-by-Link</li><li>Cards, Apple Pay, Google Pay and Samsung Pay</li><li>Sales, full refunds and partial refunds</li><li>Currencies enabled for each merchant</li></ul>
+<div class="label">Don't say</div>
+<ul class="dont"><li><span>Any launch date (not set yet)</span></li><li><span>"Pay in any currency" (only currencies the merchant offers, based on location)</span></li><li><span>"DCC" (MCP is based on location, not on the card)</span></li><li><span>"No fees" or "best rate" (the rate includes a markup)</span></li><li><span>Tabby, Tamara, recurring or Direct API payments (AED only)</span></li></ul>
+<p class="draft">Draft messaging. Needs Marketing and Business sign-off.</p>
+</div>
+</div>
+</section>
+
+<section id="glossary">
+<h2 id="words-we-use">Words we use</h2>
+<div class="card">
+<dl class="gloss">
+<dt>MCP</dt><dd>Multi-Currency Pricing: offering the shopper the price in their own currency, based on where they are.</dd>
+<dt>Order currency</dt><dd>The currency the merchant priced the order in. AED at launch.</dd>
+<dt>Transaction currency</dt><dd>The currency the shopper pays in. Settlement calls it the cardholder currency.</dd>
+<dt>Settlement currency</dt><dd>The currency the merchant is paid out in. MCP doesn't change it.</dd>
+<dt>Markup</dt><dd>Geidea's FX margin, built into the rate the shopper sees.</dd>
+<dt>Rate file</dt><dd>The daily file of exchange rates from Planet Payment, with the markup included.</dd>
+<dt>Geolocation</dt><dd>Finding the shopper's country from their IP address (MaxMind).</dd>
+<dt>DCC</dt><dd>Dynamic Currency Conversion: a currency offer based on the card. MCP is not DCC.</dd>
+<dt>HPP</dt><dd>Hosted payment page: Geidea's own payment page.</dd>
+</dl>
+</div>
+</section>
+
+<section id="go-deeper">
+<h2 id="go-deeper-2">Go deeper</h2>
+<p class="intro">The interactive pages and documents behind this overview.</p>
+<div class="deeper">
+<a class="card" href="end-to-end.html"><div class="q">How does one MCP payment flow?</div><div class="p">End-to-end view</div><div class="d">From the shopper's location to the merchant's settlement, through every system.</div><div class="aud">Everyone</div></a>
+<a class="card" href="hpp-simulator.html"><div class="q">What does the shopper see?</div><div class="p">HPP simulator</div><div class="d">Change the location, currency and rate file, and watch the payment page react.</div><div class="aud">Business, Product, QA</div></a>
+<a class="card" href="calculator.html"><div class="q">How is the amount worked out?</div><div class="p">Calculator</div><div class="d">The quote, partial refunds and the last cent.</div><div class="aud">Finance, Engineering</div></a>
+<a class="card" href="order-model.html"><div class="q">What does Geidea store?</div><div class="p">Order model</div><div class="d">One MCP order from purchase to its last refund.</div><div class="aud">Engineering</div></a>
+<a class="card" href="federation-enrichment.html"><div class="q">How does it reach settlement?</div><div class="p">Federation and enrichment</div><div class="d">Both routes of one MCP order into the settlement platform.</div><div class="aud">Engineering, Operations</div></a>
+</div>
+<div class="rows" style="margin-top:16px">
+<a class="row" href="docs/requirements.html"><div class="grow"><div class="t">Solution requirements</div><div class="d">What each system and team delivers</div></div><span class="tag grey">v3.4 · 07-Dec-2026</span></a>
+<a class="row" href="docs/stories.html"><div class="grow"><div class="t">PGW dev stories</div><div class="d">The gateway build, S1 to S9</div></div><span class="tag grey">v0.5 · 07-Dec-2026</span></a>
+</div>
+</section>
+
+<nav class="foot-nav" aria-label="Page navigation"><a href="./">Back to the MCP page</a><a href="hpp-simulator.html">Next: HPP simulator</a></nav>
+</main>
+<footer class="lab-footer">Illustrative figures from solution requirements v3.4 section 4. Items marked Draft need confirmation.</footer>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var src = document.getElementById(b.getAttribute('data-copy')).cloneNode(true);
+    src.querySelectorAll('button').forEach(function (x) { x.remove(); });
+    var label = b.querySelector('span');
+    try {
+      navigator.clipboard.writeText(src.innerText.trim()).then(function () { label.textContent = 'Copied'; setTimeout(function () { label.textContent = 'Copy this text'; }, 1600); });
+    } catch (e) { label.textContent = 'Select and copy the text'; }
+  });
+});
+</script>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
