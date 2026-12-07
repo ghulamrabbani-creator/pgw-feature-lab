@@ -21,21 +21,23 @@
 #flow .node { fill: var(--money); }
 #flow .node.geidea { fill: #475569; }
 #flow .node.cust { fill: var(--ink); }
-#flow .lbl { font: 600 13px var(--sans); fill: var(--ink); }
-#flow .amt { font: 500 12px var(--mono); fill: var(--text-2); }
-#flow .col { font: 500 11px var(--mono); fill: var(--muted); letter-spacing: .04em; }
-.legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--text-2); margin-top: 12px; }
+#flow .lbl { font: 600 15px var(--sans); fill: var(--ink); }
+#flow .amt { font: 500 13px var(--mono); fill: var(--text-2); }
+#flow .col { font: 600 14px var(--sans); fill: var(--text-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--text-2); margin-top: 14px; }
+.legend .fine { flex-basis: 100%; font-size: 13px; color: var(--text-2); }
 .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 .grid2 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; margin-top: 20px; }
-.calc h3, .residual h3 { font-size: 16px; color: var(--ink); margin: 0 0 4px; }
-.calc p.sub, .residual p.sub { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.calc h3, .residual h3 { font-family: var(--head); font-size: 18px; color: var(--ink); margin: 0 0 4px; }
+.calc p.sub, .residual p.sub { font-size: 14px; color: var(--text-2); margin: 0 0 14px; }
 .leg { border-top: 1px solid var(--border); padding: 12px 0; }
 .leg:first-of-type { border-top: 0; }
 .leg .who { font-weight: 600; color: var(--ink); font-size: 14px; margin-bottom: 6px; }
 .eq { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 13px var(--mono); }
 .eq .chip { background: #F1F5F9; border-radius: 6px; padding: 3px 8px; color: var(--text); }
-.eq .chip small { font-family: var(--sans); color: var(--muted); margin-right: 4px; font-size: 11px; }
-.eq .chip.off { opacity: .35; text-decoration: line-through; }
+.eq .chip small { font-family: var(--sans); color: var(--text-2); margin-right: 4px; font-size: 12px; }
+.eq .chip.off { background: transparent; border: 1px dashed var(--border-2); color: #475569; text-decoration: line-through; }
+.eq .chip.off small { color: #475569; }
 .eq .op { color: var(--muted); }
 .eq .res { background: var(--money-bg); color: var(--money); font-weight: 500; border-radius: 6px; padding: 3px 8px; }
 .wf { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -43,37 +45,59 @@
 .wf tr:first-child td { border-top: 0; }
 .wf td.n { font-family: var(--mono); text-align: right; white-space: nowrap; padding-left: 12px; }
 .wf tr.tot td { font-weight: 600; color: var(--money); border-top: 2px solid var(--ink); }
-.wf .why { display: block; font-size: 12px; color: var(--muted); }
-.src { font: 12px var(--mono); color: var(--muted); margin-top: 14px; }
-.outs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
-.out { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-.out .s { font-weight: 600; color: var(--ink); font-size: 14px; margin: 8px 0 4px; }
-.out p { margin: 0; font-size: 14px; color: var(--text-2); }
-.st { font: 500 11px var(--mono); padding: 2px 7px; border-radius: 5px; }
-.st.paid { background: var(--money-bg); color: var(--money); }
-.st.held { background: #FFE4E6; color: #9F1239; }
-.st.rel { background: #DBEAFE; color: #1E40AF; }
-.st.wait { background: var(--warn-bg); color: var(--warn-fg); }
-.open { margin-top: 20px; border-left: 3px solid var(--warn-fg); background: #FFFBEB; border-radius: 0 10px 10px 0; padding: 14px 18px; font-size: 14px; }
+.wf .why { display: block; font-size: 13px; color: var(--text-2); }
+.src { font-size: 13px; color: var(--text-2); margin-top: 14px; }
+.outs { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.og { display: grid; grid-template-columns: 180px minmax(0, 1fr); border-top: 1px solid var(--border); }
+.og:first-child { border-top: 0; }
+.og > .stc { padding: 18px 20px; background: #F8FAFC; border-right: 1px solid var(--border); }
+.og > .stc p { margin: 8px 0 0; font-size: 13px; color: var(--text-2); }
+.og ul { list-style: none; margin: 0; padding: 0; }
+.og li { padding: 14px 20px; border-top: 1px solid var(--border); }
+.og li:first-child { border-top: 0; }
+.og li .s { font-weight: 600; color: var(--ink); font-size: 15px; margin: 0 0 2px; }
+.og li p { margin: 0; font-size: 14px; color: var(--text-2); max-width: 820px; }
+.st { display: inline-block; font: 600 13px var(--sans); padding: 3px 10px; border-radius: 6px; border: 1px solid; }
+.st.paid { background: var(--s-pass-bg); color: var(--s-pass); border-color: var(--s-pass); }
+.st.held { background: var(--s-held-bg); color: var(--s-held); border: 3px double var(--s-held); padding: 1px 8px; }
+.st.rel { background: #F1F5F9; color: #475569; border-color: #94A3B8; }
+.st.wait { background: #F8FAFC; color: #475569; border-style: dashed; border-color: #94A3B8; }
+.open { margin-top: 20px; border: 1px solid #FCD34D; background: #FFFBEB; border-radius: 10px; padding: 14px 18px; font-size: 14px; }
 .open b { color: var(--warn-fg); }
 .open ul { margin: 6px 0 0; padding-left: 18px; }
 .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .steps li { counter-increment: s; position: relative; padding-left: 40px; font-size: 15px; }
 .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--money); color: #fff; font: 500 13px/26px var(--mono); text-align: center; }
-@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } .og { grid-template-columns: minmax(0, 1fr); } .og > .stc { border-right: 0; border-bottom: 1px solid var(--border); } }
+.vp-meta .tag.grey { color: #475569; }
+.lead.mf { margin-bottom: 18px; }
+.sum { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 16px; }
+.sum .k { font: 500 13px var(--mono); background: #F1F5F9; color: var(--text); border-radius: 6px; padding: 4px 9px; }
+.sum .k b { font-family: var(--sans); font-weight: 500; color: var(--text-2); margin-right: 4px; }
+details.edit { border: 1px solid var(--border); border-radius: 10px; margin: 0 0 18px; background: #FBFCFE; }
+details.edit > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 16px; }
+details.edit > summary::-webkit-details-marker { display: none; }
+details.edit > summary .go { margin-left: auto; font: 600 14px var(--sans); color: var(--accent); display: inline-flex; gap: 6px; align-items: center; }
+details.edit > summary .go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .2s; }
+details.edit[open] > summary .go svg { transform: rotate(180deg); }
+details.edit > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+details.edit .body { padding: 4px 16px 16px; border-top: 1px solid var(--border); }
+.verdict-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+.foot-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 15px; }
+.lab-footer { color: #475569; }
 @media (prefers-reduced-motion: no-preference) { #flow .band, #flow .node { transition: d .4s ease, y .4s ease, height .4s ease, fill-opacity .2s; } }
 .nums-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
-.nums-note { font-size: 13px; color: var(--muted); flex: 1; margin: 0; }
+.nums-note { font-size: 14px; color: var(--text-2); flex: 1; margin: 0; }
 .btn-s { font: 500 13px var(--sans); border: 1px solid var(--border-2); background: var(--card); color: var(--ink); border-radius: 7px; padding: 6px 12px; cursor: pointer; }
 .btn-s:hover { background: #F1F5F9; }
 .ngrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
-.nf span { display: block; font: 500 11px var(--mono); color: var(--muted); margin-bottom: 4px; }
+.nf span { display: block; font: 500 13px var(--sans); color: var(--text-2); margin-bottom: 4px; }
 .nf input, .vt input { width: 100%; font: 14px var(--mono); padding: 7px 9px; border: 1px solid var(--border-2); border-radius: 7px; background: #fff; color: var(--ink); }
 .nf input.bad, .vt input.bad { border-color: #E11D48; background: #FFF1F2; }
 .seg.sm { margin: 0; } .seg.sm button { padding: 5px 10px; font-size: 13px; }
 .vtw { overflow-x: auto; }
 .vt { border-collapse: collapse; width: 100%; max-width: 620px; }
-.vt th { text-align: left; font: 500 11px var(--mono); color: var(--muted); padding: 0 8px 4px 0; }
+.vt th { text-align: left; font: 500 13px var(--sans); color: var(--text-2); padding: 0 8px 4px 0; }
 .vt td { padding: 3px 8px 3px 0; }
 .vt td:first-child input { font-family: var(--sans); }
 .vt .x { background: none; border: 0; color: var(--muted); font-size: 18px; cursor: pointer; padding: 2px 6px; }
@@ -88,14 +112,14 @@
 #flow .node.held { fill: #B45309; }
 .rule { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
 .rule h4 { margin: 0 0 4px; font-size: 15px; color: var(--ink); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.rule .f { font: 12.5px var(--mono); color: var(--text-2); margin: 0 0 8px; }
+.rule .f { font: 13px var(--mono); color: var(--text-2); margin: 0 0 8px; }
 .rcalc { font: 13px var(--mono); background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
 .rcalc div { display: flex; justify-content: space-between; gap: 16px; }
 .rcalc div.t { border-top: 1px solid var(--border-2); margin-top: 4px; padding-top: 4px; font-weight: 500; }
 .rcalc div.t.ok { color: var(--money); } .rcalc div.t.bad { color: #BE123C; }
 .pass { font: 500 12px var(--mono); padding: 2px 8px; border-radius: 6px; background: var(--money-bg); color: var(--money); }
 .fail { font: 500 12px var(--mono); padding: 2px 8px; border-radius: 6px; background: #FFE4E6; color: #9F1239; }
-.na { font: 500 12px var(--mono); padding: 2px 8px; border-radius: 6px; background: #F1F5F9; color: var(--muted); }
+.na { font: 500 12px var(--mono); padding: 2px 8px; border-radius: 6px; background: #F1F5F9; color: #475569; }
 </style>
 </head>
 <body>
@@ -104,9 +128,8 @@
 <nav class="lab-crumbs"><a href="./">Split Payout</a> / Money flow</nav>
 </div></header>
 <main class="wrap">
-<p class="eyebrow">visual · split payout</p>
 <h1 class="page">Money flow</h1>
-<p class="lead">Who is paid, and from where, for one order. Starts on the product doc's worked example; change any number to see the effect. Band widths are to scale.</p>
+<p class="lead mf">Who gets paid, how much, and why, for one order. The picture starts on the product document's worked example. Band widths are to scale.</p>
 <div class="vp-meta">
 <span class="tag warn">Illustrative</span>
 <span class="tag grey">Reflects product doc v1.6 · 10-Nov-2026</span>
@@ -114,9 +137,18 @@
 <a class="back" href="docs/stories.html#checks-before-payment">Stories: SP-6 check 3.6 →</a>
 </div>
 
-<h2 id="the-numbers" class="section-title" style="margin-top:0">The numbers</h2>
-<div class="panel nums">
-<div class="nums-head"><span class="tag" id="srcBadge">Doc worked example (4.2)</span><span class="nums-note"><b>MDR</b>: what Geidea deducts from the partner (MID). <b>Commission</b>: what the partner takes from each vendor's leg. Numbers are fictional; what matters is how each component works.</span><button type="button" class="btn-s" id="reset">Reset to the doc example</button></div>
+<h2 id="one-order-end-to-end" class="section-title" style="margin-top:0">One order, end to end</h2>
+<div class="panel">
+<div class="seg" role="group" aria-label="Scenario">
+<button type="button" data-mode="none" aria-pressed="false">No split</button>
+<button type="button" data-mode="opt1" aria-pressed="true">Split · partner bears transfer fees</button>
+<button type="button" data-mode="opt2" aria-pressed="false">Split · vendors bear transfer fees</button>
+</div>
+<p class="seg-note" id="note" aria-live="polite"></p>
+<details class="edit" id="the-numbers">
+<summary><span class="tag" id="srcBadge">Doc worked example (4.2)</span><span class="sum" id="sumChips"></span><span class="go">Change the numbers <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="body nums">
+<div class="nums-head"><span class="nums-note"><b>MDR</b>: what Geidea deducts from the partner (MID). <b>Commission</b>: what the partner takes from each vendor's leg. Numbers are fictional; what matters is how each component works.</span><button type="button" class="btn-s" id="reset">Reset to the doc example</button></div>
 <div class="ngrid">
 <label class="nf"><span>Order amount (AED)</span><input id="nTxn" inputmode="decimal"></label>
 <label class="nf"><span>Geidea MDR (%)</span><input id="nMdr" inputmode="decimal"></label>
@@ -128,22 +160,14 @@
 <button type="button" class="lnk" id="addV">+ Add vendor</button>
 <p class="nums-note" id="numsErr" style="color:#BE123C"></p>
 </div>
-
-<h2 id="one-order-end-to-end" class="section-title">One order, end to end</h2>
-<div class="panel">
-<div class="seg" role="group" aria-label="Scenario">
-<button type="button" data-mode="none" aria-pressed="false">No split</button>
-<button type="button" data-mode="opt1" aria-pressed="true">Split · partner bears transfer fees</button>
-<button type="button" data-mode="opt2" aria-pressed="false">Split · vendors bear transfer fees</button>
-</div>
-<p class="seg-note" id="note" aria-live="polite"></p>
+</details>
 <div class="verdict" id="verdict" aria-live="polite"></div>
-<div class="flow-wrap"><svg id="flow" viewBox="0 0 960 500" role="img" aria-labelledby="flowTitle"><title id="flowTitle">Money flow for one order</title></svg></div>
+<div class="flow-wrap" tabindex="0" aria-label="Money flow diagram, scrolls sideways on small screens"><svg id="flow" viewBox="0 0 960 500" role="img" aria-labelledby="flowTitle"><title id="flowTitle">Money flow for one order</title></svg></div>
 <div class="legend">
 <span><i style="background:var(--money)"></i>Money paid out</span>
 <span><i style="background:#64748B"></i>Kept by Geidea (MDR, VAT, remittance fees)</span>
 <span><i style="background:#B45309"></i>Held at APEX</span>
-<span>Bands under 0.5% of the order are drawn at a minimum width so they stay visible.</span>
+<span class="fine">Bands under 0.5% of the order are drawn at a minimum width so they stay visible. Hover a vendor in "How each payout is calculated" to highlight its band.</span>
 </div>
 </div>
 
@@ -187,16 +211,21 @@
 
 <h2 class="section-title" id="outcomes">What happens in each situation</h2>
 <div class="outs">
-<div class="out"><span class="st paid">paid · normal</span><div class="s">Transaction not flagged for split</div><p>Settles to the partner through the normal process, after Geidea's MDR.</p></div>
-<div class="out"><span class="st paid">paid · split</span><div class="s">Flagged, valid advice processed</div><p>Vendors receive their net payouts; the partner receives the residual.</p></div>
-<div class="out"><span class="st held">held</span><div class="s">Flagged, advice rejected</div><p>Nothing is paid to vendors; the transaction stays held. The rejection and reason show in the split payout report. The partner may send a corrected, complete advice through the Payout Advice API.</p></div>
-<div class="out"><span class="st held">held</span><div class="s">Flagged, no advice received</div><p>The transaction stays held. Example: a deferred split never sent, or an advice lost in transit and not in the day-end file.</p></div>
-<div class="out"><span class="st rel">released</span><div class="s">Flagged, no valid advice within N days</div><p>Released to the partner after Geidea's MDR and listed in an exception report for Operations and Finance. N is set per partner MID, can be zero, and counts from the scheduled payout date.</p></div>
-<div class="out"><span class="st wait">parked</span><div class="s">Advice received before the transaction</div><p>Parked as <code>PENDING_MATCH</code> and linked when the transaction arrives; rejected with a reason if still unmatched at day end.</p></div>
-<div class="out"><span class="st held">held</span><div class="s">Advice in API but missing in the day-end file</div><p>Marked as mismatched; settlement held until resolved.</p></div>
-<div class="out"><span class="st wait">exception</span><div class="s">Transfer to a vendor fails</div><p>Existing exception process: retry up to the configured limit, then an exception record, shown in the split payout report. Geidea contacts the partner only, never the vendor.</p></div>
+<div class="og"><div class="stc"><span class="st paid">Paid</span><p>Money reaches the partner, and vendors when split.</p></div><ul>
+<li><div class="s">Transaction not flagged for split</div><p>Settles to the partner through the normal process, after Geidea's MDR.</p></li>
+<li><div class="s">Flagged, valid advice processed</div><p>Vendors receive their net payouts; the partner receives the residual.</p></li></ul></div>
+<div class="og"><div class="stc"><span class="st held">Held at APEX</span><p>Nothing moves until the split is fixed or N days pass.</p></div><ul>
+<li><div class="s">Flagged, advice rejected</div><p>Nothing is paid to vendors; the transaction stays held. The rejection and reason show in the split payout report. The partner may send a corrected, complete advice through the Payout Advice API.</p></li>
+<li><div class="s">Flagged, no advice received</div><p>The transaction stays held. Example: a deferred split never sent, or an advice lost in transit and not in the day-end file.</p></li>
+<li><div class="s">Advice in API but missing in the day-end file</div><p>Marked as mismatched; settlement held until resolved.</p></li></ul></div>
+<div class="og"><div class="stc"><span class="st rel">Released</span><p>Paid to the partner without a split.</p></div><ul>
+<li><div class="s">Flagged, no valid advice within N days</div><p>Released to the partner after Geidea's MDR and listed in an exception report for Operations and Finance. N is set per partner MID, can be zero, and counts from the scheduled payout date.</p></li></ul></div>
+<div class="og"><div class="stc"><span class="st wait">Waiting or exception</span><p>Handled by an existing process.</p></div><ul>
+<li><div class="s">Advice received before the transaction</div><p>Parked as <code>PENDING_MATCH</code> and linked when the transaction arrives; rejected with a reason if still unmatched at day end.</p></li>
+<li><div class="s">Transfer to a vendor fails</div><p>Existing exception process: retry up to the configured limit, then an exception record, shown in the split payout report. Geidea contacts the partner only, never the vendor.</p></li></ul></div>
 </div>
 <p class="src">Source: product doc v1.6, <a href="docs/product.html#outcomes">4.3 Outcomes</a>.</p>
+<nav class="foot-nav" aria-label="Page navigation"><a href="overview.html">Back to the Split Payout overview</a><a href="onboarding.html">Next: Onboarding</a></nav>
 </main>
 <footer class="lab-footer">Illustrative view of the product document. The document is the requirement; where they differ, the document wins.</footer>
 
@@ -287,7 +316,7 @@
     const MIN = 4;
     const px = v => Math.max(MIN, v * (H - 5 * GAP) / N.txn);
     svg.querySelectorAll(':not(title)').forEach(n => n.remove());
-    ['CUSTOMER PAYS', 'ACQUIRING (GEIDEA / APEX)', 'PAID TO'].forEach((t, i) =>
+    ['Customer pays', 'Geidea settles', 'Paid to'].forEach((t, i) =>
       svg.appendChild(el('text', { x: X[i], y: 20, class: 'col' })).textContent = t);
     const gH = px(c.geidea), netH = px(c.net);
     const cust = { y: TOP, h: gH + netH }, gd = { y: TOP, h: gH }, net = { y: TOP + gH + GAP, h: netH };
@@ -296,8 +325,8 @@
     else if (!c.valid) outs.push({ key: 'held', label: 'Held at APEX', sub: 'advice rejected · nothing paid to vendors', v: c.net, held: true });
     else {
       c.legs.forEach((l, i) => outs.push({ key: 'v' + i, label: l.name, sub: 'to vendor IBAN', v: l.payout }));
-      outs.push({ key: 'fee', label: 'Remittance fees', sub: m === 'opt1' ? `${c.legs.length + 1} × ${f(N.fee)}, from partner` : `${c.legs.length} from vendors + 1 from partner`, v: c.fees, fee: true });
-      outs.push({ key: 'p', label: 'Partner residual', sub: 'incl. ' + f(c.comm) + ' partner commission', v: c.residual });
+      outs.push({ key: 'fee', label: 'Remittance fees', sub: m === 'opt1' ? `${c.legs.length + 1} × ${f(N.fee)}, from partner` : `${c.legs.length} vendors + partner`, v: c.fees, fee: true });
+      outs.push({ key: 'p', label: 'Partner residual', sub: 'incl. ' + f(c.comm) + ' commission', v: c.residual });
     }
     const gap3 = outs.length > 1 ? 26 : 0;
     let y = net.y - (outs.length > 1 ? 30 : 0);
@@ -378,7 +407,10 @@
     $('srcBadge').textContent = isDoc() ? 'Doc worked example (4.2)' : 'Your numbers · fictional';
     $('srcBadge').className = isDoc() ? 'tag' : 'tag warn';
     const N = read();
-    if (!N) return;
+    if (!N) { $('the-numbers').open = true; return; }
+    const k = (a, b) => `<span class="k"><b>${a}</b>${b}</span>`;
+    $('sumChips').innerHTML = k('Order', 'AED ' + f(N.txn)) + k('MDR', N.mdrPct + '%') + (N.vatPct ? k('VAT on MDR', N.vatPct + '%') : '') +
+      k('Fee per payout', f(N.fee)) + k('Vendors', N.vendors.length) + k('Split', P.type === 'PERCENTAGE' ? '% of gross' : 'amounts');
     last = N;
     const c = compute(N, mode);
     document.querySelectorAll('.seg [data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
