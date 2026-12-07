@@ -5,181 +5,176 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Direct Debit overview · PGW Feature Lab</title>
 <meta name="description" content="Direct Debit at Geidea: the post-dated cheque, retired. One UAE PASS signature, every instalment collected on its due date.">
+<link rel="stylesheet" href="../assets/lab.css">
 <style>
-@font-face { font-family: 'Young Serif'; src: url(overview-assets/young-serif.woff2) format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Hanken Grotesk'; src: url(overview-assets/hanken.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'DotGothic16'; src: url(overview-assets/dotgothic.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+/* Direct Debit overview: passbook layout, Lab Workbench colours and type (MASTER.md) */
+.tag.grey, .lab-footer { color: #475569; }
 :root {
-  --cover: #561824; --cover-2: #451320; --foil: #DDBA62; --foil-2: #B8913A;
-  --paper: #F1F2EC; --page: #FAFAF6; --rule: #C9D3E3; --ink: #1A2130; --text: #2E3645; --muted: #4B5465;
-  --print: #23315C; --red: #A61B1B; --green: #1D6644; --amber: #8A5A00;
-  --serif: 'Young Serif', Georgia, serif; --sans: 'Hanken Grotesk', system-ui, sans-serif; --dot: 'DotGothic16', ui-monospace, monospace;
+  --cover: #0F172A; --foil: #93C5FD; --foil-line: rgba(147,197,253,.45);
+  --paper: var(--bg); --page: var(--card); --rule: #CBD5E1; --hair: var(--border);
+  --muted: #475569; --print: #1E3A8A;
+  --red: #BE123C; --green: #047857; --amber: #B45309;
+  --on-dark: #E2E8F0; --on-dark-2: #CBD5E1;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--paper); color: var(--text); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-a { color: var(--print); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--foil); outline-offset: 3px; }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
-h2 { font: 400 clamp(32px, 4vw, 46px)/1.08 var(--serif); color: var(--ink); margin: 0 0 12px; letter-spacing: -.01em; }
-h3 { font: 700 20px/1.3 var(--sans); color: var(--ink); margin: 0 0 6px; }
-section { padding: 96px 0 0; scroll-margin-top: 20px; }
-.intro { font-size: 19px; max-width: 760px; color: var(--muted); margin: 0 0 36px; }
-.dot { font-family: var(--dot); letter-spacing: .02em; }
-
-/* top bar */
-.bar { background: var(--cover-2); color: #EADFC6; font-size: 14px; }
-.bar .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 48px; gap: 16px; flex-wrap: wrap; }
-.bar a { color: #F3E7C9; text-decoration: none; }
-.bar a:hover { text-decoration: underline; }
+.dd-ov { color: var(--text); font-size: 17px; }
+.dd-ov a { color: var(--accent); text-underline-offset: 3px; }
+.dd-ov a:focus-visible, .dd-ov button:focus-visible, .dd-ov [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.cover a:focus-visible, .back a:focus-visible { outline-color: var(--foil); }
+.dd-ov .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+.dd-ov h2 { font: 700 clamp(28px, 3.4vw, 40px)/1.12 var(--head); color: var(--ink); margin: 0 0 12px; letter-spacing: -.02em; }
+.dd-ov h3 { font: 700 19px/1.3 var(--head); color: var(--ink); margin: 0 0 6px; }
+.dd-ov section { padding: 88px 0 0; scroll-margin-top: 72px; }
+.dd-ov .intro { font-size: 18px; max-width: 760px; color: var(--muted); margin: 0 0 32px; }
+.dot { font-family: var(--mono); }
+.dd-ov h1, .dd-ov h2, .dd-ov h3, .deeper .q, .mk .head { text-wrap: balance; }
+.dd-ov p, .dd-ov li, .dd-ov dd { text-wrap: pretty; }
+.h-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.h-row h2 { margin: 0; }
+.h-row + .intro { margin-top: 12px; }
 
 /* cover */
-.cover { background:
-  radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.07), transparent 55%),
-  radial-gradient(ellipse at 90% 100%, rgba(0,0,0,.28), transparent 60%),
-  var(--cover); color: #F6EEDB; padding: 56px 0 0; }
-.book { position: relative; border: 2px solid var(--foil-2); border-radius: 6px; padding: 64px 56px 40px; box-shadow: inset 0 0 0 6px var(--cover), inset 0 0 0 7px rgba(221,186,98,.55); }
+.cover { background: var(--cover); color: var(--on-dark); padding: 48px 0 0; }
+.book { position: relative; border: 1px solid var(--foil-line); border-radius: 16px; padding: 60px 56px 40px; box-shadow: inset 0 0 0 6px var(--cover), inset 0 0 0 7px rgba(147,197,253,.25); }
 .crest { width: 64px; height: 64px; border: 2px solid var(--foil); border-radius: 50%; display: grid; place-items: center; margin-bottom: 28px; }
 .crest svg { width: 34px; height: 34px; fill: none; stroke: var(--foil); stroke-width: 1.6; }
-.cover h1 { font: 400 clamp(52px, 8.2vw, 112px)/.95 var(--serif); margin: 0 0 26px; color: var(--foil); letter-spacing: -.02em; text-shadow: 0 1px 0 rgba(0,0,0,.35), 0 -1px 0 rgba(255,240,200,.18); }
-.cover .promise { font-size: clamp(19px, 2vw, 23px); line-height: 1.5; max-width: 760px; margin: 0 0 34px; color: #F3EAD5; }
+.cover h1 { font: 700 clamp(46px, 7.4vw, 100px)/1.04 var(--head); margin: 0 0 26px; color: #fff; letter-spacing: -.025em; }
+.cover h1 em { font-style: normal; color: var(--foil); }
+.cover .promise { font-size: clamp(19px, 2vw, 22px); line-height: 1.55; max-width: 760px; margin: 0 0 34px; color: var(--on-dark); }
 .cover .promise b { color: #fff; font-weight: 600; }
-.issued { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid rgba(221,186,98,.5); margin-top: 12px; }
+.issued { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--foil-line); margin-top: 12px; }
 .issued div { padding: 14px 16px 0 0; }
-.issued small { display: block; font-size: 13px; color: #D9C9A3; }
-.issued span { font-family: var(--dot); font-size: 17px; color: #FBF4E2; }
+.issued small { display: block; font-size: 13px; color: var(--on-dark-2); }
+.issued span { font-family: var(--mono); font-size: 15px; color: #fff; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
-.tabs a { background: var(--paper); color: var(--ink); text-decoration: none; padding: 10px 16px 12px; border-radius: 8px 8px 0 0; font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; box-shadow: 0 -2px 0 var(--foil) inset; }
+.tabs a { background: var(--paper); color: var(--ink) !important; text-decoration: none; padding: 10px 16px 12px; border-radius: 10px 10px 0 0; font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; box-shadow: 0 -3px 0 var(--accent) inset; }
 .tabs a:hover { background: #fff; }
-.tabs .lbl { align-self: center; color: #E7DABB; font-size: 15px; margin-right: 6px; }
+.tabs .lbl { align-self: center; color: var(--on-dark-2); font-size: 15px; margin-right: 6px; }
 
 /* spread: cheques vs DD */
-.spread { display: grid; grid-template-columns: 1fr 1fr; background: var(--page); border-radius: 6px; box-shadow: 0 30px 60px -30px rgba(26,33,48,.35), 0 0 0 1px #DCDFD6; overflow: hidden; }
+.spread { display: grid; grid-template-columns: 1fr 1fr; background: var(--page); border-radius: 16px; box-shadow: 0 24px 48px -28px rgba(15,23,42,.3), 0 0 0 1px var(--hair); overflow: hidden; }
 .leaf { padding: 36px 36px 32px; position: relative; }
-.leaf + .leaf { border-left: 1px solid #D5D8CF; box-shadow: inset 18px 0 18px -18px rgba(0,0,0,.18); }
-.leaf h3 { font: 400 26px/1.2 var(--serif); margin-bottom: 4px; }
+.leaf + .leaf { border-left: 1px solid var(--hair); box-shadow: inset 18px 0 18px -18px rgba(15,23,42,.14); }
+.leaf h3 { font-size: 24px; margin-bottom: 4px; }
 .leaf .cap { color: var(--muted); margin: 0 0 22px; font-size: 16px; }
 .cheques { display: grid; gap: 12px; }
-.chq { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 14px 18px; border: 1px solid #C9CEC3; border-radius: 4px; background: #F4F1E6; font-size: 15px; }
-.chq .d { font-family: var(--dot); color: var(--muted); }
-.chq .amt { font-family: var(--dot); font-size: 18px; color: var(--ink); text-align: right; }
+.chq { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 14px 18px; border: 1px solid var(--rule); border-radius: 8px; background: #F8FAFC; font-size: 15px; }
+.chq .d { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+.chq .amt { font-family: var(--mono); font-size: 17px; color: var(--ink); text-align: right; }
 .chq .p { color: var(--muted); font-style: italic; }
-.stamp { position: absolute; font: 700 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; border: 3px double currentColor; border-radius: 4px; transform: rotate(-9deg); background: rgba(250,250,246,.75); }
-.chq .stamp { right: 110px; top: 16px; color: var(--red); }
+.stamp { position: absolute; font: 700 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; border: 3px double currentColor; border-radius: 4px; transform: rotate(-9deg); background: rgba(255,255,255,.8); }
+.chq .stamp { right: 120px; top: 16px; color: var(--red); }
 .pains { margin: 22px 0 0; padding: 0; list-style: none; }
-.pains li { padding: 8px 0 8px 28px; position: relative; border-top: 1px dashed #CFD3C8; font-size: 16px; }
+.pains li { padding: 8px 0 8px 28px; position: relative; border-top: 1px dashed var(--rule); font-size: 16px; }
 .pains li::before { content: "×"; position: absolute; left: 4px; top: 6px; color: var(--red); font-weight: 700; font-size: 18px; }
 .gains li::before { content: "✓"; color: var(--green); }
-.sig { margin: 8px 0 18px; padding: 18px 20px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+.sig { margin: 8px 0 18px; padding: 18px 20px; border: 1px solid var(--hair); border-radius: 10px; background: #fff; }
 .sig .who { font-size: 14px; color: var(--muted); }
 .sig .pass { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
-.sig .pass .seal { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; font: 700 12px var(--sans); }
-.sig .line { font: 400 22px var(--serif); color: var(--print); }
-.mini { font-family: var(--dot); font-size: 15px; color: var(--print); border-top: 1px solid var(--rule); }
+.sig .pass .seal { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; font: 700 12px/1.1 var(--sans); text-align: center; }
+.sig .line { font: 600 21px var(--head); color: var(--print); }
+.mini { font-family: var(--mono); font-size: 14px; color: var(--print); border-top: 1px solid var(--rule); }
 .mini div { display: grid; grid-template-columns: 110px 1fr auto; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--rule); }
-.mini .ok { color: var(--green); }
-
-/* versus table */
-.vs { margin-top: 28px; width: 100%; border-collapse: collapse; background: var(--page); border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px #DCDFD6; font-size: 16px; }
-.vs th, .vs td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-.vs thead th { font: 600 14px var(--sans); color: var(--muted); background: #EEF0E8; }
-.vs tbody th { font-weight: 600; color: var(--ink); width: 22%; }
-.vs td.dd { color: var(--ink); font-weight: 500; }
+.mini .ok { color: var(--green); font-weight: 500; }
+.mini .no { color: var(--red); font-weight: 500; }
 
 /* passbook */
-.passbook { background: var(--page); border-radius: 6px; box-shadow: 0 30px 60px -30px rgba(26,33,48,.35), 0 0 0 1px #DCDFD6; overflow: hidden; }
-.pb-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; padding: 22px 28px; background: #EEF0E8; border-bottom: 2px solid var(--print); }
+.passbook { background: var(--page); border-radius: 16px; box-shadow: 0 24px 48px -28px rgba(15,23,42,.3), 0 0 0 1px var(--hair); overflow: hidden; }
+.pb-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; padding: 22px 28px; background: #F1F5F9; border-bottom: 2px solid var(--print); }
 .pb-head div small { display: block; font-size: 13px; color: var(--muted); }
-.pb-head div span { font-family: var(--dot); font-size: 17px; color: var(--ink); }
+.pb-head div span { font-family: var(--mono); font-size: 15px; color: var(--ink); }
 .pb-scroll { overflow-x: auto; }
-table.pb { width: 100%; min-width: 860px; border-collapse: collapse; font-family: var(--dot); font-size: 16px; color: var(--print); }
+table.pb { width: 100%; min-width: 860px; border-collapse: collapse; font-family: var(--mono); font-size: 15px; color: var(--print); }
 table.pb th { font: 600 13px var(--sans); color: var(--muted); text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
-table.pb td { padding: 13px 16px; border-bottom: 1px solid var(--rule); background: linear-gradient(transparent calc(100% - 1px), var(--rule) 0); white-space: nowrap; }
+table.pb td { padding: 13px 16px; border-bottom: 1px solid var(--hair); white-space: nowrap; }
 table.pb td.n, table.pb th.n { text-align: right; }
-table.pb tr.note td { font: 15px/1.45 var(--sans); color: var(--muted); white-space: normal; padding-top: 0; border-bottom: 1px solid var(--rule); }
-table.pb .st { display: inline-block; font: 700 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: 4px 8px; border: 2px solid currentColor; border-radius: 3px; transform: rotate(-4deg); }
-.st.paid { color: var(--green); } .st.rej { color: var(--red); } .st.info { color: var(--print); border-style: dashed; }
-table.pb tr.total td { border-top: 2px solid var(--print); border-bottom: 0; font-size: 18px; color: var(--ink); }
+table.pb tr.note td { font: 15px/1.45 var(--sans); color: var(--muted); white-space: normal; padding-top: 0; }
+table.pb .st { display: inline-block; font: 700 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: 4px 8px; border: 2px solid currentColor; border-radius: 4px; transform: rotate(-4deg); }
+.st.paid { color: var(--green); } .st.rej { color: var(--red); } .st.info { color: var(--print); border-style: dashed !important; }
+table.pb tr.total td { border-top: 2px solid var(--print); border-bottom: 0; font-size: 17px; color: var(--ink); }
 .print tr.ln { opacity: 0; transform: translateY(4px); }
 .print.go tr.ln { animation: printline .32s steps(4, end) forwards; }
 @keyframes printline { to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .print tr.ln { opacity: 1; transform: none; } .print.go tr.ln { animation: none; } }
-.pb-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 14px 28px; font-size: 14px; color: var(--muted); background: #EEF0E8; }
-.replay { font: 600 14px var(--sans); color: var(--print); background: transparent; border: 1px solid var(--print); border-radius: 6px; padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.pb-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 28px; font-size: 14px; color: var(--muted); background: #F1F5F9; }
+.replay { font: 600 14px var(--sans); color: var(--accent); background: #fff; border: 1px solid var(--accent); border-radius: 8px; padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.replay:hover { background: var(--accent-bg); }
 .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
 .notes div { border-top: 3px solid var(--print); padding-top: 12px; font-size: 16px; }
 .notes b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 2px; }
 
 /* value */
 .vals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.val { background: var(--page); border-radius: 6px; padding: 28px; box-shadow: 0 0 0 1px #DCDFD6; display: flex; flex-direction: column; }
-.val .role { font-family: var(--dot); color: var(--print); font-size: 15px; }
-.val h3 { font: 400 26px/1.15 var(--serif); margin: 6px 0 14px; }
+.val { background: var(--page); border-radius: 16px; padding: 28px; box-shadow: 0 0 0 1px var(--hair); display: flex; flex-direction: column; border-top: 4px solid var(--c, var(--accent)); }
+.val.c1 { --c: var(--green); } .val.c2 { --c: var(--accent); } .val.c3 { --c: #475569; }
+.val .role { font-family: var(--mono); color: var(--muted); font-size: 14px; }
+.val h3 { font-size: 23px; line-height: 1.2; margin: 6px 0 14px; }
 .val ul { margin: 0; padding-left: 20px; flex: 1; }
 .val li { margin: 6px 0; }
 .val .signline { margin-top: 24px; border-top: 1px solid var(--ink); padding-top: 6px; font-size: 13px; color: var(--muted); }
 
-/* clock */
-.clock { background: var(--print); color: #E8ECF7; border-radius: 6px; padding: 32px 28px; }
-.clock ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; }
-.clock li { position: relative; padding: 0 14px 0 0; }
-.clock li::before { content: ""; position: absolute; top: 15px; left: 0; right: 0; height: 2px; background: rgba(232,236,247,.35); }
-.clock li:last-child::before { right: 50%; }
-.clock .pin { position: relative; width: 32px; height: 32px; border-radius: 50%; background: var(--print); border: 2px solid #E8ECF7; display: grid; place-items: center; font: 700 13px var(--sans); }
-.clock .t { display: block; font-family: var(--dot); font-size: 22px; margin: 14px 0 2px; color: #fff; }
-.clock .dd { font-size: 13px; color: #BFC8E2; display: block; }
-.clock p { margin: 6px 0 0; font-size: 15px; color: #DDE3F3; }
-.clock .key .pin { background: var(--foil); border-color: var(--foil); color: var(--ink); }
-.clock .cap2 { margin: 22px 0 0; font-size: 15px; color: #C9D1EA; }
-.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 28px; counter-reset: s; }
-.steps div { background: var(--page); border-radius: 6px; padding: 20px; box-shadow: 0 0 0 1px #DCDFD6; counter-increment: s; }
-.steps div::before { content: counter(s); font: 400 28px var(--serif); color: var(--foil-2); display: block; }
+/* setup steps + clock */
+.sub { font: 700 22px/1.3 var(--head); color: var(--ink); margin: 0 0 6px; }
+.sub-intro { color: var(--muted); margin: 0 0 18px; max-width: 760px; }
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+.steps div { background: var(--page); border-radius: 16px; padding: 20px; box-shadow: 0 0 0 1px var(--hair); counter-increment: s; }
+.steps div::before { content: counter(s); font: 700 26px var(--head); color: var(--accent); display: block; }
 .steps p { margin: 4px 0 0; font-size: 15px; }
 .steps .sys { display: block; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.clock { background: var(--print); color: var(--on-dark); border-radius: 16px; padding: 32px 28px; }
+.clock ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.clock li { position: relative; padding: 0 14px 0 0; }
+.clock li::before { content: ""; position: absolute; top: 15px; left: 0; right: 0; height: 2px; background: rgba(226,232,240,.35); }
+.clock li:last-child::before { right: 50%; }
+.clock .pin { position: relative; width: 32px; height: 32px; border-radius: 50%; background: var(--print); border: 2px solid var(--on-dark); display: grid; place-items: center; font: 700 13px var(--sans); color: #fff; }
+.clock .t { display: block; font-family: var(--mono); font-size: 20px; margin: 14px 0 2px; color: #fff; }
+.clock .dd { font-size: 13px; color: var(--on-dark-2); display: block; }
+.clock p { margin: 6px 0 0; font-size: 15px; color: var(--on-dark); }
+.clock .key .pin { background: var(--foil); border-color: var(--foil); color: var(--ink); }
+.clock .cap2 { margin: 22px 0 0; max-width: 760px; font-size: 15px; color: var(--on-dark-2); }
 
 /* back cover rules */
-.back { background: var(--cover); color: #F3EAD5; border-radius: 6px; padding: 44px; box-shadow: inset 0 0 0 6px var(--cover), inset 0 0 0 7px rgba(221,186,98,.5); }
-.back h2 { color: var(--foil); }
-.back .intro { color: #E4D6B6; }
+.back { background: var(--cover); color: var(--on-dark); border-radius: 16px; padding: 44px; box-shadow: inset 0 0 0 6px var(--cover), inset 0 0 0 7px rgba(147,197,253,.3); }
+.dd-ov .back h2 { color: #fff; }
+.dd-ov .back .intro { color: var(--on-dark-2); }
 .rules { columns: 2; column-gap: 48px; }
-.rules div { break-inside: avoid; padding: 14px 0; border-top: 1px solid rgba(221,186,98,.4); }
+.rules div { break-inside: avoid; padding: 14px 0; border-top: 1px solid var(--foil-line); }
 .rules b { display: block; color: #fff; font-size: 17px; }
-.rules span { font-size: 16px; color: #EADFC3; }
+.rules span { font-size: 16px; color: var(--on-dark); }
 
-/* directory */
+/* directory + glossary */
 .dir { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; }
-.dir .col { background: var(--page); border-radius: 6px; box-shadow: 0 0 0 1px #DCDFD6; padding: 24px 28px; }
-.dir dl { margin: 0; display: grid; grid-template-columns: 170px 1fr; }
-.dir dt, .dir dd { padding: 11px 0; border-top: 1px solid var(--rule); margin: 0; }
-.dir dt { font-weight: 700; color: var(--ink); padding-right: 12px; }
-.dir dd { font-size: 16px; }
-.dir h3 { font: 400 24px var(--serif); margin-bottom: 10px; }
+.dir .col, .gloss { background: var(--page); border-radius: 16px; box-shadow: 0 0 0 1px var(--hair); padding: 24px 28px; }
+.dir dl, .gloss dl { margin: 0; display: grid; grid-template-columns: 170px 1fr; }
+.dir dt, .dir dd, .gloss dt, .gloss dd { padding: 11px 0; border-top: 1px solid var(--hair); margin: 0; }
+.dir dt, .gloss dt { font-weight: 600; color: var(--ink); padding-right: 12px; }
+.dir dd, .gloss dd { font-size: 16px; }
+.dir h3 { font-size: 21px; margin-bottom: 10px; }
+.gloss dl { grid-template-columns: 200px 1fr; }
+.gloss dl > :nth-child(1), .gloss dl > :nth-child(2) { border-top: 0; }
 
 /* marketing */
 .mk { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; }
-.mk .card { background: var(--page); border-radius: 6px; box-shadow: 0 0 0 1px #DCDFD6; padding: 30px; }
-.mk .head { font: 400 clamp(28px, 3vw, 38px)/1.1 var(--serif); color: var(--ink); margin: 4px 0 16px; }
+.mk .card { background: var(--page); border-radius: 16px; box-shadow: 0 0 0 1px var(--hair); padding: 30px; }
+.mk .head { font: 700 clamp(26px, 2.8vw, 34px)/1.15 var(--head); color: var(--ink); margin: 4px 0 16px; letter-spacing: -.015em; }
 .mk .k { font-size: 14px; font-weight: 700; color: var(--muted); margin: 20px 0 4px; }
 .mk ul { margin: 0; padding-left: 20px; }
 .mk li { margin: 6px 0; }
 .dont li::marker { color: var(--red); }
-.copy { margin-top: 20px; font: 600 15px var(--sans); color: #fff; background: var(--print); border: 0; border-radius: 6px; padding: 11px 18px; cursor: pointer; min-height: 44px; }
-.draft { margin-top: 18px; font-size: 14px; color: var(--amber); background: #FBF1DC; border-radius: 6px; padding: 8px 12px; }
+.copy { margin-top: 20px; font: 600 15px var(--sans); color: #fff; background: var(--accent); border: 0; border-radius: 8px; padding: 11px 18px; cursor: pointer; min-height: 44px; }
+.copy:hover { background: #1E40AF; }
+.draft { margin-top: 18px; font-size: 14px; color: var(--warn-fg); background: var(--warn-bg); border-radius: 8px; padding: 8px 12px; }
 
 /* deeper */
 .deeper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.deeper a { display: block; background: var(--page); border-radius: 6px; box-shadow: 0 0 0 1px #DCDFD6; padding: 22px; text-decoration: none; color: var(--text); transition: box-shadow .2s, transform .2s; }
-.deeper a:hover { box-shadow: 0 0 0 2px var(--print); transform: translateY(-2px); }
-.deeper .q { font: 400 21px/1.2 var(--serif); color: var(--ink); }
+.dd-ov .deeper a { display: block; background: var(--page); border-radius: 16px; border: 1px solid var(--hair); padding: 22px; text-decoration: none; color: var(--text); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.dd-ov .deeper a:hover { border-color: #BFDBFE; box-shadow: 0 8px 24px rgba(15,23,42,.08); transform: translateY(-2px); }
+.deeper .q { font: 700 19px/1.25 var(--head); color: var(--ink); }
 .deeper .d { font-size: 15px; color: var(--muted); margin-top: 8px; }
-footer { margin-top: 96px; background: var(--cover-2); color: #E7DABB; font-size: 14px; }
-footer .wrap { padding-top: 24px; padding-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-footer a { color: #F6ECD3; }
+.lab-footer.dd-foot { max-width: 1184px; margin: 88px auto 0; padding: 24px 0 40px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; }
 
 @media (max-width: 1000px) {
   .spread, .dir, .mk { grid-template-columns: minmax(0, 1fr); }
-  .leaf + .leaf { border-left: 0; border-top: 1px solid #D5D8CF; box-shadow: none; }
+  .leaf + .leaf { border-left: 0; border-top: 1px solid var(--hair); box-shadow: none; }
   .vals, .notes { grid-template-columns: minmax(0, 1fr); }
   .clock ol { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .clock li { padding: 0 0 0 48px; }
@@ -191,33 +186,59 @@ footer a { color: #F6ECD3; }
   .deeper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rules { columns: 1; }
 }
+@media (max-width: 680px) {
+  /* passbook entries as stacked rows: date and status, entry, amount and payout */
+  .pb-scroll { overflow: visible; }
+  table.pb { min-width: 0; }
+  table.pb thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.pb, table.pb tbody { display: block; }
+  table.pb tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 18px; border-bottom: 1px solid var(--hair); }
+  table.pb td { display: block; padding: 0; border: 0; white-space: normal; }
+  table.pb td:nth-child(1) { grid-column: 1; grid-row: 1; color: var(--ink); }
+  table.pb td:nth-child(4) { grid-column: 2; grid-row: 1; text-align: right; }
+  table.pb td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  table.pb td:nth-child(3) { grid-column: 1; grid-row: 3; text-align: left; }
+  table.pb td:nth-child(5) { grid-column: 2; grid-row: 3; text-align: right; }
+  table.pb td[data-l]::before { content: attr(data-l) " "; font: 13px var(--sans); color: var(--muted); }
+  table.pb td.e:empty, table.pb td[data-e] { display: none; }
+  table.pb tr.note { padding-top: 0; }
+  table.pb tr.note td:empty { display: none; }
+  table.pb tr.note td { grid-column: 1 / -1; grid-row: auto; }
+  table.pb tr.total { border-top: 2px solid var(--print); }
+  table.pb tr.total td { border: 0; font-size: 15px; }
+}
 @media (max-width: 620px) {
-  .wrap { padding: 0 18px; }
+  .dd-ov .wrap { padding: 0 18px; }
   .book { padding: 40px 22px 28px; }
   .issued { grid-template-columns: minmax(0, 1fr); }
   .leaf { padding: 26px 20px; }
   .steps, .deeper { grid-template-columns: minmax(0, 1fr); }
   .back { padding: 28px 22px; }
-  .dir dl { grid-template-columns: minmax(0, 1fr); }
-  .dir dt { border-top: 1px solid var(--rule); padding-bottom: 0; }
-  .dir dd { border-top: 0; padding-top: 2px; }
-  .vs tbody th { width: auto; }
+  .dir dl, .gloss dl { grid-template-columns: minmax(0, 1fr); }
+  .dir dt, .gloss dt { padding-bottom: 0; }
+  .dir dd, .gloss dd { border-top: 0; padding-top: 2px; }
+  .gloss dl > :nth-child(3) { border-top: 1px solid var(--hair); }
   .chq .stamp { right: 14px; top: auto; bottom: 10px; }
+  .pb-head, .pb-foot { padding-left: 18px; padding-right: 18px; }
 }
 </style>
 </head>
 <body>
-<div class="bar"><div class="wrap"><a href="../">PGW Feature Lab</a><span><a href="./">Direct Debit</a> / Overview</span></div></div>
+<header class="lab-header"><div class="inner">
+<a class="lab-brand" href="../"><span>pgw/</span>Feature Lab</a>
+<nav class="lab-crumbs"><a href="./">Direct Debit</a> / Overview</nav>
+</div></header>
+<div class="dd-ov">
 
-<header class="cover" id="top">
+<div class="cover" id="top">
 <div class="wrap">
 <div class="book">
 <div class="crest" aria-hidden="true"><svg viewBox="0 0 34 34"><rect x="5" y="8" width="24" height="18" rx="2"/><path d="M5 13h24M10 20h8M22 20h3"/></svg></div>
-<h1>The cheque book,<br>retired.</h1>
+<h1>The cheque book,<br><em>retired.</em></h1>
 <p class="promise">Direct Debit replaces the post-dated cheque. <b>The customer signs once with UAE PASS</b>, and every instalment after that is collected on its due date, through the UAE Central Bank's Direct Debit System. As good as a cheque, without the paper.</p>
 <div class="issued">
-<div><small>Issued by</small><span>Geidea · OIC owner</span></div>
-<div><small>Rails</small><span>UAEDDS via DDS</span></div>
+<div><small>Collected by</small><span>Geidea, for the merchant</span></div>
+<div><small>Runs on</small><span>UAE Central Bank Direct Debit</span></div>
 <div><small>For</small><span>Rent · School fees</span></div>
 </div>
 <nav class="tabs" aria-label="Start here by role"><span class="lbl">Open at:</span>
@@ -225,7 +246,7 @@ footer a { color: #F6ECD3; }
 </nav>
 </div>
 </div>
-</header>
+</div>
 
 <main>
 <section id="problem">
@@ -243,7 +264,7 @@ footer a { color: #F6ECD3; }
 <div class="chq"><span class="p">Pay the school</span><span class="amt">11,250.00</span><span class="d">15 JUN 2027</span></div>
 </div>
 <ul class="pains">
-<li>The school deposits every cheque by hand, then waits days to see it on the bank statement.</li>
+<li>The school deposits every cheque manually, then waits days to see it on the bank statement.</li>
 <li>Cheques must be stored safely, and can be lost.</li>
 <li>A bounced cheque starts a manual chase with the parent.</li>
 <li>A new amount or date means a new cheque.</li>
@@ -256,6 +277,7 @@ footer a { color: #F6ECD3; }
 <div class="pass"><span class="seal" aria-hidden="true">UAE<br>PASS</span><span class="line">Signed digitally</span></div></div>
 <div class="mini" aria-label="Collections printed automatically">
 <div><span>15 SEP 2026</span><span>Instalment 1</span><span class="ok">PAID</span></div>
+<div><span>15 DEC 2026</span><span>Instalment 2</span><span class="no">REJECTED</span></div>
 <div><span>16 DEC 2026</span><span>Instalment 2, retried</span><span class="ok">PAID</span></div>
 <div><span>15 MAR 2027</span><span>Instalment 3</span><span class="ok">PAID</span></div>
 <div><span>15 JUN 2027</span><span>Instalment 4</span><span class="ok">PAID</span></div>
@@ -268,22 +290,12 @@ footer a { color: #F6ECD3; }
 </ul>
 </div>
 </div>
-<table class="vs">
-<caption class="dot" style="text-align:left;padding:0 0 10px;color:var(--muted);font-size:15px">The difference, line by line (product document A2)</caption>
-<thead><tr><th scope="col"></th><th scope="col">Post-dated cheques</th><th scope="col">Direct Debit</th></tr></thead>
-<tbody>
-<tr><th scope="row">Customer effort</th><td>Writes and hands over a cheque per instalment</td><td class="dd">Signs once with UAE PASS</td></tr>
-<tr><th scope="row">Collection</th><td>Merchant deposits each cheque</td><td class="dd">Automatic on the due date</td></tr>
-<tr><th scope="row">Visibility</th><td>Bank statement, days later</td><td class="dd">Paid or rejected the same day</td></tr>
-<tr><th scope="row">Failure</th><td>Bounced cheque, manual follow-up</td><td class="dd">Up to 3 retries, automatic carry-forward, bounce memo</td></tr>
-<tr><th scope="row">Change of amount or date</th><td>New cheque</td><td class="dd">Merchant amends the collection within the signed limits</td></tr>
-</tbody></table>
 </div>
 </section>
 
 <section id="year">
 <div class="wrap">
-<h2 id="one-year-printed-in-the-book">One year, printed in the book</h2>
+<div class="h-row"><h2 id="one-year-printed-in-the-book">One year, printed in the book</h2><span class="tag warn">Illustrative</span></div>
 <p class="intro">Every step of a Direct Debit contract leaves an entry, like a passbook. Here is a fictional school's year with one parent, including a collection that failed and was retried.</p>
 <div class="passbook">
 <div class="pb-head">
@@ -296,15 +308,15 @@ footer a { color: #F6ECD3; }
 <table class="pb print" id="pb">
 <thead><tr><th scope="col">Date</th><th scope="col">Entry</th><th scope="col" class="n">Collected (AED)</th><th scope="col">Status</th><th scope="col">Paid to the school</th></tr></thead>
 <tbody>
-<tr class="ln"><td>01 SEP 2026</td><td>Mandate signed with UAE PASS</td><td class="n">—</td><td><span class="st info">Signed</span></td><td>—</td></tr>
-<tr class="ln"><td>03 SEP 2026</td><td>Mandate approved by the parent's bank</td><td class="n">—</td><td><span class="st info">Active</span></td><td>—</td></tr>
-<tr class="ln"><td>15 SEP 2026</td><td>Instalment 1 of 4</td><td class="n">11,250.00</td><td><span class="st paid">Paid</span></td><td>16 SEP 2026</td></tr>
-<tr class="ln"><td>15 DEC 2026</td><td>Instalment 2 of 4</td><td class="n">11,250.00</td><td><span class="st rej">Rejected</span></td><td>—</td></tr>
+<tr class="ln"><td>01 SEP 2026</td><td>Mandate signed with UAE PASS</td><td class="n" data-e>—</td><td><span class="st info">Signed</span></td><td data-e>—</td></tr>
+<tr class="ln"><td>03 SEP 2026</td><td>Mandate approved by the parent's bank</td><td class="n" data-e>—</td><td><span class="st info">Active</span></td><td data-e>—</td></tr>
+<tr class="ln"><td>15 SEP 2026</td><td>Instalment 1 of 4</td><td class="n" data-l="AED">11,250.00</td><td><span class="st paid">Paid</span></td><td data-l="Paid to school">16 SEP 2026</td></tr>
+<tr class="ln"><td>15 DEC 2026</td><td>Instalment 2 of 4</td><td class="n" data-l="AED">11,250.00</td><td><span class="st rej">Rejected</span></td><td data-e>—</td></tr>
 <tr class="ln note"><td></td><td colspan="4">The parent's bank refused the debit. The bank issues a bounce memo, and the school retries.</td></tr>
-<tr class="ln"><td>16 DEC 2026</td><td>Instalment 2 of 4 · retry 1</td><td class="n">11,250.00</td><td><span class="st paid">Paid</span></td><td>17 DEC 2026</td></tr>
-<tr class="ln"><td>15 MAR 2027</td><td>Instalment 3 of 4</td><td class="n">11,250.00</td><td><span class="st paid">Paid</span></td><td>16 MAR 2027</td></tr>
-<tr class="ln"><td>15 JUN 2027</td><td>Instalment 4 of 4</td><td class="n">11,250.00</td><td><span class="st paid">Paid</span></td><td>16 JUN 2027</td></tr>
-<tr class="ln total"><td></td><td>Year total</td><td class="n">45,000.00</td><td></td><td>less Geidea's fee</td></tr>
+<tr class="ln"><td>16 DEC 2026</td><td>Instalment 2 of 4 · retry 1</td><td class="n" data-l="AED">11,250.00</td><td><span class="st paid">Paid</span></td><td data-l="Paid to school">17 DEC 2026</td></tr>
+<tr class="ln"><td>15 MAR 2027</td><td>Instalment 3 of 4</td><td class="n" data-l="AED">11,250.00</td><td><span class="st paid">Paid</span></td><td data-l="Paid to school">16 MAR 2027</td></tr>
+<tr class="ln"><td>15 JUN 2027</td><td>Instalment 4 of 4</td><td class="n" data-l="AED">11,250.00</td><td><span class="st paid">Paid</span></td><td data-l="Paid to school">16 JUN 2027</td></tr>
+<tr class="ln total"><td data-e></td><td>Year total</td><td class="n" data-l="AED">45,000.00</td><td data-e></td><td>less Geidea's fee and VAT</td></tr>
 </tbody></table>
 </div>
 <div class="pb-foot"><span>Illustrative. Fictional school, parent and mandate number.</span><button type="button" class="replay" id="replay">Print it again</button></div>
@@ -322,17 +334,28 @@ footer a { color: #F6ECD3; }
 <h2 id="what-each-signature-buys">What each signature buys</h2>
 <p class="intro">One feature, three winners.</p>
 <div class="vals">
-<div class="val"><span class="role">The customer</span><h3 id="sign-once-never-write-a-cheque-again">Sign once, never write a cheque again</h3><ul><li>One digital signature with UAE PASS.</li><li>Collections happen on the dates they agreed, within the amount they signed.</li><li>Can cancel through the merchant or their own bank.</li></ul><div class="signline">Payer · UAE PASS</div></div>
-<div class="val"><span class="role">The merchant</span><h3 id="collections-that-run-themselves">Collections that run themselves</h3><ul><li>Automatic collection on every due date.</li><li>Same-day status, retries and automatic carry-forward of failed collections.</li><li>A bounce memo as legal proof when a debit is refused.</li><li>Contracts, collections and payouts in the Geidea Merchant Portal, paid T+1 with other payments.</li></ul><div class="signline">Merchant · Geidea Merchant Portal</div></div>
-<div class="val"><span class="role">Geidea</span><h3 id="a-reason-to-choose-geidea-over-going-direct">A reason to choose Geidea over going direct</h3><ul><li>A fee per collection, set per merchant.</li><li>Portal, subscription engine, amendments and retries on top of the scheme.</li><li>Merchants with scheduled receivables stay with Geidea for years.</li></ul><div class="signline">Originator · OIC owner</div></div>
+<div class="val c1"><span class="role">The customer</span><h3 id="sign-once-never-write-a-cheque-again">Sign once, never write a cheque again</h3><ul><li>One digital signature with UAE PASS.</li><li>Collections happen on the dates they agreed, within the amount they signed.</li><li>Can cancel through the merchant or their own bank.</li></ul><div class="signline">Payer · UAE PASS</div></div>
+<div class="val c2"><span class="role">The merchant</span><h3 id="collections-that-run-themselves">Collections that run themselves</h3><ul><li>Automatic collection on every due date.</li><li>Same-day status, and retries for failed collections.</li><li>A bounce memo as legal proof when a debit is refused.</li><li>Contracts, collections and payouts in the Geidea Merchant Portal, paid T+1 with other payments.</li></ul><div class="signline">Merchant · Geidea Merchant Portal</div></div>
+<div class="val c3"><span class="role">Geidea</span><h3 id="a-reason-to-choose-geidea-over-going-direct">A reason to choose Geidea over going direct</h3><ul><li>A fee per collection, set per merchant.</li><li>Portal, subscription engine, amendments and retries on top of the scheme.</li><li>Merchants with scheduled receivables stay with Geidea for years.</li></ul><div class="signline">Originator · OIC owner</div></div>
 </div>
 </div>
 </section>
 
 <section id="clock">
 <div class="wrap">
-<h2 id="one-collection-around-the-clock">One collection, around the clock</h2>
-<p class="intro">Direct Debit is not real-time like a card. Each collection runs on the Central Bank's daily timetable. D is the due date; a weekend or holiday moves the debit to the next working day.</p>
+<h2 id="from-signature-to-payout">From signature to payout</h2>
+<p class="intro">The contract is set up once. After that, every collection runs on the Central Bank's daily timetable.</p>
+<h3 class="sub" id="first-the-contract-once">First, the contract, once</h3>
+<p class="sub-intro">Before any money moves, the merchant and the customer set up the mandate together.</p>
+<div class="steps">
+<div><h3 id="merchant-creates">Merchant creates</h3><p>The merchant creates a contract in the Merchant Portal: amounts, frequency, dates.</p><span class="sys">Merchant Portal, DD Backend</span></div>
+<div><h3 id="customer-verifies">Customer verifies</h3><p>The customer opens a Geidea review page and confirms with a one-time password.</p><span class="sys">Customer review page</span></div>
+<div><h3 id="customer-signs">Customer signs</h3><p>The customer reviews the contract and signs with UAE PASS.</p><span class="sys">DDS, UAE PASS</span></div>
+<div><h3 id="bank-approves">Bank approves</h3><p>The customer's bank approves the mandate within up to 3 working days.</p><span class="sys">Central Bank, customer's bank</span></div>
+<div><h3 id="contract-active">Contract active</h3><p>Collections are scheduled and run on their due dates.</p><span class="sys">DD Backend</span></div>
+</div>
+<h3 class="sub" id="then-each-collection-around-the-clock" style="margin-top:44px">Then, each collection around the clock</h3>
+<p class="sub-intro">Direct Debit is not real-time like a card. D is the due date; a weekend or holiday moves the debit to the next working day.</p>
 <div class="clock">
 <ol>
 <li><span class="pin">1</span><span class="t">20:00</span><span class="dd">Day before (D-1)</span><p>Geidea uploads the payment file.</p></li>
@@ -344,14 +367,6 @@ footer a { color: #F6ECD3; }
 <li class="key"><span class="pin">7</span><span class="t">T+1</span><span class="dd">Next day</span><p>The merchant is paid, with its other payments.</p></li>
 </ol>
 <p class="cap2">The Central Bank credits the full amount to Geidea's account linked to its originator ID. DDS never holds the money. The FT reference arrives early on D+1 and is used by Finance for reconciliation, not for payout.</p>
-</div>
-<h3 id="before-the-first-collection-the-contract" style="margin-top:44px;font:400 26px var(--serif)">Before the first collection: the contract</h3>
-<div class="steps">
-<div><h3 id="merchant-creates">Merchant creates</h3><p>The merchant creates a contract in the Merchant Portal: amounts, frequency, dates.</p><span class="sys">Merchant Portal, DD Backend</span></div>
-<div><h3 id="customer-verifies">Customer verifies</h3><p>The customer opens a Geidea review page and confirms with a one-time password.</p><span class="sys">Customer review page</span></div>
-<div><h3 id="customer-signs">Customer signs</h3><p>The customer reviews the contract and signs with UAE PASS.</p><span class="sys">DDS, UAE PASS</span></div>
-<div><h3 id="bank-approves">Bank approves</h3><p>The customer's bank approves the mandate within up to 3 working days.</p><span class="sys">Central Bank, customer's bank</span></div>
-<div><h3 id="contract-active">Contract active</h3><p>Collections are scheduled and run on their due dates.</p><span class="sys">DD Backend</span></div>
 </div>
 </div>
 </section>
@@ -369,6 +384,7 @@ footer a { color: #F6ECD3; }
 <div><b>Terms can't be changed</b><span>A mandate's terms are fixed. To change them, cancel and create a new one with a new signature.</span></div>
 <div><b>Unsigned mandates expire</b><span>After 7 working days without a signature.</span></div>
 <div><b>3 retries, then a final failure</b><span>A rejected collection can be retried 3 times after the first attempt, the same rule as a bounced cheque.</span></div>
+<div><b>Carry-forward</b><span>When a collection finally fails, its amount can be added to the next collection. It never goes above the maximum the customer signed. Variable-amount contracts only.</span></div>
 <div><b>Minimum gap between debits</b><span>Set by DDS per frequency, counted from the actual debit date: Weekly 4 days, Monthly 23, Quarterly 80, Half-yearly 160, Annually 330.</span></div>
 <div><b>One originator</b><span>Geidea is registered with the Central Bank under one originator ID (OIC). The customer's bank statement shows Geidea, not the merchant.</span></div>
 <div><b>Compliance review</b><span>Every merchant given Direct Debit goes through compliance review, whatever its business type.</span></div>
@@ -418,7 +434,7 @@ footer a { color: #F6ECD3; }
 <button type="button" class="copy" data-copy="mk-copy">Copy this text</button>
 </div>
 <div class="card">
-<h3 id="before-you-promise-anything" style="font:400 24px var(--serif)">Before you promise anything</h3>
+<h3 id="before-you-promise-anything" style="font-size:21px">Before you promise anything</h3>
 <div class="k">In scope today</div>
 <ul><li>UAE bank accounts, in AED</li><li>Customers with an Emirates ID and UAE PASS</li><li>Daily, weekly, monthly, quarterly, half-yearly or annual collections</li><li>Every merchant goes through compliance review</li></ul>
 <div class="k">Don't say</div>
@@ -426,6 +442,25 @@ footer a { color: #F6ECD3; }
 <p class="draft">Draft messaging. Needs Marketing and Business sign-off.</p>
 </div>
 </div>
+</div>
+</section>
+
+<section id="glossary">
+<div class="wrap">
+<h2 id="words-we-use">Words we use</h2>
+<p class="intro">The terms on this page, in plain words.</p>
+<div class="gloss"><dl>
+<dt>Mandate (DDA)</dt><dd>The customer's signed, bank-approved authority to collect, with its amount limits, frequency and dates.</dd>
+<dt>Contract</dt><dd>Geidea's name for the mandate plus its collection schedule.</dd>
+<dt>UAE PASS</dt><dd>The UAE digital identity the customer uses to sign the mandate.</dd>
+<dt>UAEDDS</dt><dd>The UAE Central Bank's Direct Debit System: the scheme itself.</dd>
+<dt>DDS</dt><dd>The licensed provider that connects Geidea to UAEDDS (also called Direct Debit Marketplace).</dd>
+<dt>OIC</dt><dd>Originator Identification Code: the Central Bank ID of the company that collects the money. Geidea has one.</dd>
+<dt>Bounce memo</dt><dd>The bank's formal proof that a collection was refused.</dd>
+<dt>Carry-forward</dt><dd>Adding a failed collection's amount to the next collection, within the signed maximum.</dd>
+<dt>FT reference</dt><dd>The bank transfer reference, used by Finance to match the money on Geidea's bank statement.</dd>
+<dt>T+1</dt><dd>The merchant is paid the next working day after the collection.</dd>
+</dl></div>
 </div>
 </section>
 
@@ -443,7 +478,8 @@ footer a { color: #F6ECD3; }
 </section>
 </main>
 
-<footer><div class="wrap"><span>Illustrative examples use fictional names and numbers. Facts from the Direct Debit Product Document. Drafted with the Impeccable design method, 07-Dec-2026.</span><a href="./">Back to Direct Debit</a></div></footer>
+</div>
+<footer class="lab-footer dd-foot"><span>Illustrative examples use fictional names and numbers. Facts from the Direct Debit Product Document.</span><a href="./">Back to Direct Debit</a></footer>
 
 <script>
 (function () {

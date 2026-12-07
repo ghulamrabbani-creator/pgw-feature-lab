@@ -28,7 +28,7 @@ SECTIONS = [
             "note": "",
         },
         {
-            "name": "Direct Debit", "href": "direct-debit/", "meta": "UAE Direct Debit Marketplace (DDS)",
+            "name": "Direct Debit", "href": "direct-debit/", "overview": "direct-debit/overview.html", "meta": "UAE Direct Debit Marketplace (DDS)",
             "line": "Recurring bank-to-bank collections under a signed contract, with frequency-based debits, from the Merchant Portal.",
             "systems": ["DD Backend (new)", "DDS", "Merchant Portal", "APEX", "MA", "APM Hub"],
             "docs": [("Product Document", "v2.7", "direct-debit/docs/product.html")],
