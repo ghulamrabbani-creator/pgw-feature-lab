@@ -460,7 +460,7 @@
         "../end-to-end.html"
       ]
     ],
-    "s8-be-federation-to-apex-parked-waiting-on-p4": [
+    "s8-be-federation-to-apex": [
       [
         "Federation and enrichment: real time (parked)",
         "../federation-enrichment.html#real-time-federation"
