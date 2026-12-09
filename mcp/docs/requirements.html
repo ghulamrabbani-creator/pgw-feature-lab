@@ -39,10 +39,10 @@
 <li class="l1"><a href="#open-items">10. Open items</a></li>
 </ol></aside>
 <main>
-<div class="doc-meta"><span class="tag">v3.4</span><span class="tag grey">07-Dec-2026</span><span class="tag grey">Source: MCP - Solution Requirements v3.4 (07-Dec-2026).docx</span></div>
+<div class="doc-meta"><span class="tag">v3.5</span><span class="tag grey">09-Dec-2026</span><span class="tag grey">Source: MCP - Solution Requirements v3.5 (09-Dec-2026).docx</span></div>
 <article class="doc">
-<p>Version 3.4 · 07-Dec-2026 · Prepared by Ghulam Rabbani (Product)</p>
-<p>Changes from 3.3: mapping closed after the PGW–Postilion–APEX review of 07-Dec-2026: column 2 = gateway (MPGS / CyberSource) order ID; column 11 sent in ISO numeric; column 15 confirmed; <code>Order_Auth_FX_Rate</code> sent with 7 decimals; manual (offline) refunds handled between Postilion and APEX only (sections 8.3, 8.4, 8.6, 10). Changes from 3.2: field names agreed (<code>IS_MCP</code> = <code>Y</code>, <code>TXN_AMT_MCP</code>, <code>TXN_CURR_MCP</code> numeric, <code>Order_Auth_FX_Rate</code>); settlement amount, currency and rate supplied by PGW from openexchangerates.org (columns 12, 15, 16); <code>EXCH_MCP</code> = PayGlocal’s <code>Auth_Settle_FX_Rate</code>, empty for Geidea MCP.</p>
+<p>Version 3.5 · 09-Dec-2026 · Prepared by Ghulam Rabbani (Product)</p>
+<p>Changes from 3.4: APEX (09-Dec-2026) asked PGW to send the MCP values in the federation’s <code>userData</code>, with the same keys as Postilion’s PTLF (<code>IS_MCP</code>, <code>TXN_AMT_MCP</code>, <code>TXN_CURR_MCP</code>, <code>Order_Auth_FX_Rate</code>). No new createTransaction parameters (sections 6.1, 8.3, 10). Changes from 3.3: mapping closed after the PGW–Postilion–APEX review of 07-Dec-2026: column 2 = gateway (MPGS / CyberSource) order ID; column 11 sent in ISO numeric; column 15 confirmed; <code>Order_Auth_FX_Rate</code> sent with 7 decimals; manual (offline) refunds handled between Postilion and APEX only (sections 8.3, 8.4, 8.6, 10). Changes from 3.2: field names agreed (<code>IS_MCP</code> = <code>Y</code>, <code>TXN_AMT_MCP</code>, <code>TXN_CURR_MCP</code> numeric, <code>Order_Auth_FX_Rate</code>); settlement amount, currency and rate supplied by PGW from openexchangerates.org (columns 12, 15, 16); <code>EXCH_MCP</code> = PayGlocal’s <code>Auth_Settle_FX_Rate</code>, empty for Geidea MCP.</p>
 <h1 id="objective">1. Objective</h1>
 <p>A customer on Geidea’s hosted payment page (HPP) is offered the price in the currency of the country they are in, and can pay in that currency. The merchant keeps pricing, reporting and settlement in its own order currency (AED). Geidea earns an FX markup on every converted payment. Planet Payment provides the rates and holds the markup, as it does for POS DCC today.</p>
 <p>This document sets out what each Geidea system and team must deliver. It is organized by system. The PGW dev stories (MCP – PGW Dev Stories) give the PGW requirements at build level.</p>
@@ -124,7 +124,7 @@
 <li><strong>PGW</strong> sends the customer’s IP address to the <strong>MaxMind GeoIP2 Country web service</strong> and gets the country, once per payment session. PGW maps the country to a currency. If the lookup fails or is slow, the payment continues in AED.</li>
 <li>If MCP is on for the merchant and the merchant offers that currency, <strong>PGW</strong> takes the rate from the cached file and shows the converted amount. The rates are fixed for the payment session.</li>
 <li>The customer pays. <strong>PGW</strong> authorizes in the chosen currency through <strong>MPGS</strong> or <strong>CyberSource</strong> and stores the rate on the transaction.</li>
-<li><strong>PGW</strong> federates the transaction to <strong>APEX</strong> with the AED order amount in the main fields and the transaction amount, currency and rate in the new cardholder fields (section 8.3).</li>
+<li><strong>PGW</strong> federates the transaction to <strong>APEX</strong> with the AED order amount in the main fields and the transaction amount, currency, rate and MCP flag as <code>userData</code> keys (section 8.3).</li>
 <li>The scheme file reaches <strong>Postilion</strong> in the transaction currency. Postilion clears in that currency. PGW’s enrichment file (PayGlocal format) gives Postilion the AED view and the MCP values, so the PTLF to APEX matches the federation (section 8.4).</li>
 <li><strong>APEX</strong> prices and pays out the merchant from the AED amount, as today.</li>
 <li><strong>APEX</strong> includes the MCP transactions in the Daily Transaction File (DTF) to <strong>Planet</strong>, as for DCC. Planet accounts for the markup (section 8.5).</li>
@@ -152,7 +152,7 @@
 </tr>
 <tr class="even">
 <td>APEX</td>
-<td>Holds AED in the main fields and the transaction currency in new cardholder fields; maps the MCP values from the PTLF <code>userData</code>; flags MCP; produces the DTF to Planet</td>
+<td>Holds AED in the main fields and the transaction currency in its MCP fields; maps the MCP values from the <code>userData</code> of the federation and the PTLF; flags MCP; produces the DTF to Planet</td>
 <td>New fields (agreed 07-Dec, section 8.3); MCP rows in the DTF</td>
 </tr>
 <tr class="odd">
@@ -348,7 +348,7 @@
 </ul>
 <h2 id="apex-arulraj-panchamoorthy-spoc-talha-ahmed">8.3 APEX: APEX team</h2>
 <div class="visual-links" data-auto><a class="visual-link" href="../federation-enrichment.html#what-apex-receives-in-the-ptlf"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Federation and enrichment: what APEX receives</a></div>
-<p>Agreed approach (APEX team, 23-Nov-2026), with field names agreed by APEX and Postilion in the joint review of 07-Dec-2026. The same MCP data reaches APEX by two routes: the PGW real-time federation (S8) and the PTLF that Postilion builds from PGW’s enrichment file (section 8.4). In the PTLF, Postilion passes the MCP values as <code>userData</code> key-value pairs, and APEX maps them to its new fields. The new APEX fields use the agreed names below. APEX API v1.30 has no MCP fields; Emcrey adds them in APEX API v1.31, and S8 is built on v1.31.</p>
+<p>Agreed approach (APEX team, 23-Nov-2026), with field names agreed by APEX and Postilion in the joint review of 07-Dec-2026. The same MCP data reaches APEX by two routes: the PGW real-time federation (S8) and the PTLF that Postilion builds from PGW’s enrichment file (section 8.4). <strong>Both routes pass the MCP values as</strong> <code>userData</code> <strong>key-value pairs with the same keys</strong> (APEX, 09-Dec-2026). In the federation, PGW adds the MCP keys to the <code>userData</code> string it already sends (<code>TOKEN</code>, <code>CHANNEL_TYPE</code>, …), in the same length-prefixed scheme. The createTransaction request gets no new parameters. APEX maps the <code>userData</code> keys to its own MCP fields; Emcrey records this in APEX API v1.31.</p>
 <table>
 <colgroup>
 <col style="width: 18%" />
@@ -398,30 +398,33 @@
 <tr class="even">
 <td><code>TXN_AMT_MCP</code> (new)</td>
 <td>—</td>
-<td>Transaction amount (21.37)</td>
+<td><code>userData</code> <code>TXN_AMT_MCP</code>: transaction amount (21.37)</td>
 <td><code>userData</code> <code>TXN_AMT_MCP</code></td>
 </tr>
 <tr class="odd">
 <td><code>TXN_CURR_MCP</code> (new)</td>
 <td>—</td>
-<td>Transaction currency, ISO numeric (826)</td>
+<td><code>userData</code> <code>TXN_CURR_MCP</code>: transaction currency, ISO numeric (826)</td>
 <td><code>userData</code> <code>TXN_CURR_MCP</code>, ISO numeric</td>
 </tr>
 <tr class="even">
 <td><code>IS_MCP</code> (new)</td>
 <td>—</td>
-<td><code>Y</code></td>
+<td><code>userData</code> <code>IS_MCP</code> = <code>Y</code></td>
 <td><code>userData</code> <code>IS_MCP</code> = <code>Y</code></td>
 </tr>
 <tr class="odd">
 <td><code>Order_Auth_FX_Rate</code> (new)</td>
 <td>—</td>
-<td>Rate order → transaction currency (0.2137000, 7 decimals)</td>
+<td><code>userData</code> <code>Order_Auth_FX_Rate</code>: rate order → transaction currency (0.2137000, 7 decimals)</td>
 <td><code>userData</code> <code>Order_Auth_FX_Rate</code>, from enrichment column 14</td>
 </tr>
 </tbody>
 </table>
-<p>The rate AED → SAR 1.0210000 is a dummy value. For a merchant settled in AED the rate is 1 and the settlement amount equals the order amount. <code>userData</code> <code>EXCH_MCP</code> carries PayGlocal’s <code>Auth_Settle_FX_Rate</code> and is empty for Geidea MCP; it is a different field from <code>Order_Auth_FX_Rate</code>.</p>
+<p>The rate AED → SAR 1.0210000 is a dummy value. For a merchant settled in AED the rate is 1 and the settlement amount equals the order amount. <code>userData</code> <code>EXCH_MCP</code> carries PayGlocal’s <code>Auth_Settle_FX_Rate</code> and is empty for Geidea MCP; it is a different field from <code>Order_Auth_FX_Rate</code>. PGW does not send <code>EXCH_MCP</code> in the federation.</p>
+<p>Federation <code>userData</code> for the purchase of the example (the MCP keys follow the keys PGW sends today):</p>
+<pre><code>…existing keys…16IS_MCP11Y211TXN_AMT_MCP1521.37212TXN_CURR_MCP13826218Order_Auth_FX_Rate190.2137000</code></pre>
+<p>Decoded: <code>IS_MCP</code> = <code>Y</code>, <code>TXN_AMT_MCP</code> = <code>21.37</code>, <code>TXN_CURR_MCP</code> = <code>826</code>, <code>Order_Auth_FX_Rate</code> = <code>0.2137000</code>.</p>
 <p><strong>Required outcomes</strong></p>
 <ul>
 <li>The same values come from the PGW federation and from the Postilion PTLF, so the two records match. Both routes carry <code>IS_MCP</code> = <code>Y</code>.</li>
@@ -464,7 +467,7 @@
 </table>
 <p><strong>APEX delivery</strong></p>
 <ul>
-<li>APEX creates the four new fields (<code>IS_MCP</code>, <code>TXN_AMT_MCP</code>, <code>TXN_CURR_MCP</code>, <code>Order_Auth_FX_Rate</code>) and maps the <code>userData</code> keys into them. Emcrey issues APEX API v1.31 with these fields. <code>Order_Auth_FX_Rate</code> holds 7 decimals, as PGW sends it.</li>
+<li>APEX creates the four MCP fields (<code>IS_MCP</code>, <code>TXN_AMT_MCP</code>, <code>TXN_CURR_MCP</code>, <code>Order_Auth_FX_Rate</code>) and maps the <code>userData</code> keys into them, from both the federation and the PTLF. Emcrey records this in APEX API v1.31. <code>Order_Auth_FX_Rate</code> holds 7 decimals, as PGW sends it.</li>
 <li>The DTF change (MCP rows to Planet) is in APEX’s scope.</li>
 <li>How APEX tells Geidea MCP apart from PayGlocal is for APEX and Postilion (for Geidea MCP <code>EXCH_MCP</code> is empty).</li>
 <li>Still open from 24-Nov: rounding for partial chargebacks (AED = transaction amount ÷ rate); exception handling for MCP mismatches.</li>
@@ -884,7 +887,7 @@ Purchase: order AED 100.00, customer in the UK pays GBP 21.37, merchant settled 
   Customer -&gt; HPP      Pays in GBP (card or wallet)
   PGW -&gt; MPGS/CYBS     Authorize GBP 21.37 -&gt; approved
   PGW -&gt; Merchant      Callback: AED 100.00
-  PGW -&gt; APEX          Federation: AED 100.00 in main fields; GBP 21.37, rate, MCP flag in cardholder fields
+  PGW -&gt; APEX          Federation: AED 100.00 in main fields; IS_MCP, GBP 21.37 (826) and rate in userData
   PGW -&gt; Postilion     Enrichment record, PayGlocal format (day end)
   Scheme -&gt; Postilion  DCF/TC33 in GBP 21.37; Postilion clears in GBP
   Postilion -&gt; APEX    PTLF: AED 100.00 in main fields; IS_MCP, GBP 21.37 and rate in userData
@@ -917,7 +920,7 @@ Refund: merchant refunds AED 60.00, then AED 40.00
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td>APEX creates the four MCP fields and maps the <code>userData</code> keys into them; Emcrey issues APEX API v1.31. DTF change in APEX scope; telling Geidea MCP apart from PayGlocal (with Postilion); partial-chargeback rounding; MCP mismatch exception.</td>
+<td>APEX creates the four MCP fields and maps the <code>userData</code> keys into them, from the federation and the PTLF; Emcrey records it in APEX API v1.31. DTF change in APEX scope; telling Geidea MCP apart from PayGlocal (with Postilion); partial-chargeback rounding; MCP mismatch exception.</td>
 <td>8.3</td>
 <td>APEX</td>
 <td>APEX team</td>

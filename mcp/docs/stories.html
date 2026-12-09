@@ -74,12 +74,12 @@
 <li class="l1"><a href="#open-points">Open points</a></li>
 </ol></aside>
 <main>
-<div class="doc-meta"><span class="tag">v0.5</span><span class="tag grey">07-Dec-2026</span><span class="tag grey">Source: MCP - PGW Dev Stories v0.5 (07-Dec-2026).docx</span></div>
+<div class="doc-meta"><span class="tag">v0.6</span><span class="tag grey">09-Dec-2026</span><span class="tag grey">Source: MCP - PGW Dev Stories v0.6 (09-Dec-2026).docx</span></div>
 <article class="doc">
-<p>Version 0.5 draft · 07-Dec-2026 · Prepared by Ghulam Rabbani (Product)<br />
+<p>Version 0.6 draft · 09-Dec-2026 · Prepared by Ghulam Rabbani (Product)<br />
 Team: PGW engineering<br />
-Reference: MCP – Solution Requirements v3.4 (07-Dec-2026)</p>
-<p>Changes from 0.4: mapping closed. S9 column 2 = gateway (MPGS / CyberSource) order ID; column 11 in ISO numeric; column 15 confirmed. Manual (offline) refunds are out of PGW scope. Changes from 0.3: S8 written with the APEX field names agreed with APEX and Postilion on 07-Dec-2026 (<code>IS_MCP</code> = <code>Y</code>, <code>TXN_AMT_MCP</code>, <code>TXN_CURR_MCP</code> in ISO numeric, <code>Order_Auth_FX_Rate</code>) and settlement as for today’s multi-currency transactions. S9: settlement amount in column 12 and two new columns (15 <code>Settlement_Currency</code>, 16 <code>Order_Settle_FX_Rate</code>); field names agreed. P4, P5 and the open points updated.</p>
+Reference: MCP – Solution Requirements v3.5 (09-Dec-2026)</p>
+<p>Changes from 0.5: S8 sends the MCP values in the createTransaction <code>userData</code>, with the same keys as Postilion’s PTLF (APEX, 09-Dec-2026). No new createTransaction parameters, so S8 no longer waits on APEX API v1.31. Changes from 0.4: mapping closed. S9 column 2 = gateway (MPGS / CyberSource) order ID; column 11 in ISO numeric; column 15 confirmed. Manual (offline) refunds are out of PGW scope. Changes from 0.3: S8 written with the APEX field names agreed with APEX and Postilion on 07-Dec-2026 (<code>IS_MCP</code> = <code>Y</code>, <code>TXN_AMT_MCP</code>, <code>TXN_CURR_MCP</code> in ISO numeric, <code>Order_Auth_FX_Rate</code>) and settlement as for today’s multi-currency transactions. S9: settlement amount in column 12 and two new columns (15 <code>Settlement_Currency</code>, 16 <code>Order_Settle_FX_Rate</code>); field names agreed. P4, P5 and the open points updated.</p>
 <p>These stories are the requirement. Each story can be read alone. A story refers to another story only for work that must be built first.</p>
 <h1 id="story-map">Story map</h1>
 <table>
@@ -152,9 +152,9 @@ Reference: MCP – Solution Requirements v3.4 (07-Dec-2026)</p>
 <tr class="even">
 <td>S8</td>
 <td>BE – Federation to APEX</td>
-<td>MCP fields in createTransaction.</td>
+<td>MCP keys in the createTransaction <code>userData</code>.</td>
 <td>S5, P4</td>
-<td>Written. Field names agreed 07-Dec; build on APEX API v1.31</td>
+<td>Written. <code>userData</code> keys agreed with APEX 09-Dec</td>
 </tr>
 <tr class="odd">
 <td>S9</td>
@@ -165,7 +165,7 @@ Reference: MCP – Solution Requirements v3.4 (07-Dec-2026)</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Build order:</strong> S1, S2 and S3 in parallel → S4 → S5 → S6, S7, S8, S9. S8 is tested when APEX API v1.31 is issued (P4).</p>
+<p><strong>Build order:</strong> S1, S2 and S3 in parallel → S4 → S5 → S6, S7, S8, S9. S8 is tested end to end when APEX maps the keys (P4).</p>
 <h1 id="prerequisites-not-pgw-work">Prerequisites (not PGW work)</h1>
 <table style="width:100%;">
 <colgroup>
@@ -203,7 +203,7 @@ Reference: MCP – Solution Requirements v3.4 (07-Dec-2026)</p>
 </tr>
 <tr class="even">
 <td>P4</td>
-<td>APEX creates the four MCP fields agreed on 07-Dec (<code>IS_MCP</code>, <code>TXN_AMT_MCP</code>, <code>TXN_CURR_MCP</code>, <code>Order_Auth_FX_Rate</code>) and maps the <code>userData</code> keys into them; Emcrey issues APEX API v1.31.</td>
+<td>APEX maps the federation and PTLF <code>userData</code> keys (<code>IS_MCP</code>, <code>TXN_AMT_MCP</code>, <code>TXN_CURR_MCP</code>, <code>Order_Auth_FX_Rate</code>) into its MCP fields; Emcrey records it in APEX API v1.31. Needed for end-to-end testing of S8, not to build it.</td>
 <td>S8</td>
 <td>APEX team</td>
 </tr>
@@ -1724,7 +1724,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h1 id="s8-be-federation-to-apex">S8 — BE – Federation to APEX</h1>
 <div class="visual-links" data-auto><a class="visual-link" href="../federation-enrichment.html#real-time-federation"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Federation and enrichment: real time (parked)</a><a class="visual-link" href="../end-to-end.html#loc=gb&rf=ok&pay=gbp&m=card&r=partial"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>End-to-end: federation</a></div>
 <h2 id="background-7">Background</h2>
-<p>PGW federates each transaction to APEX in real time (createTransaction). APEX holds the order view in its main fields and the transaction view in four new fields. The field names were agreed with APEX and Postilion on 07-Dec-2026, and APEX adds them in APEX API v1.31 (Emcrey). The same values reach APEX from Postilion in the PTLF (S9), so the two records match.</p>
+<p>PGW federates each transaction to APEX in real time (createTransaction). For an MCP transaction APEX gets the order view and the settlement view in the main fields, as today, and the transaction view in <code>userData</code>. PGW already sends <code>userData</code> as a string of length-prefixed key-value pairs (for example <code>TOKEN</code>, <code>CHANNEL_TYPE</code>, <code>AUTH_PERFORMED</code>). For MCP, PGW adds four keys. APEX asked (09-Dec-2026) that these are the same keys Postilion sends in the PTLF (S9), so that APEX maps both routes in the same way. The createTransaction request gets no new parameters.</p>
 <h2 id="goal-7">Goal</h2>
 <ol type="1">
 <li>Every MCP transaction (purchase and refund) reaches APEX with the order view, the settlement view and the transaction view.</li>
@@ -1733,8 +1733,8 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <h2 id="story-summary-7">Story summary</h2>
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 60%" />
+<col style="width: 40%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1749,7 +1749,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 </tr>
 <tr class="even">
 <td>Interface</td>
-<td>APEX createTransaction (APEX API v1.31)</td>
+<td>APEX createTransaction (existing request; MCP keys added to <code>userData</code>)</td>
 </tr>
 <tr class="odd">
 <td>Reads</td>
@@ -1757,12 +1757,12 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 </tr>
 <tr class="even">
 <td>Depends on</td>
-<td>S5, P4</td>
+<td>S5. P4 for end-to-end testing.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="requirements-7">Requirements</h2>
-<h3 id="fields-for-an-mcp-transaction">1. Fields for an MCP transaction</h3>
+<h3 id="main-fields-for-an-mcp-transaction">1. Main fields for an MCP transaction</h3>
 <table>
 <colgroup>
 <col style="width: 27%" />
@@ -1771,7 +1771,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 </colgroup>
 <thead>
 <tr class="header">
-<th>APEX field</th>
+<th>createTransaction field</th>
 <th>PGW source</th>
 <th>Example (purchase)</th>
 </tr>
@@ -1802,42 +1802,75 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <td>Order → settlement rate from openexchangerates.org, as for today’s multi-currency transactions, with the order currency as base. 1 when the merchant settles in AED.</td>
 <td>1.0210000</td>
 </tr>
+</tbody>
+</table>
+<p>All other fields: as today. The rate AED → SAR 1.0210000 is a dummy value.</p>
+<h3 id="mcp-keys-in-userdata">2. MCP keys in <code>userData</code></h3>
+<p>Add these keys after the keys PGW sends today. Use the same key names as Postilion’s PTLF (S9 section 4).</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 45%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>PGW source</th>
+<th>Value (purchase)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>IS_MCP</code></td>
+<td>Always <code>Y</code> for an MCP transaction</td>
+<td>Y</td>
+</tr>
 <tr class="even">
-<td><code>TXN_AMT_MCP</code> (new)</td>
-<td><code>amount</code> (transaction currency)</td>
+<td><code>TXN_AMT_MCP</code></td>
+<td><code>amount</code> (transaction currency), major units, decimals of the currency, no sign</td>
 <td>21.37</td>
 </tr>
 <tr class="odd">
-<td><code>TXN_CURR_MCP</code> (new)</td>
+<td><code>TXN_CURR_MCP</code></td>
 <td><code>currency</code>, ISO 4217 numeric</td>
 <td>826</td>
 </tr>
 <tr class="even">
-<td><code>IS_MCP</code> (new)</td>
-<td><code>Y</code></td>
-<td>Y</td>
-</tr>
-<tr class="odd">
-<td><code>Order_Auth_FX_Rate</code> (new)</td>
-<td><code>mcpRate</code>, all 7 decimals</td>
+<td><code>Order_Auth_FX_Rate</code></td>
+<td><code>mcpRate</code> of the purchase, all 7 decimals</td>
 <td>0.2137000</td>
 </tr>
 </tbody>
 </table>
-<p>The rate AED → SAR 1.0210000 is a dummy value.</p>
 <ol type="1">
-<li>Purchases and refunds carry the same fields. A refund sends its own amounts and settlement amount, and the purchase rates (<code>Order_Auth_FX_Rate</code> and <code>exchangeRate</code>).</li>
-<li><code>settlementAmount</code>, <code>settlementCurrency</code> and <code>exchangeRate</code> use the values PGW sends in column 12, 15 and 16 of the enrichment file (S9). Never calculate them twice.</li>
-<li>Non-MCP transactions: as today. Do not send the four new fields.</li>
+<li><p><strong>Encoding.</strong> Same length-prefixed scheme as today. For each key and each value: one digit = how many digits the length has, then the length, then the text. Example: key <code>IS_MCP</code> (6 characters) → <code>16IS_MCP</code>; value <code>Y</code> (1 character) → <code>11Y</code>.</p></li>
+<li><p>The four MCP keys for the purchase of the example:</p></li>
+</ol>
+<ul>
+<li><pre><code>16IS_MCP11Y211TXN_AMT_MCP1521.37212TXN_CURR_MCP13826218Order_Auth_FX_Rate190.2137000</code></pre>
+<p>Refund 1 (GBP 12.82): <code>…211TXN_AMT_MCP1512.82…</code>. Refund 2 (GBP 8.55): <code>…211TXN_AMT_MCP148.55…</code>. The other three keys are the same as for the purchase.</p></li>
+</ul>
+<ol start="3" type="1">
+<li><p>Do not send <code>EXCH_MCP</code>. It carries PayGlocal’s rate in the PTLF and is empty for Geidea MCP.</p></li>
+<li><p>Keep every existing <code>userData</code> key unchanged.</p></li>
+</ol>
+<h3 id="rules">3. Rules</h3>
+<ol type="1">
+<li>Purchases and refunds carry the same main fields and keys. A refund sends its own amounts and settlement amount, and the purchase rates (<code>Order_Auth_FX_Rate</code> and <code>exchangeRate</code>).</li>
+<li><code>settlementAmount</code>, <code>settlementCurrency</code> and <code>exchangeRate</code> use the values PGW sends in columns 12, 15 and 16 of the enrichment file (S9). Never calculate them twice.</li>
+<li>Non-MCP transactions: as today. Do not add the MCP keys.</li>
 <li>APEX produces the DTF to Planet from these records, as for DCC. APEX uses <code>Order_Auth_FX_Rate</code> for DTF field 20. No PGW file to Planet.</li>
 </ol>
 <h2 id="acceptance-criteria-7">Acceptance criteria</h2>
 <ol type="1">
-<li>MCP purchase of the example: createTransaction carries the values in the table.</li>
-<li>Refund AED 60.00 (GBP 12.82): <code>amount</code> 60.00 AED, <code>settlementAmount</code> 61.26, <code>TXN_AMT_MCP</code> 12.82, <code>TXN_CURR_MCP</code> 826, <code>IS_MCP</code> Y, <code>Order_Auth_FX_Rate</code> 0.2137000, <code>exchangeRate</code> 1.0210000.</li>
+<li>MCP purchase of the example: main fields as in section 1; <code>userData</code> = the existing keys followed by <code>16IS_MCP11Y211TXN_AMT_MCP1521.37212TXN_CURR_MCP13826218Order_Auth_FX_Rate190.2137000</code>.</li>
+<li>Decoding <code>userData</code> gives <code>IS_MCP</code> = Y, <code>TXN_AMT_MCP</code> = 21.37, <code>TXN_CURR_MCP</code> = 826, <code>Order_Auth_FX_Rate</code> = 0.2137000, and the existing keys unchanged.</li>
+<li>Refund AED 60.00 (GBP 12.82): <code>amount</code> 60.00 AED, <code>settlementAmount</code> 61.26, <code>exchangeRate</code> 1.0210000; <code>userData</code> <code>TXN_AMT_MCP</code> = 12.82, other MCP keys as for the purchase.</li>
 <li><code>Order_Auth_FX_Rate</code> is sent with 7 decimals (<code>0.2137000</code>, not <code>0.2137</code>).</li>
 <li>A merchant settled in AED: <code>exchangeRate</code> 1, <code>settlementAmount</code> = <code>amount</code>.</li>
-<li>A non-MCP transaction: no MCP fields; other fields as today.</li>
+<li>A non-MCP transaction: no MCP keys in <code>userData</code>; everything else as today.</li>
+<li>No <code>EXCH_MCP</code> key in the federation.</li>
 <li>For the same leg, the federation and the enrichment file (S9) carry the same amounts and rates.</li>
 </ol>
 <h1 id="s9-be-enrichment-file-to-postilion">S9 — BE – Enrichment file to Postilion</h1>
@@ -2026,7 +2059,7 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 <li>Columns 12, 15 and 16 carry the same values as <code>settlementAmount</code>, <code>settlementCurrency</code> and <code>exchangeRate</code> in the federation (S8).</li>
 </ol>
 <h3 id="where-the-columns-go-postilion-ptlf-apex-for-reference">4. Where the columns go (Postilion → PTLF → APEX, for reference)</h3>
-<p>Postilion builds the PTLF. PGW does not write the PTLF. This table shows where each value of PGW’s file ends up, so the PGW team can check end to end in testing. Agreed with Postilion and APEX on 07-Dec-2026. The file has no <code>userData</code> column: Postilion builds the PTLF <code>userData</code> keys from the columns.</p>
+<p>Postilion builds the PTLF. PGW does not write the PTLF. The <code>userData</code> keys are the same keys PGW sends in the federation (S8). This table shows where each value of PGW’s file ends up, so the PGW team can check end to end in testing. Agreed with Postilion and APEX on 07-Dec-2026. The file has no <code>userData</code> column: Postilion builds the PTLF <code>userData</code> keys from the columns.</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 25%" />
@@ -2174,9 +2207,9 @@ PFT,TXN RATES,2782,2.6134579,3</code></pre>
 </tr>
 <tr class="odd">
 <td>5</td>
-<td>APEX API v1.31 with the agreed fields; <code>Order_Auth_FX_Rate</code> with 7 decimals (P4).</td>
+<td>APEX maps the federation and PTLF <code>userData</code> keys into its MCP fields; Emcrey records it in APEX API v1.31 (P4).</td>
 <td>S8</td>
-<td>APEX team – field names agreed 07-Dec</td>
+<td>APEX team – keys agreed 07-Dec and 09-Dec</td>
 </tr>
 <tr class="even">
 <td>6</td>

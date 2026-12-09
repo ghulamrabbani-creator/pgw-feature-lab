@@ -67,7 +67,7 @@ ul.open li { margin: 4px 0; }
 <p class="lead">The same purchase and two refunds reach APEX twice: in real time from PGW, and at day end through Postilion's PTLF, built from PGW's enrichment file. Both must carry the same values. This page shows the enrichment record row by row and what APEX receives. The real-time federation is still waiting for APEX's field names.</p>
 <div class="vp-meta">
 <span class="tag warn">Illustrative</span>
-<span class="tag grey">Reflects solution requirements v3.4 and PGW stories v0.5 (07-Dec-2026). Mapping closed with Postilion and APEX</span>
+<span class="tag grey">Reflects solution requirements v3.5 and PGW stories v0.6 (09-Dec-2026). Mapping closed with Postilion and APEX</span>
 <a href="docs/stories.html#s9-be-enrichment-file-to-postilion">Stories: S9 →</a>
 <a href="docs/stories.html#s8-be-federation-to-apex">S8 →</a>
 <a href="docs/requirements.html#postilion-musaad-haider">Requirements 8.4 →</a>
@@ -83,7 +83,7 @@ ul.open li { margin: 4px 0; }
 <div class="in routes">
 <div class="route"><div class="lbl">A · Real time (S8)</div>
 <div class="box"><b>PGW</b><span>Transaction stored with both views and the rate</span></div><div class="arr">→</div>
-<div class="box ok"><b>createTransaction</b><span>AED in main fields, GBP view in new cardholder fields. Field names agreed 07-Dec; built on APEX API v1.31.</span></div><div class="arr">→</div>
+<div class="box ok"><b>createTransaction</b><span>AED and settlement in main fields; MCP values in <code>userData</code>, same keys as the PTLF (APEX, 09-Dec).</span></div><div class="arr">→</div>
 <div class="box"><b>APEX</b><span>Prices and pays out on AED</span></div></div>
 <div class="route"><div class="lbl">B · Day end (S9)</div>
 <div class="box ok"><b>PGW enrichment file</b><span><code>Geidea_MCP_DDMMYYYY</code>: PayGlocal layout + 3 columns, one row per MCP leg</span></div><div class="arr">→</div>
@@ -127,7 +127,7 @@ ul.open li { margin: 4px 0; }
 100000001,0f3c7a10-0000-4000-8000-000000000001,,0f3c7a10-0000-4000-8000-000000000001,633500000001,100001,24-11-2026,100.00,AED,21.37,826,102.10,,0.2137000,SAR,1.0210000
 100000001,0f3c7a10-0000-4000-8000-000000000001,,0f3c7a10-0000-4000-8000-000000000001,633600000002,100002,25-11-2026,60.00,AED,12.82,826,61.26,,0.2137000,SAR,1.0210000
 100000001,0f3c7a10-0000-4000-8000-000000000001,,0f3c7a10-0000-4000-8000-000000000001,633700000003,100003,26-11-2026,40.00,AED,8.55,826,40.84,,0.2137000,SAR,1.0210000</pre>
-<p class="note"><b>Mapping closed (07-Dec-2026).</b> No open field. What follows is delivery, not mapping. APEX: creates the four MCP fields and maps the <code>userData</code> keys into them; Emcrey issues APEX API v1.31. Postilion: file delivery details (path, time, extension, enrichment before the DCF/TC33, unsigned amounts, voided purchase, header-only file), default as the PayGlocal file. Manual (offline) refunds never reach PGW: they are handled between Postilion and APEX.</p>
+<p class="note"><b>Mapping closed (07-Dec-2026).</b> No open field. What follows is delivery, not mapping. APEX: creates the four MCP fields and maps the <code>userData</code> keys into them, from the federation and the PTLF; Emcrey issues APEX API v1.31. Postilion: file delivery details (path, time, extension, enrichment before the DCF/TC33, unsigned amounts, voided purchase, header-only file), default as the PayGlocal file. Manual (offline) refunds never reach PGW: they are handled between Postilion and APEX.</p>
 </div>
 </section>
 
@@ -153,28 +153,30 @@ ul.open li { margin: 4px 0; }
 </section>
 
 <section class="card" id="c-fed">
-<header><span class="num">4</span><h2 id="real-time-federation">Real-time federation</h2><span class="who"><a href="docs/stories.html#s8-be-federation-to-apex">S8</a> · APEX API v1.31</span></header>
+<header><span class="num">4</span><h2 id="real-time-federation">Real-time federation</h2><span class="who"><a href="docs/stories.html#s8-be-federation-to-apex">S8</a> · PGW → APEX, real time</span></header>
 <div class="in">
-<p class="hint">createTransaction. Field names agreed with APEX and Postilion on 07-Dec-2026; APEX adds the four new fields in APEX API v1.31 (Emcrey). Settlement fields as for today's multi-currency transactions, with the same values as enrichment columns 12, 15 and 16.</p>
+<p class="hint">createTransaction, no new parameters. Main fields as for today's multi-currency transactions (same values as enrichment columns 12, 15 and 16). The MCP values go in <code>userData</code> with the <b>same keys as Postilion's PTLF</b>, added after the keys PGW sends today (APEX, 09-Dec-2026). APEX maps the keys to its MCP fields.</p>
 <div class="tw"><table class="rec">
-<thead><tr><th>APEX field</th><th>Purchase</th><th>Refund 1</th><th>Refund 2</th></tr></thead>
+<thead><tr><th>createTransaction field</th><th>Purchase</th><th>Refund 1</th><th>Refund 2</th></tr></thead>
 <tbody>
 <tr><td class="fn">amount</td><td class="v">100.00</td><td class="v">60.00</td><td class="v">40.00</td></tr>
 <tr><td class="fn">transactionCurrency</td><td class="v">AED</td><td class="v">AED</td><td class="v">AED</td></tr>
 <tr><td class="fn">settlementCurrency</td><td class="v">SAR</td><td class="v">SAR</td><td class="v">SAR</td></tr>
 <tr><td class="fn">settlementAmount</td><td class="v">102.10</td><td class="v">61.26</td><td class="v">40.84</td></tr>
 <tr><td class="fn">exchangeRate</td><td class="v">1.0210000</td><td class="v">1.0210000</td><td class="v">1.0210000</td></tr>
-<tr><td class="fn">TXN_AMT_MCP<span class="pill new">new</span></td><td class="v">21.37</td><td class="v">12.82</td><td class="v">8.55</td></tr>
-<tr><td class="fn">TXN_CURR_MCP<span class="pill new">new</span></td><td class="v">826</td><td class="v">826</td><td class="v">826</td></tr>
-<tr><td class="fn">IS_MCP<span class="pill new">new</span></td><td class="v">Y</td><td class="v">Y</td><td class="v">Y</td></tr>
-<tr><td class="fn">Order_Auth_FX_Rate<span class="pill new">new</span></td><td class="v">0.2137000</td><td class="v">0.2137000</td><td class="v">0.2137000</td></tr>
+<tr><td class="fn">TXN_AMT_MCP<span class="pill ud">userData</span></td><td class="v">21.37</td><td class="v">12.82</td><td class="v">8.55</td></tr>
+<tr><td class="fn">TXN_CURR_MCP<span class="pill ud">userData</span></td><td class="v">826</td><td class="v">826</td><td class="v">826</td></tr>
+<tr><td class="fn">IS_MCP<span class="pill ud">userData</span></td><td class="v">Y</td><td class="v">Y</td><td class="v">Y</td></tr>
+<tr><td class="fn">Order_Auth_FX_Rate<span class="pill ud">userData</span></td><td class="v">0.2137000</td><td class="v">0.2137000</td><td class="v">0.2137000</td></tr>
 </tbody></table></div>
-<p class="note"><b>Same record, two routes.</b> The federation and the PTLF carry the same names and values for every leg. <code>EXCH_MCP</code> is PayGlocal's <code>Auth_Settle_FX_Rate</code> and is empty for Geidea MCP. APEX uses <code>Order_Auth_FX_Rate</code> (7 decimals) for DTF field 20 to Planet.</p>
+<p class="hint">Federation <code>userData</code> for the purchase (MCP keys after the existing keys, same length-prefixed scheme):</p>
+<pre class="csv" style="font:12px/1.5 var(--mono);background:#0F172A;color:#E2E8F0;padding:12px 14px;border-radius:8px;overflow-x:auto;white-space:pre">…existing keys…16IS_MCP11Y211TXN_AMT_MCP1521.37212TXN_CURR_MCP13826218Order_Auth_FX_Rate190.2137000</pre>
+<p class="note"><b>Same record, two routes.</b> The federation and the PTLF carry the same <code>userData</code> keys and values for every leg. PGW does not send <code>EXCH_MCP</code> in the federation. <code>EXCH_MCP</code> is PayGlocal's <code>Auth_Settle_FX_Rate</code> and is empty for Geidea MCP. APEX uses <code>Order_Auth_FX_Rate</code> (7 decimals) for DTF field 20 to Planet.</p>
 <p class="info">Both routes carry <code>IS_MCP</code> = <code>Y</code>. A transaction flagged on one route and not the other goes to an exception visible to Operations daily.</p>
 </div>
 </section>
 
-<p class="src">Sources: MCP solution requirements v3.4 sections 8.3 and 8.4; PGW stories v0.5 S8 and S9 (07-Dec-2026, drafts); joint review with Postilion and APEX 07-Dec-2026; Emcrey PTLF v1.5; enrichment mapping agreed with Postilion 27-Nov-2026 and sent to APEX the same day.</p>
+<p class="src">Sources: MCP solution requirements v3.5 sections 8.3 and 8.4; PGW stories v0.6 S8 and S9 (07-Dec-2026, drafts); joint review with Postilion and APEX 07-Dec-2026; Emcrey PTLF v1.5; enrichment mapping agreed with Postilion 27-Nov-2026 and sent to APEX the same day.</p>
 </main>
 <script src="../assets/search.js" defer></script>
 </body>
