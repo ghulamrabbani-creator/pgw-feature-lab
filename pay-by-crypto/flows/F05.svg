@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 934" width="820" height="934" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t_F05">
+<title id="t_F05">QR expiry, minute 4 failure and cancel at Zand</title>
+<defs><marker id="ah_F05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E293B"/></marker><marker id="ahr_F05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="820" height="934" fill="#FFFFFF"/>
+<text x="30" y="30" font-size="17" font-weight="700" fill="#0F172A">F05  QR expiry, minute 4 failure and cancel at Zand</text>
+<text x="30" y="50" font-size="12" fill="#475569">Pay by Crypto, draft based on Product Document v1.3. Dashed boxes are outside Geidea.</text>
+<line x1="125.0" y1="132" x2="125.0" y2="920" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="38.0" y="86" width="174" height="46" rx="10" fill="#F4F6F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="125.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Customer</text>
+<text x="125.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">Payer</text>
+<line x1="315.0" y1="132" x2="315.0" y2="920" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="228.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="315.0" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Channel (PGW or POS)</text>
+<line x1="505.0" y1="132" x2="505.0" y2="920" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="418.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="505.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">MW</text>
+<text x="505.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">VAS Payments Middleware</text>
+<line x1="695.0" y1="132" x2="695.0" y2="920" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="608.0" y="86" width="174" height="46" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="695.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Zand BPG</text>
+<text x="695.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">External</text>
+<g class="st" data-i="0">
+<line x1="505.0" y1="188" x2="317.0" y2="188" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F05)"/>
+<text x="410.0" y="166" text-anchor="middle" font-size="12" fill="#1E293B">Minute 0: QR and</text>
+<text x="410.0" y="182" text-anchor="middle" font-size="12" fill="#1E293B">expiry; MW timer starts</text>
+<circle cx="491.0" cy="188" r="10" fill="#475569"/><text x="491.0" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">1</text>
+</g>
+<g class="st" data-i="1">
+<rect x="50.0" y="214" width="340.0" height="42" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1"/>
+<text x="220.0" y="232" text-anchor="middle" font-size="12" fill="#1E293B">Customer does not scan, or Binance rejects and</text>
+<text x="220.0" y="248" text-anchor="middle" font-size="12" fill="#1E293B">the customer can scan again until minute 3</text>
+</g>
+<g class="st" data-i="2">
+<line x1="505.0" y1="302" x2="693.0" y2="302" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F05)"/>
+<text x="600.0" y="280" text-anchor="middle" font-size="12" fill="#1E293B">Ask status if no</text>
+<text x="600.0" y="296" text-anchor="middle" font-size="12" fill="#1E293B">webhook</text>
+<circle cx="519.0" cy="302" r="10" fill="#1D4ED8"/><text x="519.0" y="306" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">2</text>
+</g>
+<g class="st" data-i="3">
+<line x1="695.0" y1="344" x2="507.0" y2="344" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F05)"/>
+<text x="600.0" y="338" text-anchor="middle" font-size="12" fill="#1E293B">Not paid yet</text>
+<circle cx="681.0" cy="344" r="10" fill="#475569"/><text x="681.0" y="348" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">3</text>
+</g>
+<g class="st" data-i="4">
+<rect x="232.0" y="370" width="166" height="50" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+<circle cx="232.0" cy="370" r="10" fill="#0F172A"/><text x="232.0" y="374" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">4</text>
+<text x="315.0" y="389" text-anchor="middle" font-size="12" fill="#1E293B">Minute 3: hide or blur</text>
+<text x="315.0" y="405" text-anchor="middle" font-size="12" fill="#1E293B">the QR</text>
+</g>
+<g class="st" data-i="5">
+<line x1="315.0" y1="480" x2="127.0" y2="480" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F05)"/>
+<text x="220.0" y="442" text-anchor="middle" font-size="12" fill="#1E293B">QR expired. Payment</text>
+<text x="220.0" y="458" text-anchor="middle" font-size="12" fill="#1E293B">status is being</text>
+<text x="220.0" y="474" text-anchor="middle" font-size="12" fill="#1E293B">confirmed</text>
+<circle cx="301.0" cy="480" r="10" fill="#475569"/><text x="301.0" y="484" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">5</text>
+</g>
+<g class="st" data-i="6">
+<rect x="20" y="502" width="780" height="24" rx="6" fill="#FEF3C7"/>
+<text x="30" y="518" font-size="12" font-weight="700" fill="#92400E">If SUCCESS arrives before minute 4 (payment started before QR expiry)</text>
+</g>
+<g class="st" data-i="7">
+<line x1="695.0" y1="556" x2="507.0" y2="556" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F05)"/>
+<text x="600.0" y="550" text-anchor="middle" font-size="12" fill="#1E293B">SUCCESS</text>
+<circle cx="681.0" cy="556" r="10" fill="#1D4ED8"/><text x="681.0" y="560" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">6</text>
+</g>
+<g class="st" data-i="8">
+<line x1="505.0" y1="598" x2="317.0" y2="598" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F05)"/>
+<text x="410.0" y="592" text-anchor="middle" font-size="12" fill="#1E293B">Approved</text>
+<circle cx="491.0" cy="598" r="10" fill="#475569"/><text x="491.0" y="602" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">7</text>
+</g>
+<g class="st" data-i="9">
+<rect x="20" y="620" width="780" height="24" rx="6" fill="#FEF3C7"/>
+<text x="30" y="636" font-size="12" font-weight="700" fill="#92400E">If there is no success at minute 4</text>
+</g>
+<g class="st" data-i="10">
+<rect x="422.0" y="658" width="166" height="50" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+<circle cx="422.0" cy="658" r="10" fill="#0F172A"/><text x="422.0" y="662" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">8</text>
+<text x="505.0" y="677" text-anchor="middle" font-size="12" fill="#1E293B">Minute 4: mark the order</text>
+<text x="505.0" y="693" text-anchor="middle" font-size="12" fill="#1E293B">as failed</text>
+</g>
+<g class="st" data-i="11">
+<line x1="505.0" y1="736" x2="693.0" y2="736" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F05)"/>
+<text x="600.0" y="730" text-anchor="middle" font-size="12" fill="#1E293B">Cancel the order</text>
+<circle cx="519.0" cy="736" r="10" fill="#1D4ED8"/><text x="519.0" y="740" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">9</text>
+</g>
+<g class="st" data-i="12">
+<line x1="695.0" y1="778" x2="507.0" y2="778" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F05)"/>
+<text x="600.0" y="772" text-anchor="middle" font-size="12" fill="#1E293B">Cancel result</text>
+<circle cx="681.0" cy="778" r="10" fill="#475569"/><text x="681.0" y="782" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">10</text>
+</g>
+<g class="st" data-i="13">
+<line x1="505.0" y1="820" x2="317.0" y2="820" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F05)"/>
+<text x="410.0" y="814" text-anchor="middle" font-size="12" fill="#1E293B">Final status: failed</text>
+<circle cx="491.0" cy="820" r="10" fill="#475569"/><text x="491.0" y="824" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">11</text>
+</g>
+<g class="st" data-i="14">
+<line x1="315.0" y1="878" x2="127.0" y2="878" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F05)"/>
+<text x="220.0" y="856" text-anchor="middle" font-size="12" fill="#1E293B">Payment not completed.</text>
+<text x="220.0" y="872" text-anchor="middle" font-size="12" fill="#1E293B">Try again</text>
+<circle cx="301.0" cy="878" r="10" fill="#475569"/><text x="301.0" y="882" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">12</text>
+</g>
+</svg>

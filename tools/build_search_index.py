@@ -19,7 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FEATURES = {"split-payout": "Split Payout", "mcp": "MCP", "direct-debit": "Direct Debit",
-            "network-tokenization": "Network Tokenization", "pay-by-bank": "Pay by Bank"}
+            "network-tokenization": "Network Tokenization", "pay-by-bank": "Pay by Bank",
+            "pay-by-crypto": "Pay by Crypto"}
 SKIP_DIRS = {"preview", "tools", "assets", ".git", "node_modules"}
 
 

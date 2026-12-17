@@ -63,6 +63,15 @@ SECTIONS = [
                       ("Not yet defined", "network-tokenization/not-yet-defined.html")],
             "note": "Parked: NT-A1 (APEX keys), NT-X (token status). Guest checkout in POC.",
         },
+        {
+            "name": "Pay by Crypto", "href": "pay-by-crypto/", "overview": "pay-by-crypto/overview.html", "meta": "via Zand Bank",
+            "line": "The customer pays from a Binance account on POS, HPP or Pay by Link; the merchant is paid in AED.",
+            "systems": ["MW", "PGW", "POS", "TMS", "MA", "APM Hub", "APEX", "Merchant Portal", "Zand BPG (new)"],
+            "docs": [("Product document", "v1.3", "pay-by-crypto/docs/product.html"),
+                     ("Dev stories", "v0.2", "pay-by-crypto/docs/stories.html")],
+            "pages": [("Transaction flows", "pay-by-crypto/flows.html")],
+            "note": "Draft: product document in review, open points listed in each story.",
+        },
     ]),
     ("next", "To work on next", "Scoping and discovery.", [
         {

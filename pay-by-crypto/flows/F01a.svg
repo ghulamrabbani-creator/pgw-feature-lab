@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 1060" width="1010" height="1060" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t_F01a">
+<title id="t_F01a">Merchant onboarding, part A: product, checks and Zand activation</title>
+<defs><marker id="ah_F01a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E293B"/></marker><marker id="ahr_F01a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1010" height="1060" fill="#FFFFFF"/>
+<text x="30" y="30" font-size="17" font-weight="700" fill="#0F172A">F01a  Merchant onboarding, part A: product, checks and Zand activation</text>
+<text x="30" y="50" font-size="12" fill="#475569">Pay by Crypto, draft based on Product Document v1.3. Dashed boxes are outside Geidea.</text>
+<line x1="125.0" y1="132" x2="125.0" y2="1046" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="38.0" y="86" width="174" height="46" rx="10" fill="#F4F6F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="125.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Geidea users</text>
+<text x="125.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">Sales, Risk &amp; Compliance, configuration</text>
+<line x1="315.0" y1="132" x2="315.0" y2="1046" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="228.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="315.0" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">MA</text>
+<line x1="505.0" y1="132" x2="505.0" y2="1046" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="418.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="505.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">APM Hub</text>
+<text x="505.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">in MA</text>
+<line x1="695.0" y1="132" x2="695.0" y2="1046" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="608.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="695.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">MW</text>
+<text x="695.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">VAS Payments Middleware</text>
+<line x1="885.0" y1="132" x2="885.0" y2="1046" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="798.0" y="86" width="174" height="46" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="885.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Zand BPG</text>
+<text x="885.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">External</text>
+<g class="st" data-i="0">
+<line x1="125.0" y1="188" x2="313.0" y2="188" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F01a)"/>
+<text x="220.0" y="166" text-anchor="middle" font-size="12" fill="#1E293B">Sales user selects Pay</text>
+<text x="220.0" y="182" text-anchor="middle" font-size="12" fill="#1E293B">by Crypto, enters MDR</text>
+<circle cx="139.0" cy="188" r="10" fill="#1D4ED8"/><text x="139.0" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">1</text>
+</g>
+<g class="st" data-i="1">
+<rect x="232.0" y="214" width="166" height="50" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+<circle cx="232.0" cy="214" r="10" fill="#0F172A"/><text x="232.0" y="218" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">2</text>
+<text x="315.0" y="233" text-anchor="middle" font-size="12" fill="#1E293B">Check merchant data</text>
+<text x="315.0" y="249" text-anchor="middle" font-size="12" fill="#1E293B">required by Zand</text>
+</g>
+<g class="st" data-i="2">
+<rect x="20" y="272" width="970" height="24" rx="6" fill="#FEF3C7"/>
+<text x="30" y="288" font-size="12" font-weight="700" fill="#92400E">If a mandatory field is missing</text>
+</g>
+<g class="st" data-i="3">
+<line x1="315.0" y1="342" x2="127.0" y2="342" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F01a)"/>
+<text x="220.0" y="320" text-anchor="middle" font-size="12" fill="#1E293B">Error that lists the</text>
+<text x="220.0" y="336" text-anchor="middle" font-size="12" fill="#1E293B">missing fields</text>
+<circle cx="301.0" cy="342" r="10" fill="#475569"/><text x="301.0" y="346" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">3</text>
+</g>
+<g class="st" data-i="4">
+<rect x="20" y="364" width="970" height="24" rx="6" fill="#FEF3C7"/>
+<text x="30" y="380" font-size="12" font-weight="700" fill="#92400E">All mandatory data present</text>
+</g>
+<g class="st" data-i="5">
+<line x1="125.0" y1="434" x2="313.0" y2="434" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F01a)"/>
+<text x="220.0" y="412" text-anchor="middle" font-size="12" fill="#1E293B">Risk &amp; Compliance sets</text>
+<text x="220.0" y="428" text-anchor="middle" font-size="12" fill="#1E293B">risk rating, as today</text>
+<circle cx="139.0" cy="434" r="10" fill="#1D4ED8"/><text x="139.0" y="438" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">4</text>
+</g>
+<g class="st" data-i="6">
+<line x1="125.0" y1="476" x2="503.0" y2="476" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F01a)"/>
+<text x="315.0" y="470" text-anchor="middle" font-size="12" fill="#1E293B">Configuration user enables Pay by Crypto for MID</text>
+<circle cx="139.0" cy="476" r="10" fill="#1D4ED8"/><text x="139.0" y="480" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">5</text>
+</g>
+<g class="st" data-i="7">
+<rect x="422.0" y="502" width="166" height="50" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+<circle cx="422.0" cy="502" r="10" fill="#0F172A"/><text x="422.0" y="506" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">6</text>
+<text x="505.0" y="521" text-anchor="middle" font-size="12" fill="#1E293B">Take verified merchant</text>
+<text x="505.0" y="537" text-anchor="middle" font-size="12" fill="#1E293B">data from the MID</text>
+</g>
+<g class="st" data-i="8">
+<line x1="505.0" y1="612" x2="693.0" y2="612" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F01a)"/>
+<text x="600.0" y="574" text-anchor="middle" font-size="12" fill="#1E293B">Onboarding request:</text>
+<text x="600.0" y="590" text-anchor="middle" font-size="12" fill="#1E293B">merchant data, risk</text>
+<text x="600.0" y="606" text-anchor="middle" font-size="12" fill="#1E293B">rating</text>
+<circle cx="519.0" cy="612" r="10" fill="#1D4ED8"/><text x="519.0" y="616" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">7</text>
+</g>
+<g class="st" data-i="9">
+<line x1="695.0" y1="670" x2="883.0" y2="670" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F01a)"/>
+<text x="790.0" y="648" text-anchor="middle" font-size="12" fill="#1E293B">Zand onboarding API,</text>
+<text x="790.0" y="664" text-anchor="middle" font-size="12" fill="#1E293B">merchant number = MID</text>
+<circle cx="709.0" cy="670" r="10" fill="#1D4ED8"/><text x="709.0" y="674" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">8</text>
+</g>
+<g class="st" data-i="10">
+<line x1="695.0" y1="712" x2="507.0" y2="712" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F01a)"/>
+<text x="600.0" y="706" text-anchor="middle" font-size="12" fill="#1E293B">Pending</text>
+<circle cx="681.0" cy="712" r="10" fill="#475569"/><text x="681.0" y="716" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">9</text>
+</g>
+<g class="st" data-i="11">
+<line x1="695.0" y1="754" x2="883.0" y2="754" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F01a)"/>
+<text x="790.0" y="748" text-anchor="middle" font-size="12" fill="#1E293B">Check merchant status</text>
+<circle cx="709.0" cy="754" r="10" fill="#1D4ED8"/><text x="709.0" y="758" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">10</text>
+</g>
+<g class="st" data-i="12">
+<line x1="885.0" y1="796" x2="697.0" y2="796" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F01a)"/>
+<text x="790.0" y="790" text-anchor="middle" font-size="12" fill="#1E293B">Active</text>
+<circle cx="871.0" cy="796" r="10" fill="#475569"/><text x="871.0" y="800" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">11</text>
+</g>
+<g class="st" data-i="13">
+<line x1="695.0" y1="854" x2="507.0" y2="854" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F01a)"/>
+<text x="600.0" y="832" text-anchor="middle" font-size="12" fill="#1E293B">Active: start</text>
+<text x="600.0" y="848" text-anchor="middle" font-size="12" fill="#1E293B">enablement (part B)</text>
+<circle cx="681.0" cy="854" r="10" fill="#475569"/><text x="681.0" y="858" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">12</text>
+</g>
+<g class="st" data-i="14">
+<rect x="20" y="876" width="970" height="24" rx="6" fill="#FEF3C7"/>
+<text x="30" y="892" font-size="12" font-weight="700" fill="#92400E">If Zand rejects the request or the request fails</text>
+</g>
+<g class="st" data-i="15">
+<line x1="885.0" y1="930" x2="697.0" y2="930" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F01a)"/>
+<text x="790.0" y="924" text-anchor="middle" font-size="12" fill="#1E293B">Rejected, with reason</text>
+<circle cx="871.0" cy="930" r="10" fill="#475569"/><text x="871.0" y="934" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">13</text>
+</g>
+<g class="st" data-i="16">
+<line x1="695.0" y1="1004" x2="507.0" y2="1004" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F01a)"/>
+<text x="600.0" y="966" text-anchor="middle" font-size="12" fill="#1E293B">Rejected: method stays</text>
+<text x="600.0" y="982" text-anchor="middle" font-size="12" fill="#1E293B">disabled, Zand reason</text>
+<text x="600.0" y="998" text-anchor="middle" font-size="12" fill="#1E293B">shown</text>
+<circle cx="681.0" cy="1004" r="10" fill="#475569"/><text x="681.0" y="1008" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">14</text>
+</g>
+</svg>
