@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay by Crypto product document · PGW Feature Lab</title>
+<link rel="stylesheet" href="../../assets/lab.css">
+<style>
+.tag.grey, .lab-footer { color: #475569; }
+img, svg { max-width: 100%; }
+
+.doc .fig { margin: 20px 0; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.doc .fig img { display: block; border: 0; margin: 0 auto 8px; }
+.doc .fig .figlink { display: block; overflow-x: auto; }
+.doc figcaption { font-size: 14px; color: var(--text); font-weight: 500; }
+.doc .fignote { font-size: 13px; color: #475569; margin: 4px 0 0; }
+.doc .open-pt { margin: 16px 0; padding: 10px 14px; border-left: 3px solid var(--warn-fg); background: var(--warn-bg); color: var(--warn-fg); border-radius: 0 8px 8px 0; font-size: 15px; max-width: 880px; }
+.visual-link.alt { background: var(--accent); }
+.visual-link.alt:hover { background: #1E40AF; }
+.doc table { display: block; overflow-x: auto; }
+
+.toc > p { color: #475569; }
+.lab-crumbs a { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header class="lab-header"><div class="inner">
+<a class="lab-brand" href="../../"><span>pgw/</span>Feature Lab</a>
+<nav class="lab-crumbs"><a href="../">Pay by Crypto</a> / Product document</nav>
+</div></header>
+<div class="doc-layout">
+<aside class="toc" aria-label="Contents"><p>contents</p><ol>
+<li class="l2"><a href="#introduction">1. Introduction</a></li><li class="l2"><a href="#scope">1.1 Scope</a></li><li class="l2"><a href="#terms">1.2 Terms</a></li><li class="l2"><a href="#solution-overview">2. Solution overview</a></li><li class="l2"><a href="#how-it-works">2.1 How it works</a></li><li class="l2"><a href="#systems">2.2 Systems and their roles</a></li><li class="l2"><a href="#design-principles">2.3 Design principles</a></li><li class="l2"><a href="#onboarding">3. Merchant onboarding</a></li><li class="l2"><a href="#payment-flow">4. Payment flow</a></li><li class="l2"><a href="#successful-payment">4.1 Successful payment</a></li><li class="l2"><a href="#what-each-party-sees">4.2 What each party sees</a></li><li class="l2"><a href="#exceptions">5. Exceptions</a></li><li class="l2"><a href="#refunds">6. Refunds</a></li><li class="l2"><a href="#refund-ecommerce">6.1 Ecommerce payment</a></li><li class="l2"><a href="#refund-pos">6.2 POS payment</a></li><li class="l2"><a href="#refund-rules">6.3 Refund rules</a></li><li class="l2"><a href="#disputes">7. Disputes</a></li><li class="l2"><a href="#settlement">8. Settlement and reconciliation</a></li><li class="l2"><a href="#settlement-zand">8.1 Settlement from Zand to Geidea</a></li><li class="l2"><a href="#payout">8.2 Payout from Geidea to the merchant</a></li><li class="l2"><a href="#reconciliation">8.3 Reconciliation</a></li><li class="l2"><a href="#movement-of-funds">8.4 Movement of funds</a></li><li class="l2"><a href="#risk">9. Risk and compliance</a></li><li class="l1"><a href="#figures">Figures</a></li>
+</ol></aside>
+<main>
+<div class="doc-meta"><span class="tag">v1.4 · 18-Dec-2026</span><span class="tag grey">Wording as in v1.4; team and bank names masked</span><span class="tag warn">For review</span></div>
+<article class="doc">
+<h1 id="top">Pay by Crypto</h1>
+<p>Product document and high-level solution design</p>
+<p>Prepared by Product team · 18-Dec-2026 · v1.4, for review</p>
+<h1 id="introduction">1. Introduction</h1>
+
+<p>Pay by Crypto lets a customer pay a Geidea merchant from a Binance
+account, on POS and ecommerce. The merchant sells in AED and is paid in
+AED. Geidea and the merchant never hold crypto.</p>
+<p>Zand Bank provides the service through its Blockchain Payment Gateway
+(Zand BPG). Zand receives the stablecoin, screens the payer, converts to
+AED and settles Geidea. Geidea is the acquirer: it onboards the
+merchants, owns the relationship and pays them.</p>
+<p>Points that are still open are marked in this format, in the section
+that they belong to.</p>
+<h2 id="scope">1.1 Scope</h2>
+<div class="visual-links"><a class="visual-link alt" href="stories.html#mw-02"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MW-02</a><a class="visual-link alt" href="stories.html#mp-01"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MP-01</a></div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>In scope</th>
+<th>Out of scope in this phase</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>POS, HPP and Pay by Link in the UAE</td>
+<td>Other countries and other currencies</td>
+</tr>
+<tr class="even">
+<td>Payments priced in AED, from AED 20 (Zand minimum)</td>
+<td>Payments below AED 20</td>
+</tr>
+<tr class="odd">
+<td>Binance accounts, with USDT and USDC. Binance converts other assets
+for the payer</td>
+<td>Other exchanges, self-hosted wallets, direct BTC or ETH payment</td>
+</tr>
+<tr class="even">
+<td>Full refunds</td>
+<td>Partial refunds. Zand supports full refunds only</td>
+</tr>
+<tr class="odd">
+<td>Payment through a QR code, and through a button that opens Binance
+on mobile</td>
+<td>Zand hosted payment link</td>
+</tr>
+<tr class="even">
+<td>Merchant view and reports in Geidea systems</td>
+<td>Merchant access to the Zand portal</td>
+</tr>
+</tbody>
+</table>
+<h2 id="terms">1.2 Terms</h2>
+<div class="visual-links"><a class="visual-link" href="../flows.html#F05"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 5: QR expiry, minute 4 failure and cancel at Zand</a><a class="visual-link alt" href="stories.html#mw-02"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MW-02</a></div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stablecoin</td>
+<td>A digital asset with a value fixed to a currency. USDT and USDC
+follow the US dollar</td>
+</tr>
+<tr class="even">
+<td>MA</td>
+<td>Geidea back office for merchant onboarding, products and
+pricing</td>
+</tr>
+<tr class="odd">
+<td>APM Hub</td>
+<td>The configuration area in MA where a payment method is enabled for a
+MID</td>
+</tr>
+<tr class="even">
+<td>MW</td>
+<td>Geidea VAS Payments Middleware. It holds the one connection to
+Zand</td>
+</tr>
+<tr class="odd">
+<td>HPP</td>
+<td>Geidea hosted payment page</td>
+</tr>
+<tr class="even">
+<td>QR expiry</td>
+<td>3 minutes from QR creation. After this time the customer cannot
+start a payment</td>
+</tr>
+<tr class="odd">
+<td>Payment window</td>
+<td>4 minutes from QR creation: the Zand QR expiry plus 1 minute. In the
+last minute no new payment can start. Geidea waits for the result of a
+payment that the customer started before QR expiry</td>
+</tr>
+<tr class="even">
+<td>Final status</td>
+<td>Approved, Declined or Canceled. It does not change</td>
+</tr>
+<tr class="odd">
+<td>D</td>
+<td>The day on which Geidea pays the merchant. D-1 and D-2 are the days
+before it</td>
+</tr>
+</tbody>
+</table>
+<h1 id="solution-overview">2. Solution overview</h1>
+
+<h2 id="how-it-works">2.1 How it works</h2>
+<div class="visual-links"><a class="visual-link" href="../flows.html#F03a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 3: Ecommerce purchase on HPP and Pay by Link</a><a class="visual-link" href="../flows.html#F04"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 4: POS purchase</a><a class="visual-link alt" href="stories.html#mw-02"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MW-02</a></div>
+<ol type="1">
+<li>The customer selects Pay by Crypto on the HPP, or the cashier
+selects it on the POS terminal.</li>
+<li>The channel (PGW or POS) asks MW for a payment in AED.</li>
+<li>MW creates the order at Zand and returns the QR and its expiry.</li>
+<li>The customer scans the QR and approves the payment in the Binance
+app.</li>
+<li>Zand receives the stablecoin, screens the payer and confirms the
+payment to MW.</li>
+<li>The channel shows success and the AED receipt.</li>
+<li>MW sends the transaction to APEX. The merchant sees it in the
+Merchant Portal.</li>
+<li>Zand credits AED to the Geidea account at Zand. APEX then pays the
+merchant.</li>
+</ol>
+<figure class="fig" id="figure-1">
+<a href="../flows.html#system-map" class="figlink"><img src="../flows/00-system-map.svg" alt="System map diagram" loading="lazy"></a>
+<figcaption>
+Figure 1. Systems and connections. MW holds the only connection to Zand.
+</figcaption>
+<p class="fignote">
+Diagram redrawn for this draft from the transaction flows. The original
+figure is in the Word document.
+</p>
+</figure>
+<h2 id="systems">2.2 Systems and their roles</h2>
+<div class="visual-links"><a class="visual-link" href="../flows.html#F02"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 2: MA to APEX: product and pricing</a><a class="visual-link" href="../flows.html#F15"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 15: Merchant Portal and APEX</a><a class="visual-link alt" href="stories.html#apex-01"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story APEX-01</a><a class="visual-link alt" href="stories.html#mp-01"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MP-01</a></div>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>System</th>
+<th>Role in the solution</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MW</td>
+<td>Connects to Zand for both channels: merchant onboarding, QR orders,
+status, refunds and settlement file. Enables the method on PGW and TMS.
+Sends payments, refund results and the settlement file to APEX</td>
+<td>Main build</td>
+</tr>
+<tr class="even">
+<td>MA</td>
+<td>Offers Pay by Crypto as a product with MDR. Checks the merchant
+data. Holds the risk review. Sends the product and price to APEX</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>APM Hub (in MA)</td>
+<td>Enables Pay by Crypto for a MID. Takes the merchant data from the
+MID and sends the onboarding request to MW. Shows the activation
+status</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>PGW</td>
+<td>Shows Pay by Crypto on the HPP and Pay by Link. Shows the QR, the
+timer and the result. Sends refunds to MW and notifies the merchant of
+the refund result</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>POS terminal app</td>
+<td>Shows the QR, the timer and the result. Prints the AED receipt.
+Sends refunds to MW and shows the refund result</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>TMS</td>
+<td>Receives the enablement from MW and passes it to the terminals</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>APEX</td>
+<td>Holds the transaction of record. Prices, matches with the settlement
+file and pays</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Merchant Portal</td>
+<td>Shows Pay by Crypto transactions and refund results from APEX.
+Starts full refunds</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Zand BPG</td>
+<td>External. Receives crypto, screens, converts to AED and settles
+Geidea</td>
+<td>New</td>
+</tr>
+<tr class="even">
+<td>Postilion, MPGS, Cybersource</td>
+<td>Card processing. Pay by Crypto does not use them</td>
+<td>No change</td>
+</tr>
+</tbody>
+</table>
+<h2 id="design-principles">2.3 Design principles</h2>
+<div class="visual-links"><a class="visual-link" href="../flows.html#F05"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 5: QR expiry, minute 4 failure and cancel at Zand</a><a class="visual-link" href="../flows.html#F14"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 14: MW to APEX: payments, refund results and settlement file</a><a class="visual-link" href="../flows.html#F15"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 15: Merchant Portal and APEX</a><a class="visual-link alt" href="stories.html#mw-02"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MW-02</a><a class="visual-link alt" href="stories.html#mw-04"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MW-04</a><a class="visual-link alt" href="stories.html#apex-01"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story APEX-01</a></div>
+<p><strong>One integration.</strong> MW holds the Zand connection. POS
+and PGW use the same internal service.</p>
+<p><strong>Zand decides the result.</strong> The channel shows success
+only after Zand confirms SUCCESS. Binance can still show the transaction
+as processing at this time, until all block confirmations are
+complete.</p>
+<p><strong>One final status.</strong> MW and the channels use the same
+payment window of 4 minutes. If there is no success at the end, MW marks
+the order as failed and cancels it at Zand. If Zand confirms the payment
+later, MW refunds the customer.</p>
+<p><strong>No scan after QR expiry.</strong> The channel shows a 3-minute timer while the QR can be scanned. At minute 3 the channel hides or blurs the QR. The customer sees that the QR expired and a 1-minute timer while Geidea confirms the payment status.</p>
+<p><strong>Refund in two steps.</strong> The merchant first receives a
+confirmation that the refund is initiated. The final result, successful
+or failed, follows after Zand processes the refund.</p>
+<p><strong>Pay after funds.</strong> Geidea pays the merchant only after
+it receives the funds from Zand.</p>
+<p><strong>AED only for the merchant.</strong> Receipts, reports and
+payouts show AED. Binance shows the crypto amount and the rate to the
+payer.</p>
+<p><strong>APEX stays the source of truth.</strong> MW sends every
+successful payment and every refund result, successful or failed, to
+APEX. The Merchant Portal shows them from APEX.</p>
+<h1 id="onboarding">3. Merchant onboarding</h1>
+<div class="visual-links"><a class="visual-link" href="../flows.html#F01a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 1: Merchant onboarding</a><a class="visual-link" href="../flows.html#F02"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 2: MA to APEX: product and pricing</a><a class="visual-link alt" href="stories.html#mw-01"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MW-01</a><a class="visual-link alt" href="stories.html#pgw-01"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story PGW-01</a><a class="visual-link alt" href="stories.html#tms-01"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story TMS-01</a><a class="visual-link alt" href="stories.html#ma-01"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MA-01</a><a class="visual-link alt" href="stories.html#apmhub-01"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story APMHUB-01</a></div>
+<ol type="1">
+<li>The sales user selects Pay by Crypto as a product in MA and enters
+the MDR.</li>
+<li>MA checks that all merchant data required by Zand is present for the
+merchant. The risk rating is not part of this check.</li>
+<li>Risk &amp; Compliance reviews every Pay by Crypto request and sets the merchant risk rating. Zand requires a risk rating for every merchant.</li>
+<li>MA sends the product and its pricing to APEX, as for other
+products.</li>
+<li>The configuration user enables Pay by Crypto for the MID in APM Hub.
+APM Hub takes the merchant data from the MID. The user does not enter or
+change it.</li>
+<li>APM Hub sends the request to MW. MW registers the merchant at Zand according to Zand’s specification, with the merchant data and the risk rating. The Geidea MID is the
+merchant number at Zand.</li>
+<li>Zand activates the merchant, normally in about 1 minute. MW checks
+the status.</li>
+<li>MW enables Pay by Crypto for the MID on PGW.</li>
+<li>MW enables Pay by Crypto on TMS for the POS terminals of the
+merchant.</li>
+</ol>
+<p><strong>Merchant data.</strong> Zand receives only data that Geidea verified during merchant due diligence. Zand requires a defined set of merchant data for registration, and all of it is mandatory. The data includes the legal and
+trading name, MCC, identity document with expiry date, licence issuer,
+registration number, address and risk rating.</p>
+<p><strong>Merchant categories.</strong> Zand has no restricted MCC
+list. Activities that UAE law prohibits are not permitted, and Zand
+applies strict risk standards to high-risk industries.</p>
+<div class="open-pt" role="note">
+Open with Risk &amp; Compliance: whether Geidea restricts this product for certain MCCs, and confirmation of the risk rating values sent to Zand: Very High, High, Medium or Low. Zand accepts the Geidea risk rating; the values are to be confirmed with Zand.
+</div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>If</th>
+<th>Then</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A mandatory field is missing</td>
+<td>MA does not allow the user to select or enable Pay by Crypto, and
+does not send an onboarding request to Zand. MA returns an error that
+lists the missing fields</td>
+</tr>
+<tr class="even">
+<td>Zand rejects the request or the request fails</td>
+<td>The method stays disabled on the MID. APM Hub shows the reason that
+Zand returns</td>
+</tr>
+<tr class="odd">
+<td>Zand has not activated the merchant yet</td>
+<td>APM Hub shows the request as pending. The channels do not show the
+method</td>
+</tr>
+<tr class="even">
+<td>Geidea disables the method on a MID</td>
+<td>PGW and POS stop showing it. Refunds of earlier payments stay
+possible</td>
+</tr>
+</tbody>
+</table>
+<h1 id="payment-flow">4. Payment flow</h1>
+
+<h2 id="successful-payment">4.1 Successful payment</h2>
+<div class="visual-links"><a class="visual-link" href="../flows.html#F03a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 3: Ecommerce purchase on HPP and Pay by Link</a><a class="visual-link" href="../flows.html#F04"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 4: POS purchase</a></div>
+<figure class="fig" id="figure-2">
+<a href="../flows.html#F03a" class="figlink"><img src="../flows/F03a.svg" alt="Flow 3 diagram" loading="lazy"></a>
+<figcaption>
+Figure 2. Successful payment. Zand also sends the result by webhook. If
+the webhook does not arrive, MW asks Zand for the status.
+</figcaption>
+<p class="fignote">
+Diagram redrawn for this draft from the transaction flows. The original
+figure is in the Word document.
+</p>
+</figure>
+<h2 id="what-each-party-sees">4.2 What each party sees</h2>
+<div class="visual-links"><a class="visual-link" href="../flows.html#F03a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 3: Ecommerce purchase on HPP and Pay by Link</a><a class="visual-link" href="../flows.html#F04"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 4: POS purchase</a><a class="visual-link alt" href="stories.html#pgw-02"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story PGW-02</a><a class="visual-link alt" href="stories.html#pos-01"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story POS-01</a></div>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Customer</th>
+<th>Merchant or cashier</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start</td>
+<td>HPP: selects Pay by Crypto. POS: asks to pay by crypto</td>
+<td>POS: selects Pay by Crypto and enters the AED amount</td>
+</tr>
+<tr class="even">
+<td>QR, until minute 3</td>
+<td>Scans the QR with the phone, or taps Open Binance App on a mobile browser. A 3-minute timer shows the time left to scan</td>
+<td>POS: shows the QR and a 3-minute timer</td>
+</tr>
+<tr class="odd">
+<td>Approval</td>
+<td>Sees the crypto amount, the Binance network fee and the total in
+Binance. Confirms with passkey or biometric</td>
+<td>POS: waits for the result</td>
+</tr>
+<tr class="even">
+<td>QR expired, minute 3 to 4</td>
+<td>The QR is hidden or blurred. A message shows that the QR expired and
+that the payment status is being confirmed, with a 1-minute timer</td>
+<td>POS: shows the same message and timer</td>
+</tr>
+<tr class="odd">
+<td>Result</td>
+<td>HPP: sees success. POS: receives the printed receipt in AED</td>
+<td>POS: shows Approved. Ecommerce: the order is paid</td>
+</tr>
+<tr class="even">
+<td>Later</td>
+<td>Sees the completed transaction in Binance</td>
+<td>Sees the transaction in the Merchant Portal</td>
+</tr>
+</tbody>
+</table>
+<p>The HPP gives no option to leave the page or change the payment
+method during the payment window. This prevents a second payment for the
+same order.</p>
+<p><strong>Binance network fee.</strong> Binance charges the payer a
+fixed network fee in addition to the payment amount. Binance sets and
+controls this fee. It is not part of the Geidea or Zand fees, and the
+merchant receives the full price less the MDR.</p>
+<div class="open-pt" role="note">
+In discussion with Zand: the receiver name that the payer sees in
+Binance. It shows Zand Bank today.
+</div>
+<h1 id="exceptions">5. Exceptions</h1>
+<div class="visual-links"><a class="visual-link" href="../flows.html#F03a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 3: Ecommerce purchase on HPP and Pay by Link</a><a class="visual-link" href="../flows.html#F05"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 5: QR expiry, minute 4 failure and cancel at Zand</a><a class="visual-link" href="../flows.html#F06"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 6: Late SUCCESS webhook and automatic refund</a><a class="visual-link" href="../flows.html#F07"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 7: Customer closes the payment page</a><a class="visual-link" href="../flows.html#F08"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 8: Cashier cancels on POS</a><a class="visual-link alt" href="stories.html#mw-02"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MW-02</a><a class="visual-link alt" href="stories.html#mw-03"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MW-03</a><a class="visual-link alt" href="stories.html#pgw-02"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story PGW-02</a><a class="visual-link alt" href="stories.html#pos-01"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story POS-01</a></div>
+<figure class="fig" id="figure-3">
+<a href="../flows.html#F05" class="figlink"><img src="../flows/F05.svg" alt="Flow 5 diagram" loading="lazy"></a>
+<figcaption>
+Figure 3. Outcome rules. Times are counted from QR creation.
+</figcaption>
+<p class="fignote">
+Diagram redrawn for this draft from the transaction flows. The original
+figure is in the Word document.
+</p>
+</figure>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Customer sees</th>
+<th>What Geidea does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Customer does not scan or does not pay</td>
+<td>QR expired at minute 3. Payment not completed at minute 4</td>
+<td>MW marks the order as failed and cancels it at Zand. No funds moved.
+The customer can try again</td>
+</tr>
+<tr class="even">
+<td>QR expires at minute 3 while the payment is in progress</td>
+<td>QR expired. Payment status is being confirmed</td>
+<td>The channel hides or blurs the QR and waits for the final status.
+Geidea does not fail or cancel the order at minute 3</td>
+</tr>
+<tr class="odd">
+<td>Binance rejects the payment or the customer cancels it in
+Binance</td>
+<td>The QR stays active until expiry</td>
+<td>The customer can scan again until expiry. Then the order fails</td>
+</tr>
+<tr class="even">
+<td>Zand rejects the payment in screening or for risk</td>
+<td>Payment not completed</td>
+<td>Zand returns the funds to the payer wallet. MW returns Declined with
+the reason</td>
+</tr>
+<tr class="odd">
+<td>The channel cannot create the QR</td>
+<td>Service not available. Use another method</td>
+<td>No order exists at Zand. No funds moved</td>
+</tr>
+<tr class="even">
+<td>Zand webhook does not arrive</td>
+<td>No effect</td>
+<td>MW asks Zand for the status during the payment window</td>
+</tr>
+<tr class="odd">
+<td>Customer closes the HPP after approval</td>
+<td>Page is closed</td>
+<td>The payment is not lost. PGW gets the final status from MW, updates
+the order and sends the webhook to the merchant</td>
+</tr>
+<tr class="even">
+<td>Cashier cancels on POS before payment</td>
+<td>Payment canceled</td>
+<td>MW cancels the order at Zand. If Binance already debited the payer,
+the cancel fails and POS waits for the final status until minute 4</td>
+</tr>
+<tr class="odd">
+<td>No final answer from Zand at minute 4</td>
+<td>Payment not completed</td>
+<td>MW marks the order as failed and cancels it at Zand. MW acts again
+only if Zand sends a SUCCESS webhook</td>
+</tr>
+</tbody>
+</table>
+<p><strong>SUCCESS webhook from Zand.</strong> MW checks the order
+status at Geidea:</p>
+<ul>
+<li>If the order is pending, MW updates it with the Zand status.</li>
+<li>If the order already failed, MW refunds the payment through Zand.
+The customer receives the funds back. The order stays failed.</li>
+</ul>
+<p>If a payment is not covered by these rules, FinOps finds it in the
+daily reconciliation. Operations then refunds it manually in the Zand
+portal.</p>
+<div class="open-pt" role="note">
+To be confirmed with Zand: Geidea access to refunds in the Zand portal.
+</div>
+<h1 id="refunds">6. Refunds</h1>
+<div class="visual-links"><a class="visual-link" href="../flows.html#F09"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 9: Ecommerce refund from Merchant Portal</a><a class="visual-link" href="../flows.html#F10"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 10: Ecommerce refund from the PGW refund API</a><a class="visual-link" href="../flows.html#F11"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 11: POS refund from the terminal</a><a class="visual-link" href="../flows.html#F12"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 12: POS refund from Merchant Portal</a><a class="visual-link" href="../flows.html#F15"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 15: Merchant Portal and APEX</a><a class="visual-link alt" href="stories.html#mw-03"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MW-03</a><a class="visual-link alt" href="stories.html#pgw-03"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story PGW-03</a><a class="visual-link alt" href="stories.html#mp-01"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MP-01</a></div>
+<p>All refunds are for the full AED amount of the original payment. The
+funds return to the payer wallet. A merchant can start a refund in these
+ways:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Original payment</th>
+<th>Where the refund starts</th>
+<th>Route to Zand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ecommerce</td>
+<td>Merchant Portal</td>
+<td>Merchant Portal to PGW refund API, PGW to MW, MW to Zand</td>
+</tr>
+<tr class="even">
+<td>Ecommerce</td>
+<td>Merchant system, through the PGW refund API</td>
+<td>PGW to MW, MW to Zand</td>
+</tr>
+<tr class="odd">
+<td>POS</td>
+<td>Merchant Portal</td>
+<td>Merchant Portal to MW, MW to Zand</td>
+</tr>
+<tr class="even">
+<td>POS</td>
+<td>POS terminal</td>
+<td>POS to MW, MW to Zand</td>
+</tr>
+</tbody>
+</table>
+<h2 id="refund-ecommerce">6.1 Ecommerce payment</h2>
+<div class="visual-links"><a class="visual-link" href="../flows.html#F09"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 9: Ecommerce refund from Merchant Portal</a><a class="visual-link" href="../flows.html#F10"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 10: Ecommerce refund from the PGW refund API</a><a class="visual-link alt" href="stories.html#pgw-03"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story PGW-03</a></div>
+<figure class="fig" id="figure-4">
+<a href="../flows.html#F09" class="figlink"><img src="../flows/F09.svg" alt="Flow 9 diagram" loading="lazy"></a><a href="../flows.html#F10" class="figlink"><img src="../flows/F10.svg" alt="Flow 10 diagram" loading="lazy"></a>
+<figcaption>
+Figure 4. Refund of an ecommerce payment. The Merchant Portal and the
+merchant system use the same PGW refund API.
+</figcaption>
+<p class="fignote">
+Diagram redrawn for this draft from the transaction flows. The original
+figure is in the Word document.
+</p>
+</figure>
+<h2 id="refund-pos">6.2 POS payment</h2>
+<div class="visual-links"><a class="visual-link" href="../flows.html#F11"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 11: POS refund from the terminal</a><a class="visual-link" href="../flows.html#F12"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 12: POS refund from Merchant Portal</a><a class="visual-link alt" href="stories.html#pos-02"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story POS-02</a></div>
+<figure class="fig" id="figure-5">
+<a href="../flows.html#F11" class="figlink"><img src="../flows/F11.svg" alt="Flow 11 diagram" loading="lazy"></a><a href="../flows.html#F12" class="figlink"><img src="../flows/F12.svg" alt="Flow 12 diagram" loading="lazy"></a>
+<figcaption>
+Figure 5. Refund of a POS payment, from the Merchant Portal or the POS
+terminal.
+</figcaption>
+<p class="fignote">
+Diagram redrawn for this draft from the transaction flows. The original
+figure is in the Word document.
+</p>
+</figure>
+<h2 id="refund-rules">6.3 Refund rules</h2>
+<div class="visual-links"><a class="visual-link" href="../flows.html#F09"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 9: Ecommerce refund from Merchant Portal</a><a class="visual-link" href="../flows.html#F10"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 10: Ecommerce refund from the PGW refund API</a><a class="visual-link" href="../flows.html#F11"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 11: POS refund from the terminal</a><a class="visual-link" href="../flows.html#F12"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 12: POS refund from Merchant Portal</a><a class="visual-link" href="../flows.html#F13"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 13: Failed refund</a><a class="visual-link alt" href="stories.html#mw-03"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MW-03</a><a class="visual-link alt" href="stories.html#mw-04"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MW-04</a><a class="visual-link alt" href="stories.html#pgw-03"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story PGW-03</a><a class="visual-link alt" href="stories.html#pos-02"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story POS-02</a><a class="visual-link alt" href="stories.html#apex-01"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story APEX-01</a><a class="visual-link alt" href="stories.html#mp-01"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MP-01</a></div>
+<ol type="1">
+<li>MW accepts the refund request and returns a refund pending response
+to the channel. The channel does not wait for the final result from
+Zand.</li>
+<li>MW sends the refund to Zand and checks the status at Zand until it
+receives the final result. Zand normally completes a refund in 20 to 30
+seconds.</li>
+<li>MW sends the final result to APEX, for a successful refund and for a
+failed refund. The Merchant Portal then shows the updated status from
+APEX.</li>
+<li>MW also sends the final result to the channel that requested the
+refund: PGW or the POS terminal.</li>
+<li>If the refund fails, the payment stays paid and the payout does not
+change. The merchant can request the refund again.</li>
+<li>If the merchant is already paid, APEX recovers the refund from the
+merchant as for other payment methods.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Where the refund starts</th>
+<th>What the merchant sees first</th>
+<th>How the merchant gets the final result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Merchant Portal</td>
+<td>A message: “Refund initiated. Please check updated status after 2
+minutes.”</td>
+<td>The Merchant Portal shows the updated status from APEX</td>
+</tr>
+<tr class="even">
+<td>PGW refund API</td>
+<td>A response that the refund request is received and that the update
+follows by webhook</td>
+<td>PGW sends a webhook to the merchant when it receives the final
+result from MW. The merchant can also request the status</td>
+</tr>
+<tr class="odd">
+<td>POS terminal</td>
+<td>A message that the refund is initiated</td>
+<td>MW makes sure that the terminal receives the final result. The
+terminal shows it. The Merchant Portal also shows it</td>
+</tr>
+</tbody>
+</table>
+<div class="open-pt" role="note">
+In discussion with Zand: final refund API specification, and the maximum
+period for a refund after payment (part of the commercial agreement).
+</div>
+<h1 id="disputes">7. Disputes</h1>
+
+<p>Crypto payments have no scheme chargeback. The payer cannot reverse
+the payment. Zand makes the acquirer responsible for disputes and can
+supply evidence.</p>
+<p>Geidea Operations and Risk &amp; Compliance review each dispute case
+by case. Zand provides evidence for the disputed transaction on request,
+for example the blockchain transaction hash and the screening
+result.</p>
+<h1 id="settlement">8. Settlement and reconciliation</h1>
+<div class="visual-links"><a class="visual-link" href="../flows.html#F16a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 16: Settlement, T+2 payout, reconciliation and movement of funds</a></div>
+<h2 id="settlement-zand">8.1 Settlement from Zand to Geidea</h2>
+<div class="visual-links"><a class="visual-link" href="../flows.html#F14"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 14: MW to APEX: payments, refund results and settlement file</a><a class="visual-link" href="../flows.html#F16a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 16: Settlement, T+2 payout, reconciliation and movement of funds</a><a class="visual-link alt" href="stories.html#mw-05"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MW-05</a></div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Daily cut-off</td>
+<td>Midnight UAE time, for POS and ecommerce</td>
+</tr>
+<tr class="even">
+<td>Funds</td>
+<td>T+1 at 16:00 UAE time, where T is the payment day. AED, net of Zand
+fees and refunds</td>
+</tr>
+<tr class="odd">
+<td>Account</td>
+<td>Geidea settlement account at Zand</td>
+</tr>
+<tr class="even">
+<td>Settlement file</td>
+<td>T+1 at 16:00 UAE time. It shows fees, AED amounts, original amounts
+and currencies, and refunds</td>
+</tr>
+</tbody>
+</table>
+<p>MW gets the settlement file from Zand through the Zand API. MW
+converts the file to the APEX format and sends it to APEX on SFTP.</p>
+<div class="open-pt" role="note">
+In discussion with Zand: settlement file layout and sample.
+</div>
+<h2 id="payout">8.2 Payout from Geidea to the merchant</h2>
+<div class="visual-links"><a class="visual-link" href="../flows.html#F16a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 16: Settlement, T+2 payout, reconciliation and movement of funds</a><a class="visual-link alt" href="stories.html#apex-02"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story APEX-02</a></div>
+<p>Geidea pays Pay by Crypto transactions on T+2, because the Zand funds
+arrive after the morning payout run on T+1. The merchant receives one
+payout on day D. It contains the card payments of D-1 and the Pay by
+Crypto payments of D-2. If the merchant has a slower payout schedule,
+the crypto payments follow that schedule.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Day</th>
+<th>Pay by Crypto</th>
+<th>Card payments</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Monday</td>
+<td>Customer pays by crypto</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>Tuesday</td>
+<td>16:00: Zand credits Geidea and issues the file. MW sends the file to
+APEX</td>
+<td>Customer pays by card</td>
+</tr>
+<tr class="odd">
+<td>Wednesday (D)</td>
+<td>Morning run: APEX matches and prices the Monday crypto payments</td>
+<td>Morning run: APEX prices the Tuesday card payments</td>
+</tr>
+<tr class="even">
+<td>Wednesday (D)</td>
+<td>One payout: Monday crypto payments and Tuesday card payments</td>
+<td>Same payout</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reconciliation">8.3 Reconciliation</h2>
+<div class="visual-links"><a class="visual-link" href="../flows.html#F06"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 6: Late SUCCESS webhook and automatic refund</a><a class="visual-link" href="../flows.html#F16a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 16: Settlement, T+2 payout, reconciliation and movement of funds</a><a class="visual-link alt" href="stories.html#mw-03"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MW-03</a><a class="visual-link alt" href="stories.html#mw-04"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story MW-04</a><a class="visual-link alt" href="stories.html#apex-02"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Story APEX-02</a></div>
+<p>FinOps reconciles three sources for each settlement day:</p>
+<ol type="1">
+<li>Pay by Crypto transactions in APEX, as sent by MW.</li>
+<li>The Zand settlement file.</li>
+<li>The funds received in the Geidea settlement account at Zand.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Difference</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>In APEX, not in the Zand file</td>
+<td>APEX does not pay the transaction. Operations asks Zand</td>
+</tr>
+<tr class="even">
+<td>In the Zand file, not in APEX, with a refund</td>
+<td>Payment confirmed after the order failed, and refunded by MW. No
+payout to the merchant</td>
+</tr>
+<tr class="odd">
+<td>In the Zand file, not in APEX, without a refund</td>
+<td>Operations refunds the customer in the Zand portal. No payout to the
+merchant</td>
+</tr>
+<tr class="even">
+<td>File total is different from the funds received</td>
+<td>FinOps raises it with Zand</td>
+</tr>
+</tbody>
+</table>
+<h2 id="movement-of-funds">8.4 Movement of funds</h2>
+<div class="visual-links"><a class="visual-link" href="../flows.html#F16a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Flow 16: Settlement, T+2 payout, reconciliation and movement of funds</a></div>
+<p>Finance moves the funds from the Geidea account at Zand to the Geidea
+settlement bank account, from which merchants are paid.</p>
+<h1 id="risk">9. Risk and compliance</h1>
+
+<p><strong>Risk rating.</strong> Geidea sends its own merchant risk
+rating to Zand during onboarding.</p>
+<p><strong>Payer screening.</strong> Zand screens the wallet and the
+name of the payer for each payment.</p>
+<p><strong>Amount.</strong> The minimum is AED 20. Zand sets no maximum,
+but can reject an unusually large payment after a risk assessment.</p>
+<p><strong>Refunds.</strong> Funds return only to the payer wallet.</p>
+
+<h1 id="figures">Figures</h1>
+<p>The figures of v1.4 are shown with the section they belong to:</p>
+<ul><li><a href="#figure-1">Figure 1</a></li><li><a href="#figure-2">Figure 2</a></li><li><a href="#figure-3">Figure 3</a></li><li><a href="#figure-4">Figure 4</a></li><li><a href="#figure-5">Figure 5</a></li></ul>
+</article>
+</main>
+</div>
+<footer class="lab-footer">PGW Feature Lab · Pay by Crypto · Draft 18-Dec-2026 · Illustrative values only</footer>
+
+<script src="../../assets/search.js" defer></script>
+</body>
+</html>

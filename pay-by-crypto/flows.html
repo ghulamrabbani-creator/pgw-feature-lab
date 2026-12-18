@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay by Crypto flows · PGW Feature Lab</title>
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.tag.grey, .lab-footer { color: #475569; }
+img, svg { max-width: 100%; }
+
+.fl-grid { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 24px; align-items: start; }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: 0 1px 2px rgba(15,23,42,.04); min-width: 0; }
+.fgroup { margin: 0 0 14px; border: 0; padding: 0; }
+.fgroup legend { font-family: var(--mono); font-size: 12px; color: #475569; margin-bottom: 6px; padding: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { white-space: normal; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-2); background: #fff; color: var(--ink); font: 500 13px var(--sans); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.flist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.flist button { width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left; border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 8px 10px; cursor: pointer; font: 14px/1.4 var(--sans); color: var(--ink); }
+.flist button:hover { border-color: #BFDBFE; background: var(--accent-bg); }
+.flist button[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-bg); }
+.flist .no { font-family: var(--mono); color: var(--accent); margin-right: 6px; }
+.flist .m { display: block; font-size: 12px; color: #475569; }
+.count { font-size: 13px; color: #475569; margin: 4px 0 0; }
+.viewer h2 { font-family: var(--head); font-size: 24px; color: var(--ink); margin: 0 0 6px; }
+.viewer .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.oc { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 12px 0; }
+.oc div { border-radius: 10px; padding: 8px 12px; font-size: 14px; }
+.oc .ok { background: var(--money-bg); color: #065F46; }
+.oc .no { background: var(--s-rejected-bg); color: #9F1239; }
+.ptabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 8px; }
+.ctrl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.btn { min-height: 36px; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--border-2); background: #fff; color: var(--ink); font: 500 14px var(--sans); cursor: pointer; }
+.btn.pri { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.pos { font-family: var(--mono); font-size: 13px; color: #475569; }
+.svgbox { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; margin: 8px 0; }
+.svgbox svg.seq { display: block; width: 100%; min-width: 760px; height: auto; max-width: none; }
+.svgbox svg .st { transition: opacity .2s; }
+.svgbox svg .st.dim { opacity: .12; }
+.svgbox svg .st.cur rect, .svgbox svg .st.cur line { filter: drop-shadow(0 0 3px rgba(29,78,216,.55)); }
+.steps { list-style: none; padding: 0; margin: 10px 0 0; font-size: 15px; }
+.steps li { padding: 6px 10px; border-radius: 8px; cursor: pointer; display: flex; gap: 8px; }
+.steps li .n { font-family: var(--mono); color: var(--accent); min-width: 22px; }
+.steps li.cur { background: var(--accent-bg); outline: 1px solid #BFDBFE; }
+.steps li.alt { font-weight: 600; color: var(--warn-fg); cursor: default; }
+.steps li.note { color: #065F46; font-style: italic; cursor: default; }
+.steps li.future { color: #475569; }
+.rel { font-size: 14px; margin-top: 14px; }
+.rel a { margin-right: 10px; }
+.mx { overflow-x: auto; position: relative; }
+.mx table { border-collapse: collapse; font-size: 13px; min-width: 760px; width: 100%; }
+.mx th, .mx td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: center; }
+.mx th:first-child, .mx td:first-child { text-align: left; }
+.mx .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 1100px) { .fl-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .oc { grid-template-columns: minmax(0,1fr); } .viewer h2 { font-size: 20px; } }
+
+</style>
+</head>
+<body>
+<header class="lab-header"><div class="inner">
+<a class="lab-brand" href="../"><span>pgw/</span>Feature Lab</a>
+<nav class="lab-crumbs"><a href="./">Pay by Crypto</a> / Flows</nav>
+</div></header>
+<main class="wrap">
+<p class="eyebrow">pay by crypto</p>
+<h1 class="page">Transaction flows</h1>
+<p class="lead">Sixteen flows, from merchant onboarding to settlement. Filter by channel, use case or system, then walk through a flow one step at a time. Success and failure paths are in each diagram.</p>
+<div class="fl-grid">
+<div class="panel" aria-label="Filters and flow list">
+<fieldset class="fgroup"><legend>channel</legend><div class="chips" id="f-channel"></div></fieldset>
+<fieldset class="fgroup"><legend>use case</legend><div class="chips" id="f-usecase"></div></fieldset>
+<fieldset class="fgroup"><legend>system</legend><div class="chips" id="f-system"></div></fieldset>
+<p class="count" id="fcount" aria-live="polite"></p>
+<ul class="flist" id="flist"></ul>
+</div>
+<section class="panel viewer" id="viewer" aria-label="Selected flow"></section>
+</div>
+<h2 class="section-title" id="system-map">System map</h2>
+<div class="panel"><div class="svgbox" tabindex="0" aria-label="System map, scrolls sideways on small screens"><img src="flows/00-system-map.svg" alt="System map: MA, APM Hub, PGW, POS terminal app, TMS and Merchant Portal connect to MW and APEX. MW holds the only connection to Zand BPG. Binance pays Zand." style="display:block;width:100%;min-width:760px;max-width:none"></div></div>
+<h2 class="section-title" id="matrix">Flows against systems</h2>
+<div class="panel mx" tabindex="0" aria-label="Matrix of flows and systems"><table><thead><tr><th scope=col>Flow</th><th scope=col>MA</th><th scope=col>APM Hub</th><th scope=col>MW</th><th scope=col>PGW</th><th scope=col>POS</th><th scope=col>TMS</th><th scope=col>APEX</th><th scope=col>Merchant Portal</th><th scope=col>Zand</th><th scope=col>Binance</th></tr></thead><tbody><tr><td><a href="#F01a">1. Merchant onboarding</a></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td></tr><tr><td><a href="#F02">2. MA to APEX: product and pricing</a></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td></tr><tr><td><a href="#F03a">3. Ecommerce purchase on HPP and Pay by Link</a></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td></tr><tr><td><a href="#F04">4. POS purchase</a></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td></tr><tr><td><a href="#F05">5. QR expiry, minute 4 failure and cancel at Zand</a></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td></tr><tr><td><a href="#F06">6. Late SUCCESS webhook and automatic refund</a></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td></tr><tr><td><a href="#F07">7. Customer closes the payment page</a></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td></tr><tr><td><a href="#F08">8. Cashier cancels on POS</a></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td></tr><tr><td><a href="#F09">9. Ecommerce refund from Merchant Portal</a></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td></tr><tr><td><a href="#F10">10. Ecommerce refund from the PGW refund API</a></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td></tr><tr><td><a href="#F11">11. POS refund from the terminal</a></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td></tr><tr><td><a href="#F12">12. POS refund from Merchant Portal</a></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td></tr><tr><td><a href="#F13">13. Failed refund</a></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td></tr><tr><td><a href="#F14">14. MW to APEX: payments, refund results and settlement file</a></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td></tr><tr><td><a href="#F15">15. Merchant Portal and APEX</a></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td></tr><tr><td><a href="#F16a">16. Settlement, T+2 payout, reconciliation and movement of funds</a></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td><td><span class=dot></span><span class=sr>yes</span></td><td><span class=sr>no</span></td></tr></tbody></table></div>
+</main>
+<footer class="lab-footer">PGW Feature Lab · Pay by Crypto · Draft 18-Dec-2026 · Illustrative values only</footer>
+<script src="pbc-data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = window.PBC_FLOWS, SYS = window.PBC_SYS;
+  var S = { channel: 'All', usecase: 'All', system: 'All', flow: null, part: 0, step: -1 };
+  function $(id) { return document.getElementById(id); }
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  var groups = {
+    channel: ['All', 'Ecommerce', 'POS', 'Back office'],
+    usecase: ['All'].concat(uniq(F.map(function (f) { return f.usecase; }))),
+    system: ['All'].concat(Object.keys(SYS))
+  };
+  function label(g, v) { return g === 'system' && v !== 'All' ? SYS[v] : v; }
+  function chips(g) {
+    var el = $('f-' + g); el.innerHTML = '';
+    groups[g].forEach(function (v) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+      b.textContent = label(g, v); b.setAttribute('aria-pressed', S[g] === v ? 'true' : 'false');
+      b.addEventListener('click', function () { S[g] = v; chips(g); list(); });
+      el.appendChild(b);
+    });
+  }
+  function match(f) {
+    if (S.channel !== 'All' && f.channels.indexOf(S.channel) < 0) return false;
+    if (S.usecase !== 'All' && f.usecase !== S.usecase) return false;
+    if (S.system !== 'All' && f.systems.indexOf(S.system) < 0) return false;
+    return true;
+  }
+  function list() {
+    var ul = $('flist'); ul.innerHTML = '';
+    var shown = F.filter(match);
+    $('fcount').textContent = shown.length + ' of ' + F.length + ' flows';
+    shown.forEach(function (f) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<span class="no">' + f.no + '</span>' + esc(f.title) + '<span class="m">' + esc(f.channel) + ' · ' + esc(f.usecase) + '</span>';
+      if (S.flow && S.flow.id === f.id) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', function () { select(f, 0); if (window.innerWidth < 1100) { var t = $('flow-title'); if (t) { t.focus(); } } });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    if (!shown.length) ul.innerHTML = '<li class="count">No flow matches these filters.</li>';
+  }
+  function select(f, pi) {
+    S.flow = f; S.part = pi; S.step = -1;
+    S.hash = f.parts[pi].id;
+    try { history.replaceState(null, '', '#' + S.hash); } catch (e) { /* file:// pages may refuse; the view still works */ }
+    render(); list();
+  }
+  function render() {
+    var f = S.flow, p = f.parts[S.part], v = $('viewer');
+    var h = '<h2 id="flow-title" tabindex="-1">Flow ' + f.no + '. ' + esc(f.title) + '</h2>';
+    h += '<div class="tags"><span class="tag">' + esc(f.channel) + '</span><span class="tag grey">' + esc(f.usecase) + '</span>';
+    f.systems.forEach(function (s) { h += '<span class="tag grey">' + esc(SYS[s]) + '</span>'; });
+    h += '</div><p>' + esc(f.summary) + '</p>';
+    h += '<div class="oc"><div class="ok"><b>Success:</b> ' + esc(f.ok) + '</div><div class="no"><b>Failure:</b> ' + esc(f.fail) + '</div></div>';
+    if (f.parts.length > 1) {
+      h += '<div class="ptabs" role="group" aria-label="Diagram parts">';
+      f.parts.forEach(function (q, i) { h += '<button type="button" class="chip" data-part="' + i + '" aria-pressed="' + (i === S.part) + '">' + esc(q.id + ' ' + q.title.split(': ').slice(-1)[0]) + '</button>'; });
+      h += '</div>';
+    }
+    h += '<div class="ctrl"><button type="button" class="btn" id="prev">Previous</button><button type="button" class="btn pri" id="next">Next step</button><button type="button" class="btn" id="all">Show all</button><span class="pos" id="pos" aria-live="polite"></span></div>';
+    h += '<div class="svgbox" tabindex="0" aria-label="Sequence diagram ' + esc(p.id) + ', scrolls sideways on small screens">' + p.svg + '</div>';
+    h += '<ol class="steps" id="steps">';
+    p.steps.forEach(function (s) {
+      if (s.k === 'a') h += '<li class="alt" data-i="' + s.i + '">' + esc(s.t) + '</li>';
+      else if (s.k === 'n') h += '<li class="note" data-i="' + s.i + '">Note: ' + esc(s.t) + '</li>';
+      else h += '<li data-i="' + s.i + '" tabindex="0"><span class="n">' + s.n + '</span><span>' + esc(s.t) + '</span></li>';
+    });
+    h += '</ol><p class="rel"><b>Stories:</b> ';
+    h += p.stories.map(function (id) { return '<a href="docs/stories.html#' + id.toLowerCase() + '">' + id + '</a>'; }).join(' ') || 'None';
+    h += '<br><b>Product document v1.4:</b> ';
+    h += f.refs.map(function (r) { return '<a href="docs/product.html#' + r[0] + '">section ' + r[1] + ' ' + esc(r[2]) + '</a>'; }).join('');
+    h += '</p>';
+    v.innerHTML = h;
+    Array.prototype.forEach.call(v.querySelectorAll('[data-part]'), function (b) {
+      b.addEventListener('click', function () { select(S.flow, +b.getAttribute('data-part')); });
+    });
+    $('prev').addEventListener('click', function () { move(-1); });
+    $('next').addEventListener('click', function () { move(1); });
+    $('all').addEventListener('click', function () { S.step = -1; paint(); });
+    Array.prototype.forEach.call(v.querySelectorAll('#steps li[tabindex]'), function (li) {
+      function go() { S.step = +li.getAttribute('data-i'); paint(); }
+      li.addEventListener('click', go);
+      li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+    paint();
+  }
+  function idxs() { return S.flow.parts[S.part].steps.filter(function (s) { return s.k === 'step'; }).map(function (s) { return s.i; }); }
+  function move(d) {
+    var all = idxs(), k = all.indexOf(S.step);
+    if (S.step < 0 || k < 0) k = d > 0 ? 0 : all.length - 1;
+    else k = Math.max(0, Math.min(all.length - 1, k + d));
+    S.step = all[k];
+    paint();
+  }
+  function paint() {
+    var p = S.flow.parts[S.part], v = $('viewer'), cur = S.step;
+    Array.prototype.forEach.call(v.querySelectorAll('svg .st'), function (g) {
+      var i = +g.getAttribute('data-i');
+      g.classList.toggle('dim', cur >= 0 && i > cur);
+      g.classList.toggle('cur', cur >= 0 && i === cur);
+    });
+    Array.prototype.forEach.call(v.querySelectorAll('#steps li'), function (li) {
+      var i = +li.getAttribute('data-i');
+      li.classList.toggle('cur', cur >= 0 && i === cur);
+      li.classList.toggle('future', cur >= 0 && i > cur);
+    });
+    var all = idxs();
+    $('prev').disabled = cur >= 0 && cur <= all[0];
+    $('next').disabled = cur === all[all.length - 1];
+    $('pos').textContent = cur < 0 ? 'All steps shown' : 'Step ' + (all.indexOf(cur) + 1) + ' of ' + all.length;
+  }
+  ['channel', 'usecase', 'system'].forEach(chips);
+  var hash = location.hash.replace('#', ''), start = F[0], pi = 0;
+  F.forEach(function (f) { f.parts.forEach(function (p, i) { if (p.id === hash || f.id === hash) { start = f; pi = i; } }); });
+  var other = hash && !F.some(function (f) { return f.id === hash || f.parts.some(function (p) { return p.id === hash; }); }) && $(hash);
+  list(); select(start, pi);
+  if (other) { try { history.replaceState(null, '', '#' + hash); } catch (e) { /* ignore */ } other.scrollIntoView(); }
+  window.addEventListener('hashchange', function () {
+    var h = location.hash.replace('#', '');
+    if (!h || h === S.hash || !/^F\d/.test(h)) return;
+    F.forEach(function (f) { f.parts.forEach(function (p, i) { if (p.id === h || f.id === h) { select(f, i); } }); });
+    var t = document.getElementById('flow-title'); if (t) { t.focus(); }
+  });
+})();
+</script>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
