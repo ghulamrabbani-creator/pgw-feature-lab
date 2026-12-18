@@ -33,11 +33,11 @@ img, svg { max-width: 100%; }
 <li class="l2"><a href="#introduction">1. Introduction</a></li><li class="l2"><a href="#scope">1.1 Scope</a></li><li class="l2"><a href="#terms">1.2 Terms</a></li><li class="l2"><a href="#solution-overview">2. Solution overview</a></li><li class="l2"><a href="#how-it-works">2.1 How it works</a></li><li class="l2"><a href="#systems">2.2 Systems and their roles</a></li><li class="l2"><a href="#design-principles">2.3 Design principles</a></li><li class="l2"><a href="#onboarding">3. Merchant onboarding</a></li><li class="l2"><a href="#payment-flow">4. Payment flow</a></li><li class="l2"><a href="#successful-payment">4.1 Successful payment</a></li><li class="l2"><a href="#what-each-party-sees">4.2 What each party sees</a></li><li class="l2"><a href="#exceptions">5. Exceptions</a></li><li class="l2"><a href="#refunds">6. Refunds</a></li><li class="l2"><a href="#refund-ecommerce">6.1 Ecommerce payment</a></li><li class="l2"><a href="#refund-pos">6.2 POS payment</a></li><li class="l2"><a href="#refund-rules">6.3 Refund rules</a></li><li class="l2"><a href="#disputes">7. Disputes</a></li><li class="l2"><a href="#settlement">8. Settlement and reconciliation</a></li><li class="l2"><a href="#settlement-zand">8.1 Settlement from Zand to Geidea</a></li><li class="l2"><a href="#payout">8.2 Payout from Geidea to the merchant</a></li><li class="l2"><a href="#reconciliation">8.3 Reconciliation</a></li><li class="l2"><a href="#movement-of-funds">8.4 Movement of funds</a></li><li class="l2"><a href="#risk">9. Risk and compliance</a></li><li class="l1"><a href="#figures">Figures</a></li>
 </ol></aside>
 <main>
-<div class="doc-meta"><span class="tag">v1.3 · 16-Dec-2026</span><span class="tag grey">Wording as in v1.3; team and bank names masked</span><span class="tag warn">For review</span></div>
+<div class="doc-meta"><span class="tag">v1.4 · 18-Dec-2026</span><span class="tag grey">Wording as in v1.4; team and bank names masked</span><span class="tag warn">For review</span></div>
 <article class="doc">
 <h1 id="top">Pay by Crypto</h1>
 <p>Product document and high-level solution design</p>
-<p>Prepared by Product team · 16-Dec-2026 · v1.3, for review</p>
+<p>Prepared by Product team · 18-Dec-2026 · v1.4, for review</p>
 <h1 id="introduction">1. Introduction</h1>
 
 <p>Pay by Crypto lets a customer pay a Geidea merchant from a Binance
@@ -271,9 +271,7 @@ complete.</p>
 payment window of 4 minutes. If there is no success at the end, MW marks
 the order as failed and cancels it at Zand. If Zand confirms the payment
 later, MW refunds the customer.</p>
-<p><strong>No scan after QR expiry.</strong> At minute 3 the channel
-hides or blurs the QR. The customer sees that the QR expired and that
-Geidea is confirming the payment status.</p>
+<p><strong>No scan after QR expiry.</strong> The channel shows a 3-minute timer while the QR can be scanned. At minute 3 the channel hides or blurs the QR. The customer sees that the QR expired and a 1-minute timer while Geidea confirms the payment status.</p>
 <p><strong>Refund in two steps.</strong> The merchant first receives a
 confirmation that the refund is initiated. The final result, successful
 or failed, follows after Zand processes the refund.</p>
@@ -292,15 +290,13 @@ APEX. The Merchant Portal shows them from APEX.</p>
 the MDR.</li>
 <li>MA checks that all merchant data required by Zand is present for the
 merchant. The risk rating is not part of this check.</li>
-<li>Risk &amp; Compliance reviews the request and sets the merchant risk
-rating, as today.</li>
+<li>Risk &amp; Compliance reviews every Pay by Crypto request and sets the merchant risk rating. Zand requires a risk rating for every merchant.</li>
 <li>MA sends the product and its pricing to APEX, as for other
 products.</li>
 <li>The configuration user enables Pay by Crypto for the MID in APM Hub.
 APM Hub takes the merchant data from the MID. The user does not enter or
 change it.</li>
-<li>APM Hub sends the request to MW. MW calls the Zand onboarding API
-with the merchant data and the risk rating. The Geidea MID is the
+<li>APM Hub sends the request to MW. MW registers the merchant at Zand according to Zand’s specification, with the merchant data and the risk rating. The Geidea MID is the
 merchant number at Zand.</li>
 <li>Zand activates the merchant, normally in about 1 minute. MW checks
 the status.</li>
@@ -308,20 +304,14 @@ the status.</li>
 <li>MW enables Pay by Crypto on TMS for the POS terminals of the
 merchant.</li>
 </ol>
-<p><strong>Merchant data.</strong> Zand receives only data that Geidea
-verified during merchant due diligence. The data includes the legal and
+<p><strong>Merchant data.</strong> Zand receives only data that Geidea verified during merchant due diligence. Zand requires a defined set of merchant data for registration, and all of it is mandatory. The data includes the legal and
 trading name, MCC, identity document with expiry date, licence issuer,
 registration number, address and risk rating.</p>
-<div class="open-pt" role="note">
-In discussion with Zand: the final list of mandatory fields and the
-accepted values.
-</div>
 <p><strong>Merchant categories.</strong> Zand has no restricted MCC
 list. Activities that UAE law prohibits are not permitted, and Zand
 applies strict risk standards to high-risk industries.</p>
 <div class="open-pt" role="note">
-Open with Risk &amp; Compliance: whether Geidea restricts this product
-for certain MCCs.
+Open with Risk &amp; Compliance: whether Geidea restricts this product for certain MCCs, and confirmation of the risk rating values sent to Zand: Very High, High, Medium or Low. Zand accepts the Geidea risk rating; the values are to be confirmed with Zand.
 </div>
 <table>
 <colgroup>
@@ -396,9 +386,8 @@ figure is in the Word document.
 </tr>
 <tr class="even">
 <td>QR, until minute 3</td>
-<td>Scans the QR with the phone. On a mobile browser, taps Open Binance
-App</td>
-<td>POS: shows the QR and a timer</td>
+<td>Scans the QR with the phone, or taps Open Binance App on a mobile browser. A 3-minute timer shows the time left to scan</td>
+<td>POS: shows the QR and a 3-minute timer</td>
 </tr>
 <tr class="odd">
 <td>Approval</td>
@@ -409,8 +398,8 @@ Binance. Confirms with passkey or biometric</td>
 <tr class="even">
 <td>QR expired, minute 3 to 4</td>
 <td>The QR is hidden or blurred. A message shows that the QR expired and
-that the payment status is being confirmed</td>
-<td>POS: shows the same message</td>
+that the payment status is being confirmed, with a 1-minute timer</td>
+<td>POS: shows the same message and timer</td>
 </tr>
 <tr class="odd">
 <td>Result</td>
@@ -802,12 +791,12 @@ but can reject an unusually large payment after a risk assessment.</p>
 <p><strong>Refunds.</strong> Funds return only to the payer wallet.</p>
 
 <h1 id="figures">Figures</h1>
-<p>The figures of v1.3 are shown with the section they belong to:</p>
+<p>The figures of v1.4 are shown with the section they belong to:</p>
 <ul><li><a href="#figure-1">Figure 1</a></li><li><a href="#figure-2">Figure 2</a></li><li><a href="#figure-3">Figure 3</a></li><li><a href="#figure-4">Figure 4</a></li><li><a href="#figure-5">Figure 5</a></li></ul>
 </article>
 </main>
 </div>
-<footer class="lab-footer">PGW Feature Lab · Pay by Crypto · Draft 17-Dec-2026 · Illustrative values only</footer>
+<footer class="lab-footer">PGW Feature Lab · Pay by Crypto · Draft 18-Dec-2026 · Illustrative values only</footer>
 
 <script src="../../assets/search.js" defer></script>
 </body>
