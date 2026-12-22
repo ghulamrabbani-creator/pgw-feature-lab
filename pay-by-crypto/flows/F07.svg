@@ -1,25 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 706" width="1010" height="706" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t_F07">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 688" width="1010" height="688" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t_F07">
 <title id="t_F07">Customer closes the payment page</title>
 <defs><marker id="ah_F07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E293B"/></marker><marker id="ahr_F07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect width="1010" height="706" fill="#FFFFFF"/>
+<rect width="1010" height="688" fill="#FFFFFF"/>
 <text x="30" y="30" font-size="17" font-weight="700" fill="#0F172A">F07  Customer closes the payment page</text>
-<text x="30" y="50" font-size="12" fill="#475569">Pay by Crypto, draft based on Product Document v1.4. Dashed boxes are outside Geidea.</text>
-<line x1="125.0" y1="132" x2="125.0" y2="692" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="30" y="50" font-size="12" fill="#475569">Pay by Crypto, draft based on Product Document v1.6. Dashed boxes are outside Geidea.</text>
+<line x1="125.0" y1="132" x2="125.0" y2="674" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="38.0" y="86" width="174" height="46" rx="10" fill="#F4F6F9" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="125.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Customer</text>
 <text x="125.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">Payer</text>
-<line x1="315.0" y1="132" x2="315.0" y2="692" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="315.0" y1="132" x2="315.0" y2="674" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="228.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
 <text x="315.0" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">PGW (HPP, Pay by Link)</text>
-<line x1="505.0" y1="132" x2="505.0" y2="692" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="505.0" y1="132" x2="505.0" y2="674" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="418.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
 <text x="505.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">MW</text>
 <text x="505.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">VAS Payments Middleware</text>
-<line x1="695.0" y1="132" x2="695.0" y2="692" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="695.0" y1="132" x2="695.0" y2="674" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="608.0" y="86" width="174" height="46" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
 <text x="695.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Zand BPG</text>
 <text x="695.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">External</text>
-<line x1="885.0" y1="132" x2="885.0" y2="692" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="885.0" y1="132" x2="885.0" y2="674" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="798.0" y="86" width="174" height="46" rx="10" fill="#F4F6F9" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="885.0" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Merchant system</text>
 <g class="st" data-i="0">
@@ -29,53 +29,53 @@
 <circle cx="139.0" cy="188" r="10" fill="#1D4ED8"/><text x="139.0" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">1</text>
 </g>
 <g class="st" data-i="1">
-<line x1="695.0" y1="246" x2="507.0" y2="246" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F07)"/>
-<text x="600.0" y="224" text-anchor="middle" font-size="12" fill="#1E293B">SUCCESS (or no success</text>
-<text x="600.0" y="240" text-anchor="middle" font-size="12" fill="#1E293B">by minute 4)</text>
-<circle cx="681.0" cy="246" r="10" fill="#1D4ED8"/><text x="681.0" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">2</text>
+<line x1="695.0" y1="238" x2="507.0" y2="238" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F07)"/>
+<text x="600.0" y="216" text-anchor="middle" font-size="12" fill="#1E293B">SUCCESS (or no success</text>
+<text x="600.0" y="232" text-anchor="middle" font-size="12" fill="#1E293B">by minute 4)</text>
+<circle cx="681.0" cy="238" r="10" fill="#1D4ED8"/><text x="681.0" y="242" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">2</text>
 </g>
 <g class="st" data-i="2">
-<rect x="20" y="268" width="970" height="24" rx="6" fill="#FEF3C7"/>
-<text x="30" y="284" font-size="12" font-weight="700" fill="#92400E">Route 1: MW sends the final status by webhook</text>
+<rect x="20" y="260" width="970" height="24" rx="6" fill="#FEF3C7"/>
+<text x="30" y="276" font-size="12" font-weight="700" fill="#92400E">Route 1: MW sends the final status by webhook</text>
 </g>
 <g class="st" data-i="3">
-<line x1="505.0" y1="322" x2="317.0" y2="322" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F07)"/>
-<text x="410.0" y="316" text-anchor="middle" font-size="12" fill="#1E293B">Webhook: final status</text>
-<circle cx="491.0" cy="322" r="10" fill="#1D4ED8"/><text x="491.0" y="326" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">3</text>
+<line x1="505.0" y1="314" x2="317.0" y2="314" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F07)"/>
+<text x="410.0" y="308" text-anchor="middle" font-size="12" fill="#1E293B">Webhook: final status</text>
+<circle cx="491.0" cy="314" r="10" fill="#1D4ED8"/><text x="491.0" y="318" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">3</text>
 </g>
 <g class="st" data-i="4">
-<rect x="20" y="344" width="970" height="24" rx="6" fill="#FEF3C7"/>
-<text x="30" y="360" font-size="12" font-weight="700" fill="#92400E">Route 2: PGW cleanup job at session expiry</text>
+<rect x="20" y="336" width="970" height="24" rx="6" fill="#FEF3C7"/>
+<text x="30" y="352" font-size="12" font-weight="700" fill="#92400E">Route 2: PGW cleanup job at session expiry</text>
 </g>
 <g class="st" data-i="5">
-<line x1="315.0" y1="414" x2="503.0" y2="414" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F07)"/>
-<text x="410.0" y="392" text-anchor="middle" font-size="12" fill="#1E293B">Cleanup job asks for</text>
-<text x="410.0" y="408" text-anchor="middle" font-size="12" fill="#1E293B">the final status</text>
-<circle cx="329.0" cy="414" r="10" fill="#1D4ED8"/><text x="329.0" y="418" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">4</text>
+<line x1="315.0" y1="406" x2="503.0" y2="406" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F07)"/>
+<text x="410.0" y="384" text-anchor="middle" font-size="12" fill="#1E293B">Cleanup job asks for the</text>
+<text x="410.0" y="400" text-anchor="middle" font-size="12" fill="#1E293B">final status</text>
+<circle cx="329.0" cy="406" r="10" fill="#1D4ED8"/><text x="329.0" y="410" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">4</text>
 </g>
 <g class="st" data-i="6">
-<line x1="505.0" y1="456" x2="317.0" y2="456" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F07)"/>
-<text x="410.0" y="450" text-anchor="middle" font-size="12" fill="#1E293B">Final status</text>
-<circle cx="491.0" cy="456" r="10" fill="#475569"/><text x="491.0" y="460" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">5</text>
+<line x1="505.0" y1="440" x2="317.0" y2="440" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F07)"/>
+<text x="410.0" y="434" text-anchor="middle" font-size="12" fill="#1E293B">Final status</text>
+<circle cx="491.0" cy="440" r="10" fill="#475569"/><text x="491.0" y="444" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">5</text>
 </g>
 <g class="st" data-i="7">
-<rect x="20" y="478" width="970" height="24" rx="6" fill="#FEF3C7"/>
-<text x="30" y="494" font-size="12" font-weight="700" fill="#92400E">Both routes</text>
+<rect x="20" y="462" width="970" height="24" rx="6" fill="#FEF3C7"/>
+<text x="30" y="478" font-size="12" font-weight="700" fill="#92400E">Both routes</text>
 </g>
 <g class="st" data-i="8">
-<rect x="232.0" y="516" width="166" height="50" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
-<circle cx="232.0" cy="516" r="10" fill="#0F172A"/><text x="232.0" y="520" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">6</text>
-<text x="315.0" y="535" text-anchor="middle" font-size="12" fill="#1E293B">Update the order: paid</text>
-<text x="315.0" y="551" text-anchor="middle" font-size="12" fill="#1E293B">or failed</text>
+<rect x="232.0" y="506" width="166" height="50" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+<circle cx="232.0" cy="506" r="10" fill="#0F172A"/><text x="232.0" y="510" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">6</text>
+<text x="315.0" y="525" text-anchor="middle" font-size="12" fill="#1E293B">Update the order: paid or</text>
+<text x="315.0" y="541" text-anchor="middle" font-size="12" fill="#1E293B">declined</text>
 </g>
 <g class="st" data-i="9">
-<line x1="315.0" y1="594" x2="883.0" y2="594" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F07)"/>
-<text x="600.0" y="588" text-anchor="middle" font-size="12" fill="#1E293B">Merchant webhook</text>
-<circle cx="329.0" cy="594" r="10" fill="#1D4ED8"/><text x="329.0" y="598" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">7</text>
+<line x1="315.0" y1="586" x2="883.0" y2="586" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F07)"/>
+<text x="600.0" y="580" text-anchor="middle" font-size="12" fill="#1E293B">Merchant webhook</text>
+<circle cx="329.0" cy="586" r="10" fill="#1D4ED8"/><text x="329.0" y="590" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">7</text>
 </g>
 <g class="st" data-i="10">
-<rect x="240.0" y="620" width="340.0" height="42" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1"/>
-<text x="410.0" y="638" text-anchor="middle" font-size="12" fill="#1E293B">Open point: PGW does not send this transaction to</text>
-<text x="410.0" y="654" text-anchor="middle" font-size="12" fill="#1E293B">APEX; MW does (flow 14)</text>
+<rect x="240.0" y="610" width="340.0" height="42" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1"/>
+<text x="410.0" y="628" text-anchor="middle" font-size="12" fill="#1E293B">PGW does not send this transaction to APEX. MW sends</text>
+<text x="410.0" y="644" text-anchor="middle" font-size="12" fill="#1E293B">it (flow 14)</text>
 </g>
 </svg>

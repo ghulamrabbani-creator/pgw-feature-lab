@@ -67,10 +67,10 @@ SECTIONS = [
             "name": "Pay by Crypto", "href": "pay-by-crypto/", "overview": "pay-by-crypto/overview.html", "meta": "via Zand Bank",
             "line": "The customer pays from a Binance account on POS, HPP or Pay by Link; the merchant is paid in AED.",
             "systems": ["MW", "PGW", "POS", "TMS", "MA", "APM Hub", "APEX", "Merchant Portal", "Zand BPG (new)"],
-            "docs": [("Product document", "v1.4", "pay-by-crypto/docs/product.html"),
-                     ("Dev stories", "v0.3", "pay-by-crypto/docs/stories.html")],
+            "docs": [("Product document", "v1.6", "pay-by-crypto/docs/product.html"),
+                     ("Dev stories", "v0.4", "pay-by-crypto/docs/stories.html")],
             "pages": [("Transaction flows", "pay-by-crypto/flows.html")],
-            "note": "Draft: product document in review, open points listed in each story.",
+            "note": "Draft: product document in review, open points in section 12.",
         },
     ]),
     ("next", "To work on next", "Scoping and discovery.", [
