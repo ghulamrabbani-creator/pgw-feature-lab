@@ -33,11 +33,11 @@ img, svg { max-width: 100%; }
 <li class="l2"><a href="#introduction">1. Introduction</a></li><li class="l2"><a href="#scope">1.1 Scope</a></li><li class="l2"><a href="#terms">1.2 Terms</a></li><li class="l2"><a href="#solution-overview">2. Solution overview</a></li><li class="l2"><a href="#how-it-works">2.1 How it works</a></li><li class="l2"><a href="#systems">2.2 Systems and their roles</a></li><li class="l2"><a href="#design-principles">2.3 Design principles</a></li><li class="l2"><a href="#onboarding">3. Merchant onboarding</a></li><li class="l2"><a href="#payment-flow">4. Payment flow</a></li><li class="l2"><a href="#successful-payment">4.1 Successful payment</a></li><li class="l2"><a href="#what-each-party-sees">4.2 What each party sees</a></li><li class="l2"><a href="#exceptions">5. Exceptions</a></li><li class="l2"><a href="#refunds">6. Refunds</a></li><li class="l2"><a href="#refund-ecommerce">6.1 Ecommerce payment</a></li><li class="l2"><a href="#refund-pos">6.2 POS payment</a></li><li class="l2"><a href="#refund-rules">6.3 Refund rules</a></li><li class="l2"><a href="#disputes">7. Disputes</a></li><li class="l2"><a href="#settlement">8. Settlement and reconciliation</a></li><li class="l2"><a href="#settlement-zand">8.1 Settlement from Zand to Geidea</a></li><li class="l2"><a href="#payout">8.2 Payout from Geidea to the merchant</a></li><li class="l2"><a href="#reconciliation">8.3 Reconciliation</a></li><li class="l2"><a href="#movement-of-funds">8.4 Movement of funds</a></li><li class="l2"><a href="#reports">8.5 Reports</a></li><li class="l2"><a href="#risk">9. Risk and compliance</a></li><li class="l2"><a href="#needs">10. What is needed from each system and team</a></li><li class="l2"><a href="#needs-mw">10.1 MW</a></li><li class="l2"><a href="#needs-ma">10.2 MA</a></li><li class="l2"><a href="#needs-pgw">10.3 PGW</a></li><li class="l2"><a href="#needs-pos">10.4 POS terminal app and TMS</a></li><li class="l2"><a href="#needs-apex">10.5 APEX</a></li><li class="l2"><a href="#needs-mp">10.6 Merchant Portal</a></li><li class="l2"><a href="#needs-business">10.7 Business and operations teams</a></li><li class="l2"><a href="#zand-services">11. Zand services that Geidea uses</a></li><li class="l2"><a href="#open-points">12. Open points</a></li><li class="l2"><a href="#open-business">12.1 Business and operations</a></li><li class="l2"><a href="#open-technical">12.2 Technical</a></li><li class="l2"><a href="#open-zand">12.3 With Zand</a></li>
 </ol></aside>
 <main>
-<div class="doc-meta"><span class="tag">v1.7 · 22-Dec-2026</span><span class="tag grey">Shortened from the Word master: names, fees and Zand API details left out</span><span class="tag warn">For review</span></div>
+<div class="doc-meta"><span class="tag">v1.8 · 22-Dec-2026</span><span class="tag grey">Shortened from the Word master: names, fees and Zand API details left out</span><span class="tag warn">For review</span></div>
 <article class="doc">
 <h1 id="top">Pay by Crypto</h1>
 <p>Product document and high-level solution design</p>
-<p>Prepared by Product team · 22-Dec-2026 · v1.7, for review</p>
+<p>Prepared by Product team · 22-Dec-2026 · v1.8, for review</p>
 <h1 id="introduction">1. Introduction</h1>
 <p>Pay by Crypto lets a customer pay a Geidea merchant from a Binance account, on POS and ecommerce. The merchant sells in AED and is paid in AED. Geidea and the merchant never hold crypto.</p>
 <p>Zand Bank provides the service through its Blockchain Payment Gateway (Zand BPG). Zand receives the stablecoin, screens the payer, converts to AED and settles Geidea. Geidea is the acquirer: it onboards the merchants, owns the relationship and pays them.</p>
@@ -213,7 +213,7 @@ figure is in the Word document.
 </tr>
 <tr class="even">
 <td>PGW</td>
-<td>Shows Pay by Crypto on the HPP and Pay by Link. Shows the QR, the timers and the result. Sends refunds to MW, for ecommerce payments and for POS payments refunded from the Merchant Portal. Notifies the merchant of the refund result</td>
+<td>Shows Pay by Crypto on the HPP and Pay by Link. Shows the QR, the timers and the result. Sends ecommerce refunds to MW. Notifies the merchant of the refund result</td>
 <td>Yes</td>
 </tr>
 <tr class="odd">
@@ -518,7 +518,7 @@ figure is in the Word document.
 <tr class="odd">
 <td>POS</td>
 <td>Merchant Portal</td>
-<td>Merchant Portal to PGW refund API, PGW to MW, MW to Zand</td>
+<td>Merchant Portal to MW, MW to Zand</td>
 </tr>
 <tr class="even">
 <td>POS</td>
@@ -563,7 +563,7 @@ figure is in the Word document.
 <li><p>If the refund fails, the payment stays paid and the payout does not change. The merchant can request the refund again. A refund that Zand cancels is a failed refund. MW passes the detailed reason where Zand gives it.</p></li>
 <li><p>If the merchant is already paid, APEX recovers the refund from the merchant as for other payment methods.</p></li>
 <li><p>Zand does not return its fee on a refund. The merchant is not charged a refund fee in the current scope.</p></li>
-<li><p>The refund period is 30 days after the payment. The Merchant Portal disables the refund option after this period. The PGW refund API and the POS terminal reject the request.</p></li>
+<li><p>The refund period is 30 days after the payment. The Merchant Portal disables the refund option after this period. The PGW refund API, the POS terminal and MW reject a later request.</p></li>
 <li><p>A refund is not possible while another refund of the same payment is pending. The user needs the same permissions as for a card refund.</p></li>
 <li><p>Refund can be enabled or disabled for each MID, with the existing feature. After Geidea disables Pay by Crypto on a MID, refunds of earlier payments stay possible.</p></li>
 </ul>
@@ -598,9 +598,6 @@ figure is in the Word document.
 </tr>
 </tbody>
 </table>
-<div class="open-pt" role="note">
-<strong>Open with the engineering teams:</strong> the data that the Merchant Portal sends to PGW for the refund of a POS payment, because PGW does not hold the POS order.
-</div>
 <h1 id="disputes">7. Disputes</h1>
 <p>Crypto payments have no scheme chargeback. The payer cannot reverse the payment. Zand makes the acquirer responsible for disputes and can supply evidence.</p>
 <p>Geidea Operations and Risk &amp; Compliance review each dispute case by case. Zand provides evidence for the disputed transaction on request, for example the blockchain transaction hash and the screening result.</p>
@@ -709,7 +706,7 @@ figure is in the Word document.
 <strong>To be confirmed with APEX and MW:</strong> this flow. The points are the settlement cycle of the scheme and the payout day that results from it, the time by which APEX needs the PTLF, and how refunds are sent in the PTLF.
 </div>
 <div class="open-pt" role="note">
-<strong>Open with APEX:</strong> how APEX records the automatic refund of a late payment. The original order has the status Declined or Canceled, and the merchant was not paid. APEX must not deduct this refund from the merchant.
+<strong>Open with APEX:</strong> the automatic refund of a late payment. The original order has the status Declined or Canceled, so the merchant was never paid for it. If APEX processes this refund as a normal refund, it deducts the amount from the merchant by mistake. MW marks this refund as an automatic refund, and APEX must not deduct it. If APEX cannot do this, MW does not send the refund to APEX, and reports it to FinOps only.
 </div>
 <table>
 <colgroup>
@@ -836,7 +833,7 @@ figure is in the Word document.
 </tr>
 <tr class="odd">
 <td>10.1.3</td>
-<td>Provide create payment, payment status and refund to PGW and POS, and cancel to POS only. Return the QR expiry and the final expiry time.</td>
+<td>Provide create payment, payment status and refund to PGW and POS, refund of POS payments to the Merchant Portal, and cancel to POS only. Return the QR expiry and the final expiry time.</td>
 <td>4</td>
 </tr>
 <tr class="even">
@@ -851,7 +848,7 @@ figure is in the Word document.
 </tr>
 <tr class="even">
 <td>10.1.6</td>
-<td>Refund a late payment automatically. Send this refund to APEX only.</td>
+<td>Refund a late payment automatically. Send this refund to APEX only, marked as an automatic refund.</td>
 <td>5</td>
 </tr>
 <tr class="odd">
@@ -952,7 +949,7 @@ figure is in the Word document.
 </tr>
 <tr class="odd">
 <td>10.3.5</td>
-<td>Accept full refunds for ecommerce payments, and for POS payments refunded from the Merchant Portal, within 30 days. Send the refund webhook with the final result.</td>
+<td>Accept full refunds for ecommerce payments within 30 days. Send the refund webhook with the final result.</td>
 <td>6</td>
 </tr>
 <tr class="even">
@@ -1096,7 +1093,7 @@ figure is in the Word document.
 </tr>
 <tr class="even">
 <td>10.6.2</td>
-<td>Provide a full refund within 30 days, through the PGW refund API, for ecommerce and POS.</td>
+<td>Provide a full refund within 30 days: ecommerce through the PGW refund API, POS through the MW refund API.</td>
 <td>6</td>
 </tr>
 <tr class="odd">
@@ -1254,15 +1251,15 @@ figure is in the Word document.
 </tr>
 <tr class="even">
 <td>7</td>
-<td>How APEX records the automatic refund of a late payment, and if failed and canceled orders are sent to APEX</td>
+<td>How APEX records the automatic refund of a late payment, without a deduction from the merchant</td>
 <td>8.2</td>
-<td>APEX, MW</td>
+<td>APEX, MW, FinOps</td>
 </tr>
 <tr class="odd">
 <td>8</td>
-<td>Data that PGW needs to refund a POS payment from the Merchant Portal</td>
-<td>6.3</td>
-<td>PGW, MW, Merchant Portal</td>
+<td>If failed and canceled orders are sent to APEX, as for other APMs</td>
+<td>8.2</td>
+<td>APEX, MW</td>
 </tr>
 <tr class="even">
 <td>9</td>

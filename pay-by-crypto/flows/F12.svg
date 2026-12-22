@@ -1,30 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 684" width="1200" height="684" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t_F12">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 582" width="1010" height="582" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t_F12">
 <title id="t_F12">POS refund from Merchant Portal</title>
 <defs><marker id="ah_F12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E293B"/></marker><marker id="ahr_F12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect width="1200" height="684" fill="#FFFFFF"/>
+<rect width="1010" height="582" fill="#FFFFFF"/>
 <text x="30" y="30" font-size="17" font-weight="700" fill="#0F172A">F12  POS refund from Merchant Portal</text>
-<text x="30" y="50" font-size="12" fill="#475569">Pay by Crypto, draft based on Product Document v1.7. Dashed boxes are outside Geidea.</text>
-<line x1="125.0" y1="132" x2="125.0" y2="670" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="30" y="50" font-size="12" fill="#475569">Pay by Crypto, draft based on Product Document v1.8. Dashed boxes are outside Geidea.</text>
+<line x1="125.0" y1="132" x2="125.0" y2="568" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="38.0" y="86" width="174" height="46" rx="10" fill="#F4F6F9" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="125.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Merchant user</text>
 <text x="125.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">Merchant Portal user</text>
-<line x1="315.0" y1="132" x2="315.0" y2="670" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="315.0" y1="132" x2="315.0" y2="568" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="228.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
 <text x="315.0" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Merchant Portal</text>
-<line x1="505.0" y1="132" x2="505.0" y2="670" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="505.0" y1="132" x2="505.0" y2="568" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="418.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
-<text x="505.0" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">PGW (HPP, Pay by Link)</text>
-<line x1="695.0" y1="132" x2="695.0" y2="670" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
-<rect x="608.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
-<text x="695.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">MW</text>
-<text x="695.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">VAS Payments Middleware</text>
-<line x1="885.0" y1="132" x2="885.0" y2="670" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
-<rect x="798.0" y="86" width="174" height="46" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text x="885.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Zand BPG</text>
-<text x="885.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">External</text>
-<line x1="1075.0" y1="132" x2="1075.0" y2="670" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
-<rect x="988.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
-<text x="1075.0" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">APEX</text>
+<text x="505.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">MW</text>
+<text x="505.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">VAS Payments Middleware</text>
+<line x1="695.0" y1="132" x2="695.0" y2="568" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="608.0" y="86" width="174" height="46" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="695.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Zand BPG</text>
+<text x="695.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">External</text>
+<line x1="885.0" y1="132" x2="885.0" y2="568" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="798.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="885.0" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">APEX</text>
 <g class="st" data-i="0">
 <line x1="125.0" y1="188" x2="313.0" y2="188" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F12)"/>
 <text x="220.0" y="166" text-anchor="middle" font-size="12" fill="#1E293B">Requests a full refund of a</text>
@@ -33,65 +30,50 @@
 </g>
 <g class="st" data-i="1">
 <line x1="315.0" y1="222" x2="503.0" y2="222" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F12)"/>
-<text x="410.0" y="216" text-anchor="middle" font-size="12" fill="#1E293B">Refund (PGW refund API)</text>
+<text x="410.0" y="216" text-anchor="middle" font-size="12" fill="#1E293B">Refund request</text>
 <circle cx="329.0" cy="222" r="10" fill="#1D4ED8"/><text x="329.0" y="226" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">2</text>
 </g>
 <g class="st" data-i="2">
-<line x1="505.0" y1="256" x2="693.0" y2="256" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F12)"/>
-<text x="600.0" y="250" text-anchor="middle" font-size="12" fill="#1E293B">Refund request</text>
-<circle cx="519.0" cy="256" r="10" fill="#1D4ED8"/><text x="519.0" y="260" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">3</text>
+<line x1="505.0" y1="256" x2="317.0" y2="256" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F12)"/>
+<text x="410.0" y="250" text-anchor="middle" font-size="12" fill="#1E293B">Refund pending</text>
+<circle cx="491.0" cy="256" r="10" fill="#475569"/><text x="491.0" y="260" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">3</text>
 </g>
 <g class="st" data-i="3">
-<line x1="695.0" y1="290" x2="507.0" y2="290" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F12)"/>
-<text x="600.0" y="284" text-anchor="middle" font-size="12" fill="#1E293B">Refund pending</text>
-<circle cx="681.0" cy="290" r="10" fill="#475569"/><text x="681.0" y="294" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">4</text>
+<line x1="315.0" y1="322" x2="127.0" y2="322" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F12)"/>
+<text x="220.0" y="284" text-anchor="middle" font-size="12" fill="#1E293B">Refund Initiated. Please</text>
+<text x="220.0" y="300" text-anchor="middle" font-size="12" fill="#1E293B">check status after 2</text>
+<text x="220.0" y="316" text-anchor="middle" font-size="12" fill="#1E293B">minutes</text>
+<circle cx="301.0" cy="322" r="10" fill="#475569"/><text x="301.0" y="326" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">4</text>
 </g>
 <g class="st" data-i="4">
-<line x1="505.0" y1="324" x2="317.0" y2="324" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F12)"/>
-<text x="410.0" y="318" text-anchor="middle" font-size="12" fill="#1E293B">Refund pending</text>
-<circle cx="491.0" cy="324" r="10" fill="#475569"/><text x="491.0" y="328" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">5</text>
+<line x1="505.0" y1="356" x2="693.0" y2="356" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F12)"/>
+<text x="600.0" y="350" text-anchor="middle" font-size="12" fill="#1E293B">Zand refund (full amount)</text>
+<circle cx="519.0" cy="356" r="10" fill="#1D4ED8"/><text x="519.0" y="360" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">5</text>
 </g>
 <g class="st" data-i="5">
-<line x1="315.0" y1="390" x2="127.0" y2="390" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F12)"/>
-<text x="220.0" y="352" text-anchor="middle" font-size="12" fill="#1E293B">Refund Initiated. Please</text>
-<text x="220.0" y="368" text-anchor="middle" font-size="12" fill="#1E293B">check status after 2</text>
-<text x="220.0" y="384" text-anchor="middle" font-size="12" fill="#1E293B">minutes</text>
-<circle cx="301.0" cy="390" r="10" fill="#475569"/><text x="301.0" y="394" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">6</text>
+<line x1="505.0" y1="406" x2="693.0" y2="406" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F12)"/>
+<text x="600.0" y="384" text-anchor="middle" font-size="12" fill="#1E293B">Check refund status until</text>
+<text x="600.0" y="400" text-anchor="middle" font-size="12" fill="#1E293B">final</text>
+<circle cx="519.0" cy="406" r="10" fill="#1D4ED8"/><text x="519.0" y="410" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">6</text>
 </g>
 <g class="st" data-i="6">
-<line x1="695.0" y1="424" x2="883.0" y2="424" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F12)"/>
-<text x="790.0" y="418" text-anchor="middle" font-size="12" fill="#1E293B">Zand refund (full amount)</text>
-<circle cx="709.0" cy="424" r="10" fill="#1D4ED8"/><text x="709.0" y="428" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">7</text>
+<line x1="695.0" y1="440" x2="507.0" y2="440" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F12)"/>
+<text x="600.0" y="434" text-anchor="middle" font-size="12" fill="#1E293B">Final result</text>
+<circle cx="681.0" cy="440" r="10" fill="#475569"/><text x="681.0" y="444" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">7</text>
 </g>
 <g class="st" data-i="7">
-<line x1="695.0" y1="474" x2="883.0" y2="474" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F12)"/>
-<text x="790.0" y="452" text-anchor="middle" font-size="12" fill="#1E293B">Check refund status until</text>
-<text x="790.0" y="468" text-anchor="middle" font-size="12" fill="#1E293B">final</text>
-<circle cx="709.0" cy="474" r="10" fill="#1D4ED8"/><text x="709.0" y="478" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">8</text>
+<line x1="505.0" y1="474" x2="883.0" y2="474" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F12)"/>
+<text x="695.0" y="468" text-anchor="middle" font-size="12" fill="#1E293B">Refund result</text>
+<circle cx="519.0" cy="474" r="10" fill="#1D4ED8"/><text x="519.0" y="478" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">8</text>
 </g>
 <g class="st" data-i="8">
-<line x1="885.0" y1="508" x2="697.0" y2="508" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F12)"/>
-<text x="790.0" y="502" text-anchor="middle" font-size="12" fill="#1E293B">Final result</text>
-<circle cx="871.0" cy="508" r="10" fill="#475569"/><text x="871.0" y="512" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">9</text>
+<line x1="315.0" y1="508" x2="883.0" y2="508" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F12)"/>
+<text x="600.0" y="502" text-anchor="middle" font-size="12" fill="#1E293B">Get the refund status</text>
+<circle cx="329.0" cy="508" r="10" fill="#1D4ED8"/><text x="329.0" y="512" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">9</text>
 </g>
 <g class="st" data-i="9">
-<line x1="695.0" y1="542" x2="1073.0" y2="542" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F12)"/>
-<text x="885.0" y="536" text-anchor="middle" font-size="12" fill="#1E293B">Refund result</text>
-<circle cx="709.0" cy="542" r="10" fill="#1D4ED8"/><text x="709.0" y="546" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">10</text>
-</g>
-<g class="st" data-i="10">
-<line x1="695.0" y1="576" x2="507.0" y2="576" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F12)"/>
-<text x="600.0" y="570" text-anchor="middle" font-size="12" fill="#1E293B">Final refund result</text>
-<circle cx="681.0" cy="576" r="10" fill="#1D4ED8"/><text x="681.0" y="580" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">11</text>
-</g>
-<g class="st" data-i="11">
-<line x1="315.0" y1="610" x2="1073.0" y2="610" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F12)"/>
-<text x="695.0" y="604" text-anchor="middle" font-size="12" fill="#1E293B">Get the refund status</text>
-<circle cx="329.0" cy="610" r="10" fill="#1D4ED8"/><text x="329.0" y="614" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">12</text>
-</g>
-<g class="st" data-i="12">
-<line x1="1075.0" y1="644" x2="317.0" y2="644" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F12)"/>
-<text x="695.0" y="638" text-anchor="middle" font-size="12" fill="#1E293B">Refunded or refund failed</text>
-<circle cx="1061.0" cy="644" r="10" fill="#475569"/><text x="1061.0" y="648" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">13</text>
+<line x1="885.0" y1="542" x2="317.0" y2="542" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F12)"/>
+<text x="600.0" y="536" text-anchor="middle" font-size="12" fill="#1E293B">Refunded or refund failed</text>
+<circle cx="871.0" cy="542" r="10" fill="#475569"/><text x="871.0" y="546" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">10</text>
 </g>
 </svg>
