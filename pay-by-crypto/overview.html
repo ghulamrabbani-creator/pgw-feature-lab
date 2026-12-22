@@ -266,7 +266,7 @@ details.eng a { text-decoration: underline; }
 </div></header>
 <main class="ov">
 <div class="hero">
-<div class="meta"><span class="tag warn">Draft 22-Dec-2026</span><span class="tag grey">Reflects product doc v1.6</span></div>
+<div class="meta"><span class="tag warn">Draft 22-Dec-2026</span><span class="tag grey">Reflects product doc v1.7</span></div>
 <h1>Pay by Crypto</h1>
 <p class="promise">A new way to pay: from a Binance account. <em>The merchant still sells and is paid in AED.</em></p>
 <p class="lead2">For Geidea merchants on POS, HPP and Pay by Link in the UAE. Zand Bank receives the stablecoin, screens the payer, converts to AED and settles Geidea. Geidea and the merchant never hold crypto.</p>
@@ -383,7 +383,7 @@ details.eng a { text-decoration: underline; }
 <div class="ticks"><span>0, QR created</span><span><span>3</span><span>4</span></span></div>
 <div class="out">
 <div><b>Success before minute 4</b>The order is paid.</div>
-<div><b>No success at minute 4</b>MW sets the order to Declined and cancels it at Zand.</div>
+<div><b>No success at minute 4</b>MW sets the order to Declined and cancels the QR at Zand.</div>
 <div><b>SUCCESS arrives later</b>MW refunds the customer automatically. The order status does not change.</div>
 </div>
 <p style="font-size:14px;color:var(--text-2);margin:12px 0 0">Times count from QR creation. <a href="docs/product.html#exceptions">Section 5</a>, <a href="flows.html#F05">Flow 5</a>, <a href="flows.html#F06">Flow 6</a>.</p>
@@ -421,7 +421,7 @@ details.eng a { text-decoration: underline; }
 <tr><td>Mon</td><td>Pay by Crypto</td><td>150.00</td><td><span class="pill amb">Refund pending</span></td></tr>
 <tr><td>Mon</td><td>Pay by Crypto</td><td>80.00</td><td><span class="pill ok">Approved</span></td></tr>
 </tbody></table>
-<div class="banner">Refund initiated. Please check updated status after 2 minutes.</div>
+<div class="banner">Refund Initiated. Please check status after 2 minutes</div>
 </div></div><p class="cap"><b>Merchant Portal refund.</b> Full refunds only. The final result comes from APEX. Section 6.3.</p></div><div class="scr"><div class="gx">
 <div class="gx-top"><b>APM Hub</b><span class="mid">MID 000000000001</span></div>
 <div class="body">
@@ -490,16 +490,16 @@ details.eng a { text-decoration: underline; }
 
 <section id="go-deeper">
 <h2 id="go-deeper-2">Go deeper</h2>
-<p class="intro">Every page below reflects product doc v1.6.</p>
+<p class="intro">Every page below reflects product doc v1.7.</p>
 <div class="deeper">
 <a class="card" href="flows.html"><div class="q">What happens, step by step?</div><div class="p">Transaction flows</div><div class="d">Sixteen flows with success and failure paths. Filter by channel, use case and system.</div><div class="aud">Everyone</div></a>
-<a class="card" href="docs/product.html"><div class="q">What exactly is agreed?</div><div class="p">Product document v1.6</div><div class="d">The master document, linked to the flows and stories.</div><div class="aud">Everyone</div></a>
+<a class="card" href="docs/product.html"><div class="q">What exactly is agreed?</div><div class="p">Product document v1.7</div><div class="d">The master document, linked to the flows and stories.</div><div class="aud">Everyone</div></a>
 <a class="card" href="docs/stories.html"><div class="q">What must each system build?</div><div class="p">Dev stories</div><div class="d">Stories per system, each linked to its flow and document section.</div><div class="aud">Engineering, QA</div></a>
 </div>
 <details class="eng" id="engineering"><summary>Engineering details</summary>
 <ul>
 <li>MW holds the only Zand connection. PGW and POS are its internal clients.</li>
-<li>MW keeps its own 4-minute timer. At minute 4 without success it sets the order to Declined and cancels it at Zand.</li>
+<li>MW keeps its own 4-minute timer. At minute 4 without success it sets the order to Declined and cancels the QR at Zand.</li>
 <li>A later SUCCESS webhook makes MW refund the customer automatically.</li>
 <li>Zand has no refund webhook. MW checks the refund status and sends the final result to APEX, PGW and the POS terminal.</li>
 <li>MW gets the settlement file by API. It sends APEX a PTLF with the settled transactions only. The PTLF starts the payout.</li>
