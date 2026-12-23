@@ -1,95 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 914" width="820" height="914" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t_F14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 912" width="820" height="912" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t_F14">
 <title id="t_F14">MW to APEX: transactions by API and the PTLF</title>
 <defs><marker id="ah_F14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E293B"/></marker><marker id="ahr_F14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect width="820" height="914" fill="#FFFFFF"/>
+<rect width="820" height="912" fill="#FFFFFF"/>
 <text x="30" y="30" font-size="17" font-weight="700" fill="#0F172A">F14  MW to APEX: transactions by API and the PTLF</text>
-<text x="30" y="50" font-size="12" fill="#475569">Pay by Crypto, draft based on Product Document v1.8. Dashed boxes are outside Geidea.</text>
-<line x1="125.0" y1="132" x2="125.0" y2="900" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="30" y="50" font-size="12" fill="#475569">Based on Functional Requirement Document v1.1. Dashed boxes are outside Geidea.</text>
+<line x1="125.0" y1="132" x2="125.0" y2="898" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="38.0" y="86" width="174" height="46" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
 <text x="125.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Zand BPG</text>
 <text x="125.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">External</text>
-<line x1="315.0" y1="132" x2="315.0" y2="900" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="315.0" y1="132" x2="315.0" y2="898" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="228.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
 <text x="315.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">MW</text>
 <text x="315.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">VAS Payments Middleware</text>
-<line x1="505.0" y1="132" x2="505.0" y2="900" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="505.0" y1="132" x2="505.0" y2="898" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="418.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
 <text x="505.0" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">APEX</text>
-<line x1="695.0" y1="132" x2="695.0" y2="900" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="695.0" y1="132" x2="695.0" y2="898" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="608.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
 <text x="695.0" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">PGW (HPP, Pay by Link)</text>
 <g class="st" data-i="0">
-<line x1="125.0" y1="188" x2="313.0" y2="188" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F14)"/>
-<text x="220.0" y="166" text-anchor="middle" font-size="12" fill="#1E293B">SUCCESS for a pending</text>
-<text x="220.0" y="182" text-anchor="middle" font-size="12" fill="#1E293B">order</text>
-<circle cx="139.0" cy="188" r="10" fill="#1D4ED8"/><text x="139.0" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">1</text>
+<rect x="240.0" y="162" width="340.0" height="26" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1"/>
+<text x="410.0" y="180" text-anchor="middle" font-size="12" fill="#1E293B">Day T: MW sends every final transaction by API</text>
 </g>
 <g class="st" data-i="1">
-<line x1="315.0" y1="238" x2="503.0" y2="238" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F14)"/>
-<text x="410.0" y="216" text-anchor="middle" font-size="12" fill="#1E293B">Successful payment, by</text>
-<text x="410.0" y="232" text-anchor="middle" font-size="12" fill="#1E293B">API</text>
-<circle cx="329.0" cy="238" r="10" fill="#1D4ED8"/><text x="329.0" y="242" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">2</text>
+<line x1="315.0" y1="234" x2="503.0" y2="234" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F14)"/>
+<text x="410.0" y="212" text-anchor="middle" font-size="12" fill="#1E293B">Purchase: success, failed,</text>
+<text x="410.0" y="228" text-anchor="middle" font-size="12" fill="#1E293B">canceled, timeout code</text>
+<circle cx="329.0" cy="234" r="10" fill="#1D4ED8"/><text x="329.0" y="238" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">1</text>
 </g>
 <g class="st" data-i="2">
-<rect x="610.0" y="262" width="170.0" height="58" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1"/>
-<text x="695.0" y="280" text-anchor="middle" font-size="12" fill="#1E293B">PGW does not send Pay</text>
-<text x="695.0" y="296" text-anchor="middle" font-size="12" fill="#1E293B">by Crypto payments or</text>
-<text x="695.0" y="312" text-anchor="middle" font-size="12" fill="#1E293B">refunds to APEX</text>
+<line x1="315.0" y1="268" x2="503.0" y2="268" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F14)"/>
+<text x="410.0" y="262" text-anchor="middle" font-size="12" fill="#1E293B">Refund: success or failed</text>
+<circle cx="329.0" cy="268" r="10" fill="#1D4ED8"/><text x="329.0" y="272" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">2</text>
 </g>
 <g class="st" data-i="3">
-<line x1="315.0" y1="350" x2="503.0" y2="350" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F14)"/>
-<text x="410.0" y="344" text-anchor="middle" font-size="12" fill="#1E293B">Refund result, by API</text>
-<circle cx="329.0" cy="350" r="10" fill="#1D4ED8"/><text x="329.0" y="354" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">3</text>
+<line x1="315.0" y1="302" x2="503.0" y2="302" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F14)"/>
+<text x="410.0" y="296" text-anchor="middle" font-size="12" fill="#1E293B">Reversal: success</text>
+<circle cx="329.0" cy="302" r="10" fill="#1D4ED8"/><text x="329.0" y="306" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">3</text>
 </g>
 <g class="st" data-i="4">
-<rect x="240.0" y="374" width="340.0" height="26" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1"/>
-<text x="410.0" y="392" text-anchor="middle" font-size="12" fill="#1E293B">MW sends no PTLF at the end of day T</text>
+<rect x="610.0" y="326" width="170.0" height="58" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1"/>
+<text x="695.0" y="344" text-anchor="middle" font-size="12" fill="#1E293B">PGW does not send Pay</text>
+<text x="695.0" y="360" text-anchor="middle" font-size="12" fill="#1E293B">by Crypto transactions to</text>
+<text x="695.0" y="376" text-anchor="middle" font-size="12" fill="#1E293B">APEX</text>
 </g>
 <g class="st" data-i="5">
-<rect x="20" y="418" width="780" height="24" rx="6" fill="#FEF3C7"/>
-<text x="30" y="434" font-size="12" font-weight="700" fill="#92400E">T+1, after 16:00 UAE time</text>
+<rect x="20" y="402" width="780" height="24" rx="6" fill="#FEF3C7"/>
+<text x="30" y="418" font-size="12" font-weight="700" fill="#92400E">T+1, after 16:00 UAE time</text>
 </g>
 <g class="st" data-i="6">
-<line x1="315.0" y1="488" x2="127.0" y2="488" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F14)"/>
-<text x="220.0" y="466" text-anchor="middle" font-size="12" fill="#1E293B">Get the settlement file</text>
-<text x="220.0" y="482" text-anchor="middle" font-size="12" fill="#1E293B">(Zand API)</text>
-<circle cx="301.0" cy="488" r="10" fill="#1D4ED8"/><text x="301.0" y="492" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">4</text>
+<line x1="315.0" y1="456" x2="127.0" y2="456" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F14)"/>
+<text x="220.0" y="450" text-anchor="middle" font-size="12" fill="#1E293B">Get the settlement file</text>
+<circle cx="301.0" cy="456" r="10" fill="#1D4ED8"/><text x="301.0" y="460" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">4</text>
 </g>
 <g class="st" data-i="7">
-<line x1="125.0" y1="522" x2="313.0" y2="522" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F14)"/>
-<text x="220.0" y="516" text-anchor="middle" font-size="12" fill="#1E293B">Settlement file</text>
-<circle cx="139.0" cy="522" r="10" fill="#475569"/><text x="139.0" y="526" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">5</text>
+<line x1="125.0" y1="490" x2="313.0" y2="490" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F14)"/>
+<text x="220.0" y="484" text-anchor="middle" font-size="12" fill="#1E293B">Settlement file</text>
+<circle cx="139.0" cy="490" r="10" fill="#475569"/><text x="139.0" y="494" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">5</text>
 </g>
 <g class="st" data-i="8">
-<rect x="232.0" y="546" width="166" height="66" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
-<circle cx="232.0" cy="546" r="10" fill="#0F172A"/><text x="232.0" y="550" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">6</text>
-<text x="315.0" y="565" text-anchor="middle" font-size="12" fill="#1E293B">Look up each record.</text>
-<text x="315.0" y="581" text-anchor="middle" font-size="12" fill="#1E293B">Keep the successful</text>
-<text x="315.0" y="597" text-anchor="middle" font-size="12" fill="#1E293B">payments</text>
+<rect x="232.0" y="514" width="166" height="50" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+<circle cx="232.0" cy="514" r="10" fill="#0F172A"/><text x="232.0" y="518" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">6</text>
+<text x="315.0" y="533" text-anchor="middle" font-size="12" fill="#1E293B">Look up each record.</text>
+<text x="315.0" y="549" text-anchor="middle" font-size="12" fill="#1E293B">Use the MW status</text>
 </g>
 <g class="st" data-i="9">
-<rect x="20" y="630" width="780" height="24" rx="6" fill="#FEF3C7"/>
-<text x="30" y="646" font-size="12" font-weight="700" fill="#92400E">T+2, before the payout run (flow to be confirmed with the teams)</text>
+<rect x="240.0" y="584" width="340.0" height="42" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1"/>
+<text x="410.0" y="602" text-anchor="middle" font-size="12" fill="#1E293B">A late payment goes in the PTLF with the timeout</text>
+<text x="410.0" y="618" text-anchor="middle" font-size="12" fill="#1E293B">reason code, and its refund as a Reversal</text>
 </g>
 <g class="st" data-i="10">
-<line x1="315.0" y1="700" x2="503.0" y2="700" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F14)"/>
-<text x="410.0" y="678" text-anchor="middle" font-size="12" fill="#1E293B">PTLF: settled transactions</text>
-<text x="410.0" y="694" text-anchor="middle" font-size="12" fill="#1E293B">only</text>
-<circle cx="329.0" cy="700" r="10" fill="#1D4ED8"/><text x="329.0" y="704" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">7</text>
+<line x1="315.0" y1="656" x2="503.0" y2="656" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F14)"/>
+<text x="410.0" y="650" text-anchor="middle" font-size="12" fill="#1E293B">PTLF over SFTP</text>
+<circle cx="329.0" cy="656" r="10" fill="#1D4ED8"/><text x="329.0" y="660" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">7</text>
 </g>
 <g class="st" data-i="11">
-<rect x="422.0" y="724" width="166" height="50" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
-<circle cx="422.0" cy="724" r="10" fill="#0F172A"/><text x="422.0" y="728" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">8</text>
-<text x="505.0" y="743" text-anchor="middle" font-size="12" fill="#1E293B">Match the PTLF. Start the</text>
-<text x="505.0" y="759" text-anchor="middle" font-size="12" fill="#1E293B">payout (flow 16)</text>
+<rect x="20" y="678" width="780" height="24" rx="6" fill="#FEF3C7"/>
+<text x="30" y="694" font-size="12" font-weight="700" fill="#92400E">T+2, morning run</text>
 </g>
 <g class="st" data-i="12">
-<rect x="20" y="792" width="780" height="24" rx="6" fill="#FEF3C7"/>
-<text x="30" y="808" font-size="12" font-weight="700" fill="#92400E">If the settlement file is not available</text>
+<rect x="422.0" y="722" width="166" height="50" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+<circle cx="422.0" cy="722" r="10" fill="#0F172A"/><text x="422.0" y="726" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">8</text>
+<text x="505.0" y="741" text-anchor="middle" font-size="12" fill="#1E293B">Match the PTLF. Start the</text>
+<text x="505.0" y="757" text-anchor="middle" font-size="12" fill="#1E293B">payout</text>
 </g>
 <g class="st" data-i="13">
-<rect x="240.0" y="836" width="340.0" height="42" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1"/>
-<text x="410.0" y="854" text-anchor="middle" font-size="12" fill="#1E293B">MW does not send the PTLF. APEX does not pay.</text>
-<text x="410.0" y="870" text-anchor="middle" font-size="12" fill="#1E293B">Operations gets an alert</text>
+<rect x="20" y="790" width="780" height="24" rx="6" fill="#FEF3C7"/>
+<text x="30" y="806" font-size="12" font-weight="700" fill="#92400E">If the settlement file is not available</text>
+</g>
+<g class="st" data-i="14">
+<rect x="240.0" y="834" width="340.0" height="42" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1"/>
+<text x="410.0" y="852" text-anchor="middle" font-size="12" fill="#1E293B">MW tries again and alerts Operations. MW does not</text>
+<text x="410.0" y="868" text-anchor="middle" font-size="12" fill="#1E293B">send a PTLF without the file</text>
 </g>
 </svg>

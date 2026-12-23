@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1501" width="920" height="1501" font-family="Inter, Arial, Helvetica, sans-serif"><defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1a1a1a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5f5f5f"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#E04A12"/></marker></defs><rect width="920" height="1501" fill="#fff"/>
+<rect x="8" y="508" width="904" height="145" rx="4" fill="#FFF9F6" stroke="#C9591F" stroke-width="1.3"/>
+<rect x="8" y="670" width="904" height="803" rx="4" fill="#FFF9F6" stroke="#C9591F" stroke-width="1.3"/>
+<line x1="104" y1="66" x2="104" y2="1493" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="282" y1="66" x2="282" y2="1493" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="460" y1="66" x2="460" y2="1493" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="638" y1="66" x2="638" y2="1493" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="816" y1="66" x2="816" y2="1493" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="8" y="508" width="47.8125" height="23" rx="3" fill="#C9591F"/><text x="31.90625" y="524.5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">loop</text><rect x="59.8125" y="509" width="265.984375" height="21" fill="#FFEEE7"/><text x="66.8125" y="524.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[every 2 seconds, until a final status]</text>
+<rect x="8" y="670" width="35.25" height="23" rx="3" fill="#C9591F"/><text x="25.625" y="686.5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">alt</text><rect x="47.25" y="671" width="213.40625" height="21" fill="#FFEEE7"/><text x="54.25" y="686.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[Zand confirms the payment]</text>
+<line x1="8" y1="993" x2="912" y2="993" stroke="#C9591F" stroke-width="1.2" stroke-dasharray="7 5"/><rect x="12" y="994" width="198.875" height="21" fill="#FFEEE7"/><text x="19" y="1009.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[Zand rejects the payment]</text>
+<line x1="8" y1="1329" x2="912" y2="1329" stroke="#C9591F" stroke-width="1.2" stroke-dasharray="7 5"/><rect x="12" y="1330" width="171.3125" height="21" fill="#FFEEE7"/><text x="19" y="1345.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[no webhook received]</text>
+<rect x="24" y="14" width="160" height="52" rx="8" fill="#F4F4F4" stroke="#9a9a9a" stroke-width="1.8"/><text x="104" y="37" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">Customer</text><text x="104" y="56" text-anchor="middle" font-size="12.5" font-weight="500" fill="#555">Binance app</text>
+<rect x="202" y="14" width="160" height="52" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/><text x="282" y="37" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">PGW or POS</text><text x="282" y="56" text-anchor="middle" font-size="12.5" font-weight="500" fill="#555">HPP, terminal</text>
+<rect x="380" y="14" width="160" height="52" rx="8" fill="#FFEEE7" stroke="#FF5A1F" stroke-width="1.8"/><text x="460" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">MW</text>
+<rect x="558" y="14" width="160" height="52" rx="8" fill="#F4F4F4" stroke="#9a9a9a" stroke-width="1.8"/><text x="638" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">Zand</text>
+<rect x="736" y="14" width="160" height="52" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/><text x="816" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">APEX</text>
+<rect x="154.53125" y="105" width="102.9375" height="18" fill="#fff"/><text x="206.0" y="119" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Select Pay by</text>
+<rect x="178.5234375" y="124" width="54.953125" height="18" fill="#fff"/><text x="206.0" y="138" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Crypto</text>
+<line x1="104" y1="147" x2="279" y2="147" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
+<circle cx="119" cy="147" r="11" fill="#1a1a1a"/><text x="119" y="151.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+<rect x="344.4921875" y="166" width="79.015625" height="18" fill="#fff"/><text x="384.0" y="180" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Create QR</text>
+<rect x="335.4453125" y="185" width="97.109375" height="18" fill="#fff"/><text x="384.0" y="199" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Payment API</text>
+<line x1="282" y1="208" x2="457" y2="208" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
+<circle cx="297" cy="208" r="11" fill="#1a1a1a"/><text x="297" y="212.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+<rect x="507.1953125" y="227" width="109.609375" height="18" fill="#fff"/><text x="562.0" y="241" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Initiate Unified</text>
+<rect x="502.9296875" y="246" width="118.140625" height="18" fill="#fff"/><text x="562.0" y="260" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Payment for QR</text>
+<rect x="539.9296875" y="265" width="44.140625" height="18" fill="#fff"/><text x="562.0" y="279" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Code</text>
+<line x1="460" y1="288" x2="635" y2="288" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
+<circle cx="475" cy="288" r="11" fill="#1a1a1a"/><text x="475" y="292.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+<rect x="468.203125" y="307" width="135.59375" height="18" fill="#fff"/><text x="536.0" y="321" text-anchor="middle" font-size="15" font-weight="500" fill="#5f5f5f">QR link and expiry</text>
+<line x1="638" y1="330" x2="463" y2="330" stroke="#5f5f5f" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#g)"/>
+<circle cx="623" cy="330" r="11" fill="#5f5f5f"/><text x="623" y="334.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+<rect x="290.203125" y="349" width="135.59375" height="18" fill="#fff"/><text x="358.0" y="363" text-anchor="middle" font-size="15" font-weight="500" fill="#5f5f5f">QR link and expiry</text>
+<line x1="460" y1="372" x2="285" y2="372" stroke="#5f5f5f" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#g)"/>
+<circle cx="445" cy="372" r="11" fill="#5f5f5f"/><text x="445" y="376.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">5</text>
+<rect x="199.0" y="395" width="166" height="54" rx="6" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="282" y="416" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Show QR and</text>
+<text x="282" y="435" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">3-minute timer</text>
+<circle cx="199.0" cy="395" r="11" fill="#1a1a1a"/><text x="199.0" y="399.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">6</text>
+<rect x="250.9765625" y="466" width="266.046875" height="18" fill="#fff"/><text x="384.0" y="480" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Scan the QR and approve in Binance</text>
+<line x1="104" y1="489" x2="635" y2="489" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
+<circle cx="119" cy="489" r="11" fill="#1a1a1a"/><text x="119" y="493.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">7</text>
+<rect x="324.8203125" y="551" width="118.359375" height="18" fill="#fff"/><text x="384.0" y="565" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Payment Status</text>
+<rect x="368.8203125" y="570" width="30.359375" height="18" fill="#fff"/><text x="384.0" y="584" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">API</text>
+<line x1="282" y1="593" x2="457" y2="593" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
+<circle cx="297" cy="593" r="11" fill="#1a1a1a"/><text x="297" y="597.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">8</text>
+<rect x="325.625" y="612" width="64.75" height="18" fill="#fff"/><text x="358.0" y="626" text-anchor="middle" font-size="15" font-weight="500" fill="#5f5f5f">Pending</text>
+<line x1="460" y1="635" x2="285" y2="635" stroke="#5f5f5f" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#g)"/>
+<circle cx="445" cy="635" r="11" fill="#5f5f5f"/><text x="445" y="639.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">9</text>
+<rect x="496.765625" y="713" width="78.46875" height="18" fill="#fff"/><text x="536.0" y="727" text-anchor="middle" font-size="15" font-weight="500" fill="#E04A12">Webhook:</text>
+<rect x="497.390625" y="732" width="77.21875" height="18" fill="#fff"/><text x="536.0" y="746" text-anchor="middle" font-size="15" font-weight="500" fill="#E04A12">SUCCESS</text>
+<line x1="638" y1="755" x2="463" y2="755" stroke="#E04A12" stroke-width="1.8" marker-end="url(#h)"/>
+<circle cx="623" cy="755" r="11" fill="#E04A12"/><text x="623" y="759.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">10</text>
+<rect x="377.0" y="778" width="166" height="54" rx="6" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="460" y="799" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Set the order to</text>
+<text x="460" y="818" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Approved</text>
+<circle cx="377.0" cy="778" r="11" fill="#1a1a1a"/><text x="377.0" y="782.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">11</text>
+<rect x="320.0546875" y="849" width="75.890625" height="18" fill="#fff"/><text x="358.0" y="863" text-anchor="middle" font-size="15" font-weight="500" fill="#5f5f5f">Approved</text>
+<line x1="460" y1="872" x2="285" y2="872" stroke="#5f5f5f" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#g)"/>
+<circle cx="445" cy="872" r="11" fill="#5f5f5f"/><text x="445" y="876.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">12</text>
+<rect x="117.7734375" y="891" width="124.453125" height="18" fill="#fff"/><text x="180.0" y="905" text-anchor="middle" font-size="15" font-weight="500" fill="#5f5f5f">Success screen,</text>
+<rect x="134.765625" y="910" width="90.46875" height="18" fill="#fff"/><text x="180.0" y="924" text-anchor="middle" font-size="15" font-weight="500" fill="#5f5f5f">AED receipt</text>
+<line x1="282" y1="933" x2="107" y2="933" stroke="#5f5f5f" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#g)"/>
+<circle cx="267" cy="933" r="11" fill="#5f5f5f"/><text x="267" y="937.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">13</text>
+<rect x="508.265625" y="952" width="285.46875" height="18" fill="#fff"/><text x="651.0" y="966" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Create Transaction: purchase, success</text>
+<line x1="460" y1="975" x2="813" y2="975" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
+<circle cx="475" cy="975" r="11" fill="#1a1a1a"/><text x="475" y="979.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">14</text>
+<rect x="479.4140625" y="1030" width="113.171875" height="18" fill="#fff"/><text x="536.0" y="1044" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Webhook: FAIL</text>
+<rect x="493.015625" y="1049" width="85.96875" height="18" fill="#fff"/><text x="536.0" y="1063" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">and reason</text>
+<line x1="638" y1="1072" x2="463" y2="1072" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
+<circle cx="623" cy="1072" r="11" fill="#1a1a1a"/><text x="623" y="1076.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">15</text>
+<rect x="377.0" y="1095" width="166" height="54" rx="6" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="460" y="1116" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Set the order to</text>
+<text x="460" y="1135" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Declined</text>
+<circle cx="377.0" cy="1095" r="11" fill="#1a1a1a"/><text x="377.0" y="1099.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">16</text>
+<rect x="308.109375" y="1166" width="99.78125" height="18" fill="#fff"/><text x="358.0" y="1180" text-anchor="middle" font-size="15" font-weight="500" fill="#5f5f5f">Declined and</text>
+<rect x="330.421875" y="1185" width="55.15625" height="18" fill="#fff"/><text x="358.0" y="1199" text-anchor="middle" font-size="15" font-weight="500" fill="#5f5f5f">reason</text>
+<line x1="460" y1="1208" x2="285" y2="1208" stroke="#5f5f5f" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#g)"/>
+<circle cx="445" cy="1208" r="11" fill="#5f5f5f"/><text x="445" y="1212.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">17</text>
+<rect x="132.0234375" y="1227" width="95.953125" height="18" fill="#fff"/><text x="180.0" y="1241" text-anchor="middle" font-size="15" font-weight="500" fill="#5f5f5f">Payment not</text>
+<rect x="139.0234375" y="1246" width="81.953125" height="18" fill="#fff"/><text x="180.0" y="1260" text-anchor="middle" font-size="15" font-weight="500" fill="#5f5f5f">completed</text>
+<line x1="282" y1="1269" x2="107" y2="1269" stroke="#5f5f5f" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#g)"/>
+<circle cx="267" cy="1269" r="11" fill="#5f5f5f"/><text x="267" y="1273.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">18</text>
+<rect x="518.1640625" y="1288" width="265.671875" height="18" fill="#fff"/><text x="651.0" y="1302" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Create Transaction: purchase, failed</text>
+<line x1="460" y1="1311" x2="813" y2="1311" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
+<circle cx="475" cy="1311" r="11" fill="#1a1a1a"/><text x="475" y="1315.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">19</text>
+<rect x="502.1953125" y="1366" width="119.609375" height="18" fill="#fff"/><text x="562.0" y="1380" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Get Transaction</text>
+<rect x="538.546875" y="1385" width="46.90625" height="18" fill="#fff"/><text x="562.0" y="1399" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Detail</text>
+<line x1="460" y1="1408" x2="635" y2="1408" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
+<circle cx="475" cy="1408" r="11" fill="#1a1a1a"/><text x="475" y="1412.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">20</text>
+<rect x="376" y="1426" width="346" height="31" rx="4" fill="#F4F4F4" stroke="#9a9a9a" stroke-width="1"/>
+<text x="549.0" y="1446" text-anchor="middle" font-size="15" font-weight="500" fill="#333">MW handles the status as above</text>
+</svg>

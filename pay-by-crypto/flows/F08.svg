@@ -1,101 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 780" width="1010" height="780" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t_F08">
-<title id="t_F08">Cashier cancels on POS, before payment or with a payment in progress</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 772" width="1010" height="772" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t_F08">
+<title id="t_F08">Cashier cancels on POS</title>
 <defs><marker id="ah_F08" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E293B"/></marker><marker id="ahr_F08" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect width="1010" height="780" fill="#FFFFFF"/>
-<text x="30" y="30" font-size="17" font-weight="700" fill="#0F172A">F08  Cashier cancels on POS, before payment or with a payment in progress</text>
-<text x="30" y="50" font-size="12" fill="#475569">Pay by Crypto, draft based on Product Document v1.8. Dashed boxes are outside Geidea.</text>
-<line x1="125.0" y1="132" x2="125.0" y2="766" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect width="1010" height="772" fill="#FFFFFF"/>
+<text x="30" y="30" font-size="17" font-weight="700" fill="#0F172A">F08  Cashier cancels on POS</text>
+<text x="30" y="50" font-size="12" fill="#475569">Based on Functional Requirement Document v1.1. Dashed boxes are outside Geidea.</text>
+<line x1="125.0" y1="132" x2="125.0" y2="758" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="38.0" y="86" width="174" height="46" rx="10" fill="#F4F6F9" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="125.0" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Cashier</text>
-<line x1="315.0" y1="132" x2="315.0" y2="766" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="315.0" y1="132" x2="315.0" y2="758" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="228.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
 <text x="315.0" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">POS terminal app</text>
-<line x1="505.0" y1="132" x2="505.0" y2="766" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="505.0" y1="132" x2="505.0" y2="758" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="418.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
 <text x="505.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">MW</text>
 <text x="505.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">VAS Payments Middleware</text>
-<line x1="695.0" y1="132" x2="695.0" y2="766" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="695.0" y1="132" x2="695.0" y2="758" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="608.0" y="86" width="174" height="46" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
 <text x="695.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Zand BPG</text>
 <text x="695.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">External</text>
-<line x1="885.0" y1="132" x2="885.0" y2="766" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
-<rect x="798.0" y="86" width="174" height="46" rx="10" fill="#F4F6F9" stroke="#CBD5E1" stroke-width="1.5"/>
-<text x="885.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Customer</text>
-<text x="885.0" y="122" text-anchor="middle" font-size="10.5" fill="#475569">Payer</text>
+<line x1="885.0" y1="132" x2="885.0" y2="758" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="798.0" y="86" width="174" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="885.0" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">APEX</text>
 <g class="st" data-i="0">
 <line x1="125.0" y1="188" x2="313.0" y2="188" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F08)"/>
-<text x="220.0" y="166" text-anchor="middle" font-size="12" fill="#1E293B">Cancels the payment</text>
-<text x="220.0" y="182" text-anchor="middle" font-size="12" fill="#1E293B">before the result</text>
+<text x="220.0" y="166" text-anchor="middle" font-size="12" fill="#1E293B">Cancels before the</text>
+<text x="220.0" y="182" text-anchor="middle" font-size="12" fill="#1E293B">customer pays</text>
 <circle cx="139.0" cy="188" r="10" fill="#1D4ED8"/><text x="139.0" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">1</text>
 </g>
 <g class="st" data-i="1">
 <line x1="315.0" y1="222" x2="503.0" y2="222" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F08)"/>
-<text x="410.0" y="216" text-anchor="middle" font-size="12" fill="#1E293B">Cancel request</text>
+<text x="410.0" y="216" text-anchor="middle" font-size="12" fill="#1E293B">Cancel Payment API</text>
 <circle cx="329.0" cy="222" r="10" fill="#1D4ED8"/><text x="329.0" y="226" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">2</text>
 </g>
 <g class="st" data-i="2">
-<line x1="505.0" y1="256" x2="693.0" y2="256" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F08)"/>
-<text x="600.0" y="250" text-anchor="middle" font-size="12" fill="#1E293B">Cancel the QR</text>
-<circle cx="519.0" cy="256" r="10" fill="#1D4ED8"/><text x="519.0" y="260" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">3</text>
+<line x1="505.0" y1="272" x2="693.0" y2="272" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F08)"/>
+<text x="600.0" y="250" text-anchor="middle" font-size="12" fill="#1E293B">Cancel the QR, then get</text>
+<text x="600.0" y="266" text-anchor="middle" font-size="12" fill="#1E293B">the status</text>
+<circle cx="519.0" cy="272" r="10" fill="#1D4ED8"/><text x="519.0" y="276" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">3</text>
 </g>
 <g class="st" data-i="3">
-<rect x="20" y="278" width="970" height="24" rx="6" fill="#FEF3C7"/>
-<text x="30" y="294" font-size="12" font-weight="700" fill="#92400E">If the customer has not started the payment</text>
+<rect x="20" y="294" width="970" height="24" rx="6" fill="#FEF3C7"/>
+<text x="30" y="310" font-size="12" font-weight="700" fill="#92400E">If the payment is canceled at Zand</text>
 </g>
 <g class="st" data-i="4">
-<line x1="695.0" y1="332" x2="507.0" y2="332" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F08)"/>
-<text x="600.0" y="326" text-anchor="middle" font-size="12" fill="#1E293B">Canceled</text>
-<circle cx="681.0" cy="332" r="10" fill="#475569"/><text x="681.0" y="336" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">4</text>
+<line x1="695.0" y1="348" x2="507.0" y2="348" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F08)"/>
+<text x="600.0" y="342" text-anchor="middle" font-size="12" fill="#1E293B">Canceled</text>
+<circle cx="681.0" cy="348" r="10" fill="#475569"/><text x="681.0" y="352" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">4</text>
 </g>
 <g class="st" data-i="5">
-<line x1="505.0" y1="366" x2="317.0" y2="366" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F08)"/>
-<text x="410.0" y="360" text-anchor="middle" font-size="12" fill="#1E293B">Final status: Canceled</text>
-<circle cx="491.0" cy="366" r="10" fill="#475569"/><text x="491.0" y="370" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">5</text>
+<line x1="505.0" y1="382" x2="317.0" y2="382" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F08)"/>
+<text x="410.0" y="376" text-anchor="middle" font-size="12" fill="#1E293B">Canceled</text>
+<circle cx="491.0" cy="382" r="10" fill="#475569"/><text x="491.0" y="386" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">5</text>
 </g>
 <g class="st" data-i="6">
-<line x1="315.0" y1="400" x2="127.0" y2="400" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F08)"/>
-<text x="220.0" y="394" text-anchor="middle" font-size="12" fill="#1E293B">Payment canceled</text>
-<circle cx="301.0" cy="400" r="10" fill="#475569"/><text x="301.0" y="404" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">6</text>
+<line x1="505.0" y1="416" x2="883.0" y2="416" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F08)"/>
+<text x="695.0" y="410" text-anchor="middle" font-size="12" fill="#1E293B">Create Transaction: purchase, canceled</text>
+<circle cx="519.0" cy="416" r="10" fill="#1D4ED8"/><text x="519.0" y="420" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">6</text>
 </g>
 <g class="st" data-i="7">
-<rect x="20" y="422" width="970" height="24" rx="6" fill="#FEF3C7"/>
-<text x="30" y="438" font-size="12" font-weight="700" fill="#92400E">If the payment is already in progress</text>
+<rect x="430.0" y="440" width="340.0" height="26" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1"/>
+<text x="600.0" y="458" text-anchor="middle" font-size="12" fill="#1E293B">If a SUCCESS webhook arrives later: flow 6</text>
 </g>
 <g class="st" data-i="8">
-<line x1="695.0" y1="492" x2="507.0" y2="492" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F08)"/>
-<text x="600.0" y="470" text-anchor="middle" font-size="12" fill="#1E293B">Payment already in</text>
-<text x="600.0" y="486" text-anchor="middle" font-size="12" fill="#1E293B">progress</text>
-<circle cx="681.0" cy="492" r="10" fill="#475569"/><text x="681.0" y="496" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">7</text>
+<rect x="20" y="484" width="970" height="24" rx="6" fill="#FEF3C7"/>
+<text x="30" y="500" font-size="12" font-weight="700" fill="#92400E">If the customer has already paid</text>
 </g>
 <g class="st" data-i="9">
-<line x1="505.0" y1="542" x2="317.0" y2="542" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F08)"/>
-<text x="410.0" y="520" text-anchor="middle" font-size="12" fill="#1E293B">Payment in progress: wait</text>
-<text x="410.0" y="536" text-anchor="middle" font-size="12" fill="#1E293B">for the final status</text>
-<circle cx="491.0" cy="542" r="10" fill="#475569"/><text x="491.0" y="546" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">8</text>
+<line x1="695.0" y1="538" x2="507.0" y2="538" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F08)"/>
+<text x="600.0" y="532" text-anchor="middle" font-size="12" fill="#1E293B">SUCCESS</text>
+<circle cx="681.0" cy="538" r="10" fill="#475569"/><text x="681.0" y="542" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">7</text>
 </g>
 <g class="st" data-i="10">
-<line x1="315.0" y1="592" x2="127.0" y2="592" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F08)"/>
-<text x="220.0" y="570" text-anchor="middle" font-size="12" fill="#1E293B">Payment status is being</text>
-<text x="220.0" y="586" text-anchor="middle" font-size="12" fill="#1E293B">confirmed</text>
-<circle cx="301.0" cy="592" r="10" fill="#475569"/><text x="301.0" y="596" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">9</text>
+<line x1="505.0" y1="572" x2="317.0" y2="572" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F08)"/>
+<text x="410.0" y="566" text-anchor="middle" font-size="12" fill="#1E293B">Approved</text>
+<circle cx="491.0" cy="572" r="10" fill="#475569"/><text x="491.0" y="576" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">8</text>
 </g>
 <g class="st" data-i="11">
-<line x1="695.0" y1="626" x2="507.0" y2="626" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F08)"/>
-<text x="600.0" y="620" text-anchor="middle" font-size="12" fill="#1E293B">SUCCESS</text>
-<circle cx="681.0" cy="626" r="10" fill="#1D4ED8"/><text x="681.0" y="630" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">10</text>
+<line x1="315.0" y1="606" x2="127.0" y2="606" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F08)"/>
+<text x="220.0" y="600" text-anchor="middle" font-size="12" fill="#1E293B">Shows Approved</text>
+<circle cx="301.0" cy="606" r="10" fill="#475569"/><text x="301.0" y="610" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">9</text>
 </g>
 <g class="st" data-i="12">
-<line x1="505.0" y1="660" x2="317.0" y2="660" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F08)"/>
-<text x="410.0" y="654" text-anchor="middle" font-size="12" fill="#1E293B">Final status: Approved</text>
-<circle cx="491.0" cy="660" r="10" fill="#475569"/><text x="491.0" y="664" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">11</text>
+<rect x="20" y="628" width="970" height="24" rx="6" fill="#FEF3C7"/>
+<text x="30" y="644" font-size="12" font-weight="700" fill="#92400E">If the payment is in progress</text>
 </g>
 <g class="st" data-i="13">
-<line x1="315.0" y1="694" x2="883.0" y2="694" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F08)"/>
-<text x="600.0" y="688" text-anchor="middle" font-size="12" fill="#1E293B">Approved, AED receipt</text>
-<circle cx="329.0" cy="694" r="10" fill="#475569"/><text x="329.0" y="698" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">12</text>
+<line x1="505.0" y1="682" x2="317.0" y2="682" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ahr_F08)"/>
+<text x="410.0" y="676" text-anchor="middle" font-size="12" fill="#1E293B">Pending</text>
+<circle cx="491.0" cy="682" r="10" fill="#475569"/><text x="491.0" y="686" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">10</text>
 </g>
 <g class="st" data-i="14">
-<rect x="430.0" y="718" width="340.0" height="26" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1"/>
-<text x="600.0" y="736" text-anchor="middle" font-size="12" fill="#1E293B">No success by minute 4: flow 5. Late SUCCESS: flow 6</text>
+<line x1="315.0" y1="732" x2="503.0" y2="732" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F08)"/>
+<text x="410.0" y="710" text-anchor="middle" font-size="12" fill="#1E293B">Payment Status API, until</text>
+<text x="410.0" y="726" text-anchor="middle" font-size="12" fill="#1E293B">a final status</text>
+<circle cx="329.0" cy="732" r="10" fill="#1D4ED8"/><text x="329.0" y="736" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">11</text>
 </g>
 </svg>
