@@ -3,7 +3,7 @@
 <defs><marker id="ah_F03a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E293B"/></marker><marker id="ahr_F03a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
 <rect width="1390" height="968" fill="#FFFFFF"/>
 <text x="30" y="30" font-size="17" font-weight="700" fill="#0F172A">F03a  Ecommerce purchase: desktop QR and mobile Open Binance App</text>
-<text x="30" y="50" font-size="12" fill="#475569">Based on Functional Requirement Document v1.3. Dashed boxes are outside Geidea.</text>
+<text x="30" y="50" font-size="12" fill="#475569">Based on Functional Requirement Document v1.4. Dashed boxes are outside Geidea.</text>
 <line x1="125.0" y1="132" x2="125.0" y2="954" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="38.0" y="86" width="174" height="46" rx="10" fill="#F4F6F9" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="125.0" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Customer</text>
@@ -64,9 +64,9 @@
 </g>
 <g class="st" data-i="6">
 <rect x="230.0" y="414" width="170.0" height="58" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1"/>
-<text x="315.0" y="432" text-anchor="middle" font-size="12" fill="#1E293B">The customer cannot</text>
-<text x="315.0" y="448" text-anchor="middle" font-size="12" fill="#1E293B">change the payment</text>
-<text x="315.0" y="464" text-anchor="middle" font-size="12" fill="#1E293B">method</text>
+<text x="315.0" y="432" text-anchor="middle" font-size="12" fill="#1E293B">To change the method,</text>
+<text x="315.0" y="448" text-anchor="middle" font-size="12" fill="#1E293B">the customer cancels first</text>
+<text x="315.0" y="464" text-anchor="middle" font-size="12" fill="#1E293B">(flow 8)</text>
 </g>
 <g class="st" data-i="7">
 <line x1="315.0" y1="518" x2="503.0" y2="518" stroke="#1E293B" stroke-width="1.6" marker-end="url(#ah_F03a)"/>

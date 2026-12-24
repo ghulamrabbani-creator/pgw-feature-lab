@@ -29,5 +29,13 @@
       ],
       "html": "<strong>Go-live decision (05-Dec-2026).</strong> Pause and resume are not in go-live, so no collection becomes Skipped. The cancel pop-up has no pause option; it says: “Payment collection will continue until the customer signs the cancellation.” Go-live requirement: <a href=\"../go-live.html#GL-07\">GL-07</a>."
     }
+  ],
+  "pay-by-crypto/docs/product.html": [
+    {
+      "ids": [
+        "payment"
+      ],
+      "html": "<strong>Change (24-Dec-2026).</strong> The customer on HPP and Pay by Link can also cancel while the QR is valid, and then choose another payment method. This replaces the text on the HPP under \"No double payment\" and \"Cancel\" in this section. See <a href=\"requirements.html#cancel\">Functional requirements, section 5</a>."
+    }
   ]
 }

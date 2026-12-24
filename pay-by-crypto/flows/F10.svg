@@ -3,7 +3,7 @@
 <defs><marker id="ah_F10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E293B"/></marker><marker id="ahr_F10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
 <rect width="1010" height="746" fill="#FFFFFF"/>
 <text x="30" y="30" font-size="17" font-weight="700" fill="#0F172A">F10  Ecommerce refund from the PGW refund API, with webhook and status request</text>
-<text x="30" y="50" font-size="12" fill="#475569">Based on Functional Requirement Document v1.3. Dashed boxes are outside Geidea.</text>
+<text x="30" y="50" font-size="12" fill="#475569">Based on Functional Requirement Document v1.4. Dashed boxes are outside Geidea.</text>
 <line x1="125.0" y1="132" x2="125.0" y2="732" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="38.0" y="86" width="174" height="46" rx="10" fill="#F4F6F9" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="125.0" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Merchant system</text>
