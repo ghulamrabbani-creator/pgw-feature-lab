@@ -33,7 +33,7 @@ Light, calm product-UI look: white cards on a cool grey page, rounded corners, c
 Rule: green means money moving. Use it the same way on every visual page.
 
 ## Feature status (home page)
-Solutioning complete (green, check) · In the works (indigo, arrow) · To work on next (dashed, hatched, clock). Set in `tools/build_home.py`.
+Solutioning complete (green, check) · In the works (indigo, arrow) · In Pipeline (dashed, hatched, clock). Set in `tools/build_home.py`.
 Each product is one row, collapsed at first. Expand shows its documents, pages, note and systems. The product name opens its main page; a click on the rest of the row expands it.
 
 ## Type

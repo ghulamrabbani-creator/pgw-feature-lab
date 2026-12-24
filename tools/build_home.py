@@ -71,11 +71,17 @@ SECTIONS = [
             "note": "Product document for approval, functional requirements for sign-off.",
         },
     ]),
-    ("next", "To work on next", "Scoping and discovery.", [
+    ("next", "In Pipeline", "Scoping and discovery.", [
         {
             "name": "Pay by Bank", "href": "", "meta": "via Lean Technologies",
             "line": "Account-to-account payment through Open Finance; the customer approves in their bank app.",
             "systems": ["PGW", "APEX", "MA", "Merchant Portal", "Lean (new)"],
+            "docs": [], "pages": [], "note": "",
+        },
+        {
+            "name": "INR Payment Methods", "href": "", "meta": "via PayGlocal",
+            "line": "Customers from India pay with UPI or net banking on PayGlocal's hosted checkout; the merchant is paid in AED.",
+            "systems": ["PGW", "APEX", "MA", "Merchant Portal", "PayGlocal (new)"],
             "docs": [], "pages": [], "note": "",
         },
     ]),
@@ -90,7 +96,7 @@ ICONS = {
     "chev": '<path d="M4 6l4 4 4-4"/>',
     "search": '<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>',
 }
-LABEL = {"done": "Solutioning complete", "works": "In the works", "next": "To work on next"}
+LABEL = {"done": "Solutioning complete", "works": "In the works", "next": "In Pipeline"}
 
 
 def e(s):
