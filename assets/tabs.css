@@ -1,0 +1,8 @@
+/* Product tabs: the same four on every page of a product. Added by tools/add_product_tabs.py. */
+.product-tabs { background: #fff; border-bottom: 1px solid var(--border); }
+.product-tabs div { max-width: var(--page); margin: 0 auto; padding: 0 12px; display: flex; gap: 4px; overflow-x: auto; }
+.product-tabs a { flex: none; padding: 12px 12px 9px; font: 500 15px/1.5 var(--sans); color: var(--text-2); text-decoration: none; border-bottom: 3px solid transparent; }
+.product-tabs a:hover { color: var(--accent); }
+.product-tabs a:focus-visible { outline-offset: -3px; }
+.product-tabs a[aria-current] { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+@media (max-width: 600px) { .product-tabs div { padding: 0 6px; gap: 0; justify-content: space-between; } .product-tabs a { font-size: 13px; padding-inline: 6px; } }

@@ -58,6 +58,12 @@ Each product is one row, collapsed at first. Expand shows its documents, pages, 
 - Terms, decisions, versions and sources go in one closed section at the end.
 - Shared parts: `assets/steps.css`, `assets/steps.js`. First page: `mcp/hpp-simulator.html`.
 
+## Product tabs and tour (pilot: Pay by Crypto)
+- One front door for each product: `/<product>/` opens the overview (redirect in `vercel.json`).
+- The overview is a visual tour of six scenes: what it is, who is involved, how a payment works, how the money moves, what if something goes wrong, who does what. The last scene sends each team to its section.
+- The same four tabs on every page of the product: Overview, How it works, Rules and documents, For engineers. Set in `tools/product_tabs.json`; run `python3 tools/add_product_tabs.py` after a page or doc is rebuilt, then the search index.
+- The longer overview stays as `overview-details.html`, linked under the tour.
+
 ## Search
 - `assets/search.js` on every page (Ctrl/Cmd+K, "/", header button, home search box). Results jump to page + section and flash the target.
 - Index: `assets/search-index.js`, built by `python3 tools/build_search_index.py` from the rendered pages (includes content built by JavaScript and every `#try=` scenario link). Re-run after any page or doc change. It also adds missing ids to h2–h4 and the script tag to new pages.

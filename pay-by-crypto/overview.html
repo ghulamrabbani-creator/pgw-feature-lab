@@ -4,528 +4,214 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pay by Crypto overview · PGW Feature Lab</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/lab.css">
 <style>
-.tag.grey, .lab-footer { color: #475569; }
-img, svg { max-width: 100%; }
-
-.tag.grey, .lab-footer { color: #475569; }
-.ov { max-width: var(--page); margin: 0 auto; padding: 40px 24px 80px; }
-.ov h2 { font-family: var(--head); font-size: 26px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); margin: 0 0 6px; }
-.ov h3 { font-family: var(--head); font-size: 18px; font-weight: 700; color: var(--ink); margin: 0 0 6px; }
-.ov section { margin-top: 64px; scroll-margin-top: 80px; }
-.ov .intro { font-size: 17px; color: var(--text-2); max-width: 760px; margin: 0 0 24px; }
-.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
-.hero h1 { font-family: var(--head); font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; color: var(--ink); margin: 0 0 14px; }
-.hero .promise { font-family: var(--head); font-size: 24px; line-height: 1.35; color: var(--ink); max-width: 860px; margin: 0 0 10px; font-weight: 600; }
-.hero .promise em { font-style: normal; color: var(--money); }
-.hero p.lead2 { font-size: 17px; color: var(--text-2); max-width: 780px; margin: 0 0 28px; }
-.roles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.roles span { font-size: 14px; color: var(--text-2); margin-right: 4px; }
-.roles a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border-2); background: #fff; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; }
-.roles a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
-.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 1px 2px rgba(15,23,42,.04); padding: 24px; }
-.draft { font-size: 14px; color: var(--warn-fg); background: var(--warn-bg); border-radius: 8px; padding: 8px 12px; margin: 12px 0 0; }
-svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.ic { width: 18px; height: 18px; flex: none; }
-
-/* before / after */
-.ba { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-.ba .node { white-space: nowrap; }
-.ba .flow .col:last-child { flex-direction: row; flex-wrap: wrap; align-items: center; }
-.ba .card h3 { display: flex; align-items: center; gap: 8px; }
-.flow { display: flex; align-items: stretch; gap: 10px; margin-top: 16px; }
-.flow .col { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
-.node { border: 1px solid var(--border-2); border-radius: 10px; padding: 8px 12px; font-size: 14px; background: #fff; color: var(--ink); font-weight: 500; }
-.node small { display: block; font-weight: 400; color: var(--text-2); font-size: 13px; }
-.node.money { border-color: var(--money); background: var(--money-bg); }
-.node.held { border: 3px double var(--s-held); background: var(--s-held-bg); }
-.node.manual { border-style: dashed; }
-.arr { align-self: center; color: var(--text-2); }
-.arr svg { width: 22px; height: 22px; }
-.arr.money { color: var(--money); }
-.blocked { margin-top: 16px; display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--s-rejected); background: var(--s-rejected-bg); color: #9F1239; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
-.blocked svg { width: 18px; height: 18px; flex: none; margin-top: 2px; }
-.pains { margin: 14px 0 0; padding-left: 18px; color: var(--text); font-size: 15px; }
-.pains li { margin: 2px 0; }
-
-/* value columns */
-.vals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.val .who { font-family: var(--mono); font-size: 13px; color: var(--text-2); }
-.val h3 { margin-top: 6px; }
-.val ul { margin: 10px 0 0; padding-left: 18px; font-size: 15px; color: var(--text); }
-.val li { margin: 4px 0; }
-.val.p-c { border-top: 4px solid #94A3B8; }
-.val.p-p { border-top: 4px solid var(--accent); }
-.val.p-v { border-top: 4px solid var(--money); }
-.val.p-g { border-top: 4px solid #475569; }
-
-/* money */
-.money-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
-.sankey { width: 100%; height: auto; display: block; }
-.sankey text { stroke: none; font-family: var(--sans); }
-.sankey .lbl { fill: var(--ink); font-size: 18px; font-weight: 600; }
-.sankey .lbl.s { font-size: 16px; fill: #475569; }
-.sankey .amt { fill: var(--ink); font-family: var(--mono); font-size: 16px; font-weight: 500; }
-.sankey .sub { fill: #475569; font-size: 15px; }
-.sk-wrap { overflow-x: auto; }
-.sankey .n-src { fill: #94A3B8; stroke: none; }
-.sankey .n-money { fill: var(--money); stroke: none; }
-.sankey .n-kept { fill: #475569; stroke: none; }
-.sankey .b-money { fill: #047857; opacity: .16; stroke: none; }
-.sankey .b-kept { fill: #475569; opacity: .28; stroke: none; }
-.ledger { font-size: 15px; }
-.ledger table { width: 100%; border-collapse: collapse; }
-.ledger td { padding: 6px 0; border-top: 1px solid var(--border); vertical-align: top; }
-.ledger td.n { text-align: right; font-family: var(--mono); font-size: 14px; white-space: nowrap; padding-left: 10px; }
-.ledger tr.tot td { font-weight: 600; color: var(--ink); border-top: 2px solid var(--ink); }
-.earn { margin-top: 16px; border: 1px solid #CBD5E1; background: #F1F5F9; border-radius: 10px; padding: 12px 14px; }
-.earn b { font-family: var(--mono); font-size: 20px; color: var(--ink); }
-.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: var(--text-2); margin-top: 8px; }
-.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-
-/* steps */
-.rail { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; counter-reset: s; }
-.step { position: relative; padding: 0 16px 0 0; }
-.step .dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--head); font-weight: 700; color: #fff; background: var(--accent); position: relative; z-index: 1; }
-.step.held .dot { background: #fff; color: var(--s-held); border: 3px double var(--s-held); }
-.step.paid .dot { background: var(--money); }
-.step::before { content: ""; position: absolute; top: 19px; left: 40px; right: 0; height: 2px; background: var(--border-2); }
-.step:last-child::before { display: none; }
-.step h3 { margin: 14px 0 6px; font-size: 17px; }
-.step p { margin: 0; font-size: 15px; color: var(--text); }
-.step .sys { display: block; margin-top: 8px; font-size: 13px; color: var(--text-2); }
-.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
-.modes .card { padding: 18px 20px; }
-.modes p { margin: 4px 0 0; font-size: 15px; }
-.modes .eg { color: var(--text-2); font-size: 14px; margin-top: 8px; }
-
-/* safeguards */
-.guards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.guard { display: flex; gap: 12px; }
-.guard .ic-wrap { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; background: var(--money-bg); color: var(--money); flex: none; }
-.guard .ic-wrap svg { width: 18px; height: 18px; }
-.guard p { margin: 4px 0 0; font-size: 15px; color: var(--text); }
-
-/* marketing */
-.mk { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
-.mk blockquote { margin: 0; font-family: var(--head); font-size: 22px; line-height: 1.35; color: var(--ink); font-weight: 600; }
-.mk ul { margin: 8px 0 0; padding-left: 18px; }
-.mk li { margin: 6px 0; }
-.mk .label { font-size: 14px; color: var(--text-2); font-weight: 600; margin: 18px 0 2px; }
-.copy { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-2); background: #fff; color: var(--ink); font: 500 14px var(--sans); cursor: pointer; }
-.copy:hover { border-color: var(--accent); color: var(--accent); }
-.copy svg { width: 16px; height: 16px; }
-.dont li { color: #9F1239; }
-.dont li span { color: var(--text); }
-
-/* go deeper */
-.deeper { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.deeper a.card { display: block; text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s; }
-.deeper a.card:hover { border-color: #BFDBFE; box-shadow: 0 8px 24px rgba(15,23,42,.08); }
-.deeper .q { font-family: var(--head); font-size: 17px; font-weight: 700; color: var(--ink); }
-.deeper .p { font-size: 14px; color: var(--accent); margin-top: 6px; font-weight: 500; }
-.deeper .d { font-size: 15px; color: var(--text-2); margin-top: 4px; }
-.aud { font-size: 13px; color: var(--text-2); margin-top: 10px; }
-dl.gloss { display: grid; grid-template-columns: 200px 1fr; gap: 8px 20px; margin: 0; font-size: 15px; }
-dl.gloss dt { font-weight: 600; color: var(--ink); }
-dl.gloss dd { margin: 0; color: var(--text); }
-details.eng { margin-top: 16px; }
-details.eng summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: 14px 20px; }
-details.eng .rows { margin: 0 20px 20px; }
-details.eng a { text-decoration: underline; }
-.foot-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 15px; }
-.ov p a, .ov li a, .ov dd a { text-decoration: underline; text-underline-offset: 2px; }
-
-@media (max-width: 1100px) {
-  .vals { grid-template-columns: repeat(2, 1fr); }
-  .money-grid { grid-template-columns: minmax(0, 1fr); }
-  .guards { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 800px) {
-  .hero h1 { font-size: 34px; }
-  .hero .promise { font-size: 20px; }
-  .ba, .mk, .deeper, .modes { grid-template-columns: minmax(0, 1fr); }
-  .rail { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .step { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; padding: 0; }
-  .step::before { top: 40px; bottom: -18px; left: 19px; right: auto; width: 2px; height: auto; }
-  .step h3 { margin-top: 8px; }
-  .step p, .step .sys { grid-column: 2; }
-  .flow { flex-direction: column; }
-  .ba .flow .col:last-child { flex-direction: column; align-items: stretch; }
-  .ba .node { white-space: normal; }
-  .flow .arr { transform: rotate(90deg); }
-  dl.gloss { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .sankey { min-width: 680px; }
-  dl.gloss dd { margin-bottom: 10px; }
-}
-@media (max-width: 560px) {
-  .vals, .guards { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* Geidea Design System screens (tokens from the Lab's HPP and portal simulators) */
-.scr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
-.scr { min-width: 0; }
-.scr .cap { font-size: 14px; color: var(--text-2); margin: 10px 2px 0; }
-.scr .cap b { color: var(--ink); }
-.phone { background: #eef0f3; border-radius: 24px; padding: 12px; border: 1px solid var(--border-2); }
-.gh { --blue:#1554d1; --blue-h:#0f45ad; --gink:#1c2431; --sub:#6b7280; --line:#e3e6eb;
-  font-family: Montserrat, Arial, sans-serif; color: var(--gink); background: #fff; border-radius: 16px; padding: 16px 14px; font-size: 13px; min-height: 380px; }
-.gh .env { text-align: center; color: var(--sub); font-size: 11.5px; font-weight: 600; margin-bottom: 4px; }
-.gh h4 { text-align: center; font-size: 15px; font-weight: 700; margin: 0 0 10px; }
-.gh .amt { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; }
-.gh .amt .v { font-size: 18px; font-weight: 700; }
-.gh .m { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
-.gh .m.on { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
-.gh .rb { width: 15px; height: 15px; border-radius: 50%; border: 2px solid #c5cad3; flex: none; margin-top: 1px; position: relative; }
-.gh .m.on .rb { border-color: var(--blue); }
-.gh .m.on .rb::after { content: ""; position: absolute; inset: 2.5px; border-radius: 50%; background: var(--blue); }
-.gh .mt { font-weight: 600; } .gh .ms { color: var(--sub); font-size: 11px; margin-top: 2px; }
-.gh .qrbox { text-align: center; position: relative; margin: 6px 0 4px; }
-.gh .qrbox svg.qr { display: inline-block; border: 1px solid var(--line); border-radius: 8px; padding: 4px; width: 132px; height: 132px; }
-.gh .qrbox.blur svg.qr { filter: blur(5px); opacity: .55; }
-.gh .qrbox .over { position: absolute; inset: 22% 6% auto; background: #fff; border-radius: 10px; padding: 8px 10px; box-shadow: 0 4px 16px rgba(0,0,0,.12); font-size: 12px; line-height: 1.4; }
-.gh .timer { text-align: center; font-weight: 700; color: var(--blue); font-size: 13px; margin: 4px 0; }
-.gh .hint { text-align: center; color: var(--sub); font-size: 11.5px; line-height: 1.45; }
-.gh .paybtn { display: block; width: 100%; background: var(--blue); color: #fff; border: 0; border-radius: 999px; padding: 11px; font: 600 13px Montserrat, Arial, sans-serif; margin: 10px 0 4px; text-align: center; }
-.gh .bnbtn { display: block; width: 100%; background: #1c2431; color: #fff; border-radius: 10px; padding: 11px; font: 600 13px Montserrat, Arial, sans-serif; text-align: center; margin: 8px 0; }
-.gh .spin { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #dbe4f7; border-top-color: var(--blue); margin: 4px auto 6px; }
-.term { background: #2b3038; border-radius: 22px; padding: 14px 12px 22px; }
-.term .gh { border-radius: 10px; min-height: 360px; }
-.term .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-.term .keys span { height: 14px; border-radius: 4px; background: #444b55; }
-.gx { --blue:#1554d1; --blue-soft:#eef3ff; --ink:#1c2431; --sub:#6b7280; --line:#e6e8ec; --pill:#f3f4f6; --amber:#92400e; --amber-bg:#fff6e0;
-  font-family: Montserrat, Arial, sans-serif; color: var(--ink); font-size: 13px; background: #fff; border-radius: 12px; border: 1px solid var(--border-2); overflow: hidden; }
-.gx .gx-top { padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
-.gx .gx-top b { font-size: 14px; } .gx .mid { font-size: 11.5px; color: #4b5563; background: var(--pill); border-radius: 20px; padding: 4px 10px; }
-.gx .body { padding: 10px 16px 16px; }
-.gx table { width: 100%; border-collapse: collapse; }
-.gx th { text-align: left; font-size: 11.5px; color: var(--sub); font-weight: 500; padding: 6px 4px; border-bottom: 1px solid var(--line); }
-.gx td { padding: 7px 4px; border-bottom: 1px solid var(--line); font-size: 12px; }
-.gx .pill { display: inline-block; border-radius: 10px; padding: 2px 8px; font-size: 11px; background: #eef2f7; color: #40505f; }
-.gx .pill.amb { background: var(--amber-bg); color: var(--amber); }
-.gx .pill.ok { background: #e7f6ec; color: #166534; }
-.gx .banner { border-radius: 8px; padding: 8px 12px; font-size: 12px; margin-top: 10px; line-height: 1.45; background: var(--blue-soft); color: #1e3a8a; }
-.gx .trow { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; }
-.gx .tg { width: 38px; height: 22px; border-radius: 11px; background: var(--blue); position: relative; flex: none; }
-.gx .tg::after { content: ""; position: absolute; top: 2px; left: 18px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
-.gx .d { color: var(--sub); font-size: 11.5px; }
-.win { margin-top: 18px; }
-.win .bar { display: grid; grid-template-columns: 3fr 1fr; border-radius: 10px; overflow: hidden; font-size: 14px; }
-.win .bar div { padding: 12px 14px; }
-.win .bar .a { background: var(--accent-bg); color: #1E3A8A; border: 1px solid #BFDBFE; border-right: 0; border-radius: 10px 0 0 10px; }
-.win .bar .b { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid #FCD34D; border-radius: 0 10px 10px 0; }
-.win .ticks { display: grid; grid-template-columns: 3fr 1fr; font-family: var(--mono); font-size: 13px; color: #475569; margin-top: 6px; }
-.win .ticks span:last-child { display: flex; justify-content: space-between; }
-.gh .cxbtn { display: block; width: 100%; color: var(--blue); background: #fff; border: 1px solid var(--blue); border-radius: 999px; padding: 10px; font: 600 12.5px Montserrat, Arial, sans-serif; text-align: center; margin: 8px 0 4px; }
-.win .out { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 14px; }
-.win .out div { border-radius: 10px; padding: 10px 12px; font-size: 14px; border: 1px solid var(--border); background: #fff; }
-.win .out b { display: block; color: var(--ink); margin-bottom: 2px; }
-.days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
-.days .card { padding: 14px 16px; }
-.days .dname { font-family: var(--mono); font-size: 13px; color: var(--accent); }
-.days ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
-@media (max-width: 1000px) { .scr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .scr-grid, .win .out, .days { grid-template-columns: minmax(0, 1fr); } .win .bar { font-size: 13px; } }
-
-
-.methods { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; }
-.methods .m { border: 1px solid var(--border-2); background: #fff; border-radius: 999px; padding: 8px 16px; font-size: 15px; color: var(--text); }
-.methods .m.new { border: 2px solid var(--accent); background: var(--accent-bg); color: var(--ink); font-weight: 600; }
-.methods .m.new b { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--accent); margin-left: 6px; }
-.note { font-size: 15px; color: var(--text-2); margin: 12px 0 0; }
-.rails { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
-@media (max-width: 1100px) { .rails { grid-template-columns: minmax(0,1fr); } }
-.rails .card.crypto { border-color: var(--accent); }
-.rails .cap { font-size: 15px; color: var(--text-2); margin: 14px 0 0; }
-.node.chain { border: 1px dashed var(--accent); background: var(--accent-bg); }
-.ideas { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 20px; }
-.ideas .card { padding: 18px; } .ideas p { font-size: 14.5px; color: var(--text); margin: 4px 0 0; }
-.fit { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 2fr auto 1fr; align-items: center; gap: 8px; margin-top: 16px; }
-.fit .lane .who { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); margin: 0 0 6px; }
-.fit .geidea { border: 2px solid var(--accent); border-radius: 14px; padding: 12px; background: var(--accent-bg); }
-.fit .geidea .who { color: var(--accent); }
-.fit .gbox { display: flex; flex-direction: column; gap: 8px; }
-.fit .link { display: flex; flex-direction: column; align-items: center; font-size: 12px; color: var(--text-2); min-width: 56px; }
-.fit .link::after { content: ""; width: 48px; height: 2px; background: currentColor; margin-top: 4px; }
-.fit .link.money { color: var(--money); }
-@media (max-width: 1100px) { .ideas { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-@media (max-width: 900px) {
-  .fit { grid-template-columns: minmax(0,1fr); }
-  .fit .link { flex-direction: row; gap: 8px; justify-content: center; }
-  .fit .link::after { width: 2px; height: 20px; margin: 0; order: -1; }
-  .rails .flow { flex-wrap: wrap; }
-}
-@media (max-width: 560px) { .ideas { grid-template-columns: minmax(0,1fr); } }
+:root{--text2:var(--text-2);--line:var(--border-2);--soft:var(--border);--blue:var(--accent);--blue-bg:var(--accent-bg);--green:var(--money);--green-bg:var(--money-bg);--amber:var(--warn-fg);--amber-bg:#FFFBEB;--rose:var(--s-rejected)}
+main *{min-width:0}
+main h1,main h2,main h3,main p{margin:0}main h1,main h2,main h3{font-family:var(--head);color:var(--ink);letter-spacing:-.015em}
+main button{font:inherit;color:inherit;cursor:pointer}
+main{line-height:1.5}.w{max-width:1160px;margin:0 auto;padding-inline:20px}
+svg.i{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){main *,main *::before,main *::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="../assets/tabs.css">
 </head>
 <body>
 <header class="lab-header"><div class="inner">
 <a class="lab-brand" href="../"><span>pgw/</span>Feature Lab</a>
-<nav class="lab-crumbs"><a href="./">Pay by Crypto</a> / Overview</nav>
+<nav class="lab-crumbs">Pay by Crypto / Overview</nav>
 </div></header>
-<main class="ov">
-<div class="hero">
-<div class="meta"><span class="tag warn">For approval</span><span class="tag grey">Reflects product doc v2.1</span></div>
-<h1>Pay by Crypto</h1>
-<p class="promise">A new way to pay: from a Binance account. <em>The merchant still sells and is paid in AED.</em></p>
-<p class="lead2">For Geidea merchants on POS, HPP and Pay by Link in the UAE. Zand Bank receives the stablecoin, screens the payer, converts to AED and settles Geidea. Geidea and the merchant never hold crypto.</p>
-<nav class="roles" aria-label="Start here by role"><span>Start here:</span>
-<a href="#adds">Business</a><a href="#marketing">Marketing</a><a href="#safeguards">Compliance &amp; Risk</a><a href="#money">Finance</a><a href="flows.html">Operations</a><a href="#engineering">Engineering</a>
-</nav>
-</div>
+<!-- product tabs --><nav class="product-tabs" aria-label="Pay by Crypto pages"><div><a href="overview.html" aria-current="page">Overview</a><a href="flows.html">How it works</a><a href="docs/product.html">Rules and documents</a><a href="docs/requirements.html">For engineers</a></div></nav><!-- /product tabs -->
+<style>
+.name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-block:22px 14px}.name h1{font-size:28px}.name p{color:var(--text2)}
+.more-links{font-size:14px;color:var(--text2);padding:18px 2px 48px;display:grid;gap:4px}
+</style>
+<style>
+.stage{background:var(--card);border:1px solid var(--soft);border-radius:18px;box-shadow:0 8px 30px rgba(15,23,42,.06);overflow:hidden}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--soft)}
+.steps button{border:0;background:none;padding:14px 12px 12px;text-align:left;font-size:14px;font-weight:500;color:var(--text2);border-top:4px solid var(--soft);line-height:1.3}
+.steps button.done{border-color:#93C5FD}.steps button[aria-current]{border-color:var(--blue);color:var(--blue);font-weight:600;background:var(--blue-bg)}
+.steps button:hover{color:var(--blue)}
+.scene{display:none;padding:30px 34px 26px;min-height:476px}.scene.on{display:flex;flex-direction:column}
+.scene h2{font-size:clamp(24px,3.2vw,34px);line-height:1.15;max-width:24em;outline:0}.scene h2+p{margin-top:8px;font-size:18px;color:var(--text2);max-width:44em}
+.pic{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:26px}
+.go{display:flex;align-items:center;gap:12px;padding:14px 20px;border-top:1px solid var(--soft);background:#F8FAFC}
+.go span{margin:0 auto;font-size:14px;color:var(--text2)}
+.btn{min-height:46px;padding:0 24px;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:600}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}.btn:hover{border-color:var(--blue)}.btn.main:hover{background:#1E40AF}.btn[disabled]{visibility:hidden}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.on .a{animation:up .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n,0)*.28s + .15s)}
+@media(max-width:760px){.w{padding-inline:14px}.steps button{padding:0;height:8px;font-size:0;border-top-width:8px}.scene{padding:22px 18px 20px;min-height:560px}.scene h2+p{font-size:16.5px}.go{padding:12px 14px;position:sticky;bottom:0}.name{padding-block:16px 12px}.name h1{font-size:24px}.pic{padding-top:20px}}
+</style>
+<main class="w">
+<div class="name"><h1>Pay by Crypto</h1><p>The product in six pictures. About 2 minutes. <span class="tag warn">For approval</span></p></div>
+<div class="stage">
+<div class="steps" id="steps"></div>
 
-<section id="adds">
-<h2 id="one-more-way-to-pay">One more way to pay</h2>
-<p class="intro">Pay by Crypto is a new payment method next to the cards and other methods that a Geidea merchant already accepts. Customers who hold crypto can now pay with it. The merchant still sells and is paid in AED.</p>
-<div class="methods" role="img" aria-label="Payment options on the HPP and POS: cards, wallets and other methods, plus the new Pay by Crypto">
-<span class="m">Cards</span><span class="m">Digital wallets</span><span class="m">Other payment methods</span><span class="m new">Pay by Crypto <b>new</b></span>
-</div>
-<p class="note">On the HPP, Pay by Link and the POS terminal in the UAE.</p>
+<style>
+.line{display:grid;grid-auto-flow:column;grid-auto-columns:auto;align-items:center}
+.node{display:grid;justify-items:center;text-align:center;gap:8px}
+.node i{display:grid;place-items:center;width:104px;height:104px;border-radius:28px;background:var(--blue-bg);color:var(--blue);border:2px solid #BFDBFE}
+.node b{font-family:var(--head);font-size:18px;color:var(--ink)}.node small{font-size:15px;color:var(--text2);line-height:1.4;max-width:12.5em}
+.node.g i{background:var(--green-bg);color:var(--green);border-color:#A7F3D0}.node.x i{background:#F1F5F9;color:#334155;border-color:var(--line)}
+.wire{position:relative;height:4px;min-width:36px;background:var(--soft);border-radius:9px;margin-bottom:62px}
+.big{grid-template-columns:150px minmax(60px,1fr) 150px minmax(60px,1fr) 150px minmax(60px,1fr) 150px;align-items:start;max-width:1060px;width:100%;margin:auto}.big .wire{margin:61px 0 0}.big .node i{width:126px;height:126px;border-radius:34px}.big svg.i{width:62px;height:62px;stroke-width:1.7}
+.pill{position:absolute;top:50%;left:0;translate:-50% -50%;padding:6px 14px;border-radius:99px;font-weight:600;font-size:15px;color:#fff;background:var(--blue);white-space:nowrap;box-shadow:0 4px 12px rgba(15,23,42,.18)}
+.pill.m{background:var(--green)}
+@keyframes ride{0%{left:8%;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:92%;opacity:0}}
+@keyframes rest{from{opacity:0}}
+.wire .pill{left:50%}.on .wire .ride{animation:ride 1.4s ease-in-out var(--d,0s) backwards,rest .4s calc(var(--d,0s) + 1.4s) backwards}
+@media(max-width:760px){.node i{width:76px;height:76px;border-radius:22px}svg.i{width:38px;height:38px}}
+@media(max-width:960px){.big{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}.big .node i{width:76px;height:76px;border-radius:22px}.big svg.i{width:38px;height:38px}.big .wire{width:4px;height:52px;min-width:0;margin:6px auto}
+@keyframes ride{0%{left:50%;top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:50%;top:100%;opacity:0}}}
+</style>
+<section class="scene" id="what-it-is" data-t="What it is">
+<h2 id="the-customer-pays-from-binance-the-merchant-is-paid-in-aed" tabindex="-1">The customer pays from Binance. The merchant is paid in AED.</h2>
+<p>It works online and in store, for Geidea merchants in the UAE. Geidea and the merchant never hold crypto.</p>
+<div class="pic"><div class="line big">
+<div class="node a"><i><svg class="i" viewBox="0 0 48 48"><use href="#phone"/></svg></i><b>Customer</b><small>Pays with a stablecoin</small></div>
+<div class="wire"><span class="pill ride">Stablecoin</span></div>
+<div class="node x a" style="--n:1"><i><svg class="i" viewBox="0 0 48 48"><use href="#bank"/></svg></i><b>Zand Bank</b><small>Converts it to AED</small></div>
+<div class="wire"><span class="pill m ride" style="--d:1.2s">AED</span></div>
+<div class="node a" style="--n:2"><i><svg class="i" viewBox="0 0 48 48"><use href="#hub"/></svg></i><b>Geidea</b><small>Receives AED and pays the merchant</small></div>
+<div class="wire"><span class="pill m ride" style="--d:2.4s">AED</span></div>
+<div class="node g a" style="--n:3"><i><svg class="i" viewBox="0 0 48 48"><use href="#shop"/></svg></i><b>Merchant</b><small>Sells and is paid in AED</small></div>
+</div></div>
 </section>
 
-<section id="crypto">
-<h2 id="what-a-crypto-payment-is">What a crypto payment is</h2>
-<p class="intro">The customer sends a digital asset from a crypto account. There is no card, no card scheme and no issuing bank in the payment.</p>
-<div class="rails">
-<div class="card">
-<h3 id="a-card-payment">A card payment</h3>
-<div class="flow">
-<div class="col"><div class="node">Customer<small>pays by card</small></div></div><div class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-<div class="col"><div class="node">Geidea<small>acquirer</small></div></div><div class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-<div class="col"><div class="node">Card scheme<small>Visa, Mastercard</small></div></div><div class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-<div class="col"><div class="node">Issuing bank<small>approves or declines</small></div></div>
-</div>
-<p class="cap">A bank authorizes the payment. The cardholder can dispute it later through the scheme.</p>
-</div>
-<div class="card crypto">
-<h3 id="a-crypto-payment">A crypto payment</h3>
-<div class="flow">
-<div class="col"><div class="node">Customer<small>Binance account</small></div></div><div class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-<div class="col"><div class="node chain">Blockchain<small>records the transfer</small></div></div><div class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-<div class="col"><div class="node held">Zand BPG<small>receives, screens, converts</small></div></div><div class="arr money"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-<div class="col"><div class="node money">Geidea<small>receives AED</small></div></div>
-</div>
-<p class="cap">The customer approves the transfer in Binance. The blockchain records it. No bank or card scheme authorizes it, and the customer cannot reverse it. Only a refund returns the funds.</p>
-</div>
-</div>
-<div class="ideas">
-<div class="card"><h3 id="stablecoin">Stablecoin</h3><p>A digital asset with a value fixed to a currency. USDT and USDC follow the US dollar. Binance converts other assets for the customer.</p></div>
-<div class="card"><h3 id="blockchain">Blockchain</h3><p>A shared public ledger. A transfer on it is final once the network confirms it. The customer pays a small network fee to Binance.</p></div>
-<div class="card"><h3 id="crypto-exchange-account">Crypto exchange account</h3><p>Binance holds the customer’s assets, like a bank account for crypto. The customer approves the payment in the Binance app.</p></div>
-<div class="card"><h3 id="no-chargeback">No chargeback</h3><p>There is no scheme dispute process. Geidea handles disputes as the acquirer, and Zand supplies evidence. <a href="docs/product.html#disputes">Section 7</a>.</p></div>
-</div>
-
-<h3 id="where-geidea-fits" style="margin:32px 0 6px">Where Geidea fits</h3>
-<p class="note" style="margin:0 0 4px">Geidea creates the order, shows the QR, gets the result and pays the merchant. Geidea never holds crypto.</p>
-<div class="fit" role="img" aria-label="Customer pays from Binance over the blockchain to Zand BPG, which converts to AED and settles Geidea. Geidea runs the payment page, POS, MW and APEX, and pays the merchant in AED.">
-<div class="lane"><div class="who">Customer</div><div class="node">Binance app<small>scans the QR, approves</small></div></div>
-<div class="link"><span>stablecoin</span></div>
-<div class="lane"><div class="who">Network</div><div class="node chain">Blockchain<small>records the transfer</small></div></div>
-<div class="link"><span>stablecoin</span></div>
-<div class="lane"><div class="who">Provider</div><div class="node held">Zand BPG<small>screens the payer, converts to AED</small></div></div>
-<div class="link money"><span>AED, T+1</span></div>
-<div class="lane geidea"><div class="who">Geidea, the acquirer</div>
-<div class="gbox"><div class="node">HPP, Pay by Link, POS<small>show the QR, the timer and the result</small></div>
-<div class="node">MW<small>the one connection to Zand: order, status, refunds</small></div>
-<div class="node money">APEX<small>records, prices, pays</small></div></div></div>
-<div class="link money"><span>AED, from T+2</span></div>
-<div class="lane"><div class="who">Merchant</div><div class="node money">Paid in AED<small>price less MDR</small></div></div>
-</div>
-<p class="note">Zand processes the payments on the Solana network. Typical end-to-end time is 20 to 30 seconds. <a href="docs/product.html#how-it-works">Section 2</a>, <a href="flows.html#system-map">system map</a>.</p>
+<style>
+.cast{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start;position:relative;display:grid}
+.cast::before{content:"";position:absolute;left:10%;right:10%;top:50px;height:4px;background:var(--soft)}
+.cast .node{position:relative}
+@media(max-width:760px){.cast{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);gap:12px}.cast::before{left:36px;right:auto;top:30px;bottom:30px;width:4px;height:auto}.cast .node{grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;gap:0 14px;align-items:center}.cast .node i{grid-row:span 2}.cast small{max-width:none;align-self:start}.cast b{align-self:end}}
+</style>
+<section class="scene" id="who-is-involved" data-t="Who is involved">
+<h2 id="five-parties-each-with-a-clear-role" tabindex="-1">Five parties, each with a clear role.</h2>
+<p>Geidea is the acquirer. Zand receives the crypto, so Geidea never touches it.</p>
+<div class="pic"><div class="line cast" id="cast"></div></div>
 </section>
 
-<section id="value">
-<h2 id="what-each-party-gets">What each party gets</h2>
-<p class="intro">Claims marked Draft are not in the product document yet.</p>
-<div class="vals">
-<div class="card val p-c"><div class="who">Customer</div><h3 id="pay-from-binance">Pay from Binance</h3><ul><li>Scan a QR, or tap Open Binance App on a phone.</li><li>Pay with USDT or USDC. Binance converts other assets.</li><li>Approve in Binance with passkey or biometric.</li></ul></div>
-<div class="card val p-p"><div class="who">Merchant</div><h3 id="no-crypto-to-handle">No crypto to handle</h3><ul><li>Sells and is paid in AED, in the usual payout.</li><li>Sees the transactions in the Merchant Portal.</li><li>Can take payments from customers who prefer crypto. <span class="tag warn">Draft</span></li></ul></div>
-<div class="card val p-v"><div class="who">Zand Bank</div><h3 id="provides-the-service">Provides the service</h3><ul><li>Receives the stablecoin and screens the payer.</li><li>Converts to AED and settles Geidea T+1.</li></ul></div>
-<div class="card val p-g"><div class="who">Geidea</div><h3 id="a-new-payment-method">A new payment method</h3><ul><li>MDR on each Pay by Crypto payment.</li><li>Acquirer: onboards the merchants and owns the relationship.</li><li>One integration for POS and ecommerce, in MW.</li><li>A reason for merchants to choose Geidea. <span class="tag warn">Draft</span></li></ul></div>
-</div>
+<style>
+.seg{display:inline-flex;align-self:center;border:1px solid var(--line);border-radius:99px;padding:4px;background:#F8FAFC;margin-bottom:20px}
+.seg button{border:0;background:none;border-radius:99px;padding:9px 20px;font-weight:600;color:var(--text2)}.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.shot{display:grid;gap:12px;align-content:start;justify-items:center;text-align:center}
+.dev{width:100%;max-width:184px;height:212px;border:7px solid #1E293B;border-radius:24px;background:#fff;padding:14px 12px;display:grid;align-content:center;justify-items:center;gap:9px;font-size:13.5px}
+.dev b{font-family:var(--head);font-size:17px;color:var(--ink)}.dev .r{width:100%;border:1px solid var(--soft);border-radius:9px;padding:8px 10px;text-align:left}.dev .r.y{border:2px solid var(--blue);background:var(--blue-bg);font-weight:600;color:var(--blue)}
+.dev svg.q{width:92px;height:92px}.dev u{text-decoration:none;color:var(--blue);font-weight:600;border:1px solid #BFDBFE;border-radius:99px;padding:5px 10px;font-size:13px}
+.dev .ok{width:58px;height:58px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}.dev .ok svg{width:32px;height:32px;stroke-width:4}
+.dev.bn{border-color:#334155;background:#0F172A;color:#E2E8F0}.dev.bn b{color:#fff}.dev.bn u{background:#FACC15;color:#0F172A;border:0;padding:8px 20px}
+.shot p{font-weight:500;color:var(--ink);line-height:1.4;max-width:15em}
+.store .dev:not(.bn){border-radius:14px;border-bottom-width:30px}
+@media(max-width:760px){.shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.dev{height:190px;padding:10px 8px}.dev svg.q{width:76px;height:76px}.shot p{font-size:15px}.dev u{font-size:13px;padding:4px 8px}}
+</style>
+<section class="scene" id="how-a-payment-works" data-t="How a payment works">
+<h2 id="scan-approve-done" tabindex="-1">Scan, approve, done.</h2>
+<p id="payline">The price is always in AED. The customer has a few minutes to scan and approve.</p>
+<div class="pic"><div class="seg" role="group" aria-label="Where the customer pays"><button type="button" aria-pressed="true" data-m="online">Online</button><button type="button" aria-pressed="false" data-m="store">In store</button></div>
+<div class="shots" id="shots"></div></div>
 </section>
 
-<section id="money">
-<h2 id="where-the-money-goes">Where the money goes</h2>
-<p class="intro">Merchant data and amounts are illustrative. A fee example is in <a href="docs/product.html#fees">section 8.3</a>. <span class="tag warn">Illustrative</span></p>
-<div class="card">
-<div class="flow">
-<div class="col"><div class="node">Customer<small>pays the crypto amount plus a Binance network fee</small></div></div><div class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-<div class="col"><div class="node held">Zand BPG<small>converts to AED</small></div></div><div class="arr money"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-<div class="col"><div class="node money">Geidea account at Zand<small>AED, net of Zand fees and refunds</small></div></div><div class="arr money"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-<div class="col"><div class="node money">Geidea account at ENBD<small>Finance moves the funds daily</small></div></div><div class="arr money"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-<div class="col"><div class="node money">Merchant<small>price less MDR</small></div></div>
-</div>
-<p style="font-size:14px;color:var(--text-2);margin:12px 0 0">The Binance network fee is set by Binance. It is not part of the Geidea or Zand fees. Section 2.</p>
-</div>
-<div class="days">
-<div class="card"><div class="dname">Monday (T)</div><ul><li>Customer pays by crypto.</li><li>Cut-off at midnight UAE time.</li></ul></div>
-<div class="card"><div class="dname">Tuesday (T+1)</div><ul><li>16:00 UAE time: Zand credits Geidea and issues the settlement file.</li><li>MW processes the file and sends the PTLF to APEX the same evening.</li></ul></div>
-<div class="card"><div class="dname">Wednesday (D, T+2)</div><ul><li>APEX matches the PTLF and prices the Monday crypto payments.</li><li>One payout: Monday crypto and Tuesday card payments.</li></ul></div>
-</div>
-<p style="margin:14px 0 0;font-size:15px">Risk &amp; Compliance sets the settlement frequency for each merchant. The earliest payout is T+2. <a href="docs/product.html#payout-rules">Section 8.2</a>, <a href="flows.html#F16a">Flow 16</a>.</p>
+<style>
+.flow{display:grid;gap:14px;max-width:940px;width:100%;margin:auto}
+.mrow{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:center}
+.mrow>div:first-child b{display:block;font-family:var(--head);font-size:17px;color:var(--ink)}.mrow>div:first-child small{font-size:14px;color:var(--text2)}
+.bar{height:58px;border-radius:12px;background:var(--green);color:#fff;font:700 22px var(--head);display:flex;align-items:center;padding:0 18px;transform-origin:left}
+.bars{display:flex;gap:8px;align-items:center}.cut{flex:1;font-size:15px;font-weight:500;color:var(--amber);background:var(--amber-bg);border:1px dashed #F59E0B;border-radius:12px;min-height:58px;display:flex;align-items:center;padding:6px 12px;line-height:1.3}
+.mrow:first-child .bar{background:var(--blue)}
+@keyframes grow{from{transform:scaleX(0)}}.on .bar{animation:grow .7s cubic-bezier(.2,.8,.2,1) calc(var(--n)*.55s + .1s) backwards}.on .cut{animation:up .4s calc(var(--n)*.55s + .6s) backwards}
+.note{margin-top:18px;font-size:14.5px;color:var(--text2);text-align:center}
+@media(max-width:760px){.mrow{grid-template-columns:minmax(0,1fr);gap:6px}.mrow>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.bar{height:50px;font-size:19px;padding:0 14px}.cut{min-height:50px;font-size:14px;padding:6px 10px}}
+</style>
+<section class="scene" id="how-the-money-moves" data-t="How the money moves">
+<h2 id="the-money-reaches-the-merchant-with-the-card-payments" tabindex="-1">The money reaches the merchant with the card payments.</h2>
+<p>Zand and Geidea each keep their fee on the way. The merchant gets one payout for crypto and cards.</p>
+<div class="pic"><div class="flow">
+<div class="mrow" style="--n:0"><div><b>Customer pays</b><small>Day of the payment</small></div><div class="bars"><div class="bar" style="width:100%">AED 100</div></div></div>
+<div class="mrow" style="--n:1"><div><b>Zand pays Geidea</b><small>Next business day</small></div><div class="bars"><div class="bar" style="width:74%">AED 99</div><div class="cut">Zand fee: AED 1</div></div></div>
+<div class="mrow" style="--n:2"><div><b>Geidea pays merchant</b><small>From two days after</small></div><div class="bars"><div class="bar" style="width:74%">AED 98</div><div class="cut">Geidea margin: AED 1</div></div></div>
+</div><p class="note">Example amounts only, without VAT. The bars are not to scale.</p></div>
 </section>
 
-<section id="how">
-<h2 id="how-it-works">How it works</h2>
-<p class="intro">Onboarding happens once per merchant. Steps 2 to 5 happen for every payment.</p>
-<div class="rail">
-<div class="step"><div class="dot">1</div><h3 id="set-up-once">Set up once</h3><p>Sales adds the product in MA. Risk approves the merchant. Operations registers the MID through APM Hub, and Zand activates it. Then the method is enabled on POS and ecommerce.</p><span class="sys">MA, APM Hub, MW, Zand, PGW, TMS</span></div>
-<div class="step"><div class="dot">2</div><h3 id="the-qr-appears">The QR appears</h3><p>The channel asks MW for a payment in AED. MW creates the order at Zand and returns the QR.</p><span class="sys">PGW or POS, MW, Zand</span></div>
-<div class="step held"><div class="dot">3</div><h3 id="the-customer-approves">The customer approves</h3><p>The customer approves in Binance. Zand screens the payer and confirms the result to MW.</p><span class="sys">Binance, Zand, MW</span></div>
-<div class="step"><div class="dot">4</div><h3 id="success-in-aed">Success in AED</h3><p>The channel shows success and the AED receipt. MW sends the transaction to APEX.</p><span class="sys">PGW or POS, MW, APEX</span></div>
-<div class="step paid"><div class="dot">5</div><h3 id="the-merchant-is-paid">The merchant is paid</h3><p>Zand credits AED T+1. APEX pays the merchant from T+2.</p><span class="sys">Zand, APEX</span></div>
-</div>
-<div class="win card" style="margin-top:20px">
-<h3 id="the-4-minute-payment-window">The 4-minute payment window</h3>
-<div class="bar" role="img" aria-label="Payment window: QR scannable from minute 0 to 3, confirming from minute 3 to 4"><div class="a">Minutes 0 to 3: the QR can be scanned, with a 3-minute timer</div><div class="b">3 to 4: confirming, 1-minute timer</div></div>
-<div class="ticks"><span>0, QR created</span><span><span>3</span><span>4</span></span></div>
-<div class="out">
-<div><b>Cancel before minute 3</b>On HPP the customer can choose another payment method. On POS the cashier can cancel.</div>
-<div><b>Success before minute 4</b>The order is paid.</div>
-<div><b>No success at minute 4</b>MW sets the order to Timed out. The customer sees a failed payment.</div>
-<div><b>SUCCESS arrives later</b>MW refunds the customer automatically. The order status does not change.</div>
-</div>
-<p style="font-size:14px;color:var(--text-2);margin:12px 0 0">Times count from QR creation. <a href="docs/product.html#payment">Section 4</a>, <a href="docs/product.html#late-payments">Section 5</a>, <a href="flows.html#F05">Flow 5</a>, <a href="flows.html#F06">Flow 6</a>, <a href="flows.html#F08">Flow 8</a>.</p>
-</div>
-<h3 id="what-people-see" style="margin:28px 0 0">What people see <span class="tag warn">Illustrative</span></h3>
-<p style="font-size:15px;color:var(--text-2);margin:4px 0 0">Drawn with the Geidea Design System. Names, amounts and MIDs are dummy values. Screen wording other than the Merchant Portal message is a proposal.</p>
-<div class="scr-grid"><div class="scr"><div class="phone"><div class="gh">
-<div class="env">Demo Store</div><h4 id="pay-aed-150-00">Pay AED 150.00</h4>
-<div class="m"><span class="rb"></span><div><div class="mt">Card</div><div class="ms">Visa, Mastercard</div></div></div>
-<div class="m on"><span class="rb"></span><div><div class="mt">Pay by Crypto</div><div class="ms">From your Binance account</div></div></div>
-<div class="qrbox"><svg class="qr" viewBox="0 0 132 132" width="132" height="132" role="img" aria-label="Sample QR code, illustrative and not scannable"><rect width="132" height="132" fill="#fff"/><rect x="0.00" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="0.00" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="0.00" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="0.00" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="0.00" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="5.28" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="5.28" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="10.56" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="10.56" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="10.56" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="15.84" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="15.84" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="26.40" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="26.40" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="31.68" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="31.68" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="0.00" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="15.84" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="36.96" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="0.00" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="21.12" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="0.00" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="21.12" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="15.84" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="36.96" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="0.00" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="21.12" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="15.84" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="0.00" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="15.84" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="36.96" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="0.00" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="21.12" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="36.96" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="0.0" y="0.0" width="36.96" height="36.96" fill="#1c2431"/><rect x="5.28" y="5.28" width="26.400000000000002" height="26.400000000000002" fill="#fff"/><rect x="10.56" y="10.56" width="15.84" height="15.84" fill="#1c2431"/><rect x="95.04" y="0.0" width="36.96" height="36.96" fill="#1c2431"/><rect x="100.32000000000001" y="5.28" width="26.400000000000002" height="26.400000000000002" fill="#fff"/><rect x="105.60000000000001" y="10.56" width="15.84" height="15.84" fill="#1c2431"/><rect x="0.0" y="95.04" width="36.96" height="36.96" fill="#1c2431"/><rect x="5.28" y="100.32000000000001" width="26.400000000000002" height="26.400000000000002" fill="#fff"/><rect x="10.56" y="105.60000000000001" width="15.84" height="15.84" fill="#1c2431"/></svg></div><div class="timer">02:41</div>
-<p class="hint">Scan with the Binance app and approve the payment.</p>
-<span class="cxbtn">Cancel and choose another method</span>
-</div></div><p class="cap"><b>HPP on a desktop.</b> The customer scans the QR with the phone, or cancels and chooses another method. <a href="flows.html#F08">Flow 8</a>.</p></div><div class="scr"><div class="phone"><div class="gh">
-<div class="env">Demo Store</div><h4 id="pay-aed-150-00-2">Pay AED 150.00</h4>
-<div class="m on"><span class="rb"></span><div><div class="mt">Pay by Crypto</div><div class="ms">From your Binance account</div></div></div>
-<div class="qrbox"><svg class="qr" viewBox="0 0 132 132" width="132" height="132" role="img" aria-label="Sample QR code, illustrative and not scannable"><rect width="132" height="132" fill="#fff"/><rect x="0.00" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="0.00" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="0.00" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="0.00" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="0.00" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="5.28" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="5.28" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="10.56" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="10.56" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="10.56" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="15.84" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="15.84" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="26.40" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="26.40" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="31.68" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="31.68" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="0.00" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="15.84" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="36.96" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="0.00" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="21.12" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="0.00" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="21.12" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="15.84" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="36.96" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="0.00" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="21.12" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="15.84" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="0.00" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="15.84" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="36.96" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="0.00" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="21.12" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="36.96" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="0.0" y="0.0" width="36.96" height="36.96" fill="#1c2431"/><rect x="5.28" y="5.28" width="26.400000000000002" height="26.400000000000002" fill="#fff"/><rect x="10.56" y="10.56" width="15.84" height="15.84" fill="#1c2431"/><rect x="95.04" y="0.0" width="36.96" height="36.96" fill="#1c2431"/><rect x="100.32000000000001" y="5.28" width="26.400000000000002" height="26.400000000000002" fill="#fff"/><rect x="105.60000000000001" y="10.56" width="15.84" height="15.84" fill="#1c2431"/><rect x="0.0" y="95.04" width="36.96" height="36.96" fill="#1c2431"/><rect x="5.28" y="100.32000000000001" width="26.400000000000002" height="26.400000000000002" fill="#fff"/><rect x="10.56" y="105.60000000000001" width="15.84" height="15.84" fill="#1c2431"/></svg></div>
-<span class="bnbtn">Open Binance App</span>
-<div class="timer">02:41</div>
-<p class="hint">Approve the payment in Binance, then come back to this page.</p>
-<span class="cxbtn">Cancel and choose another method</span>
-</div></div><p class="cap"><b>HPP on a mobile browser.</b> The customer taps Open Binance App, or scans the QR with another phone. Section 4.</p></div><div class="scr"><div class="phone"><div class="gh">
-<div class="env">Demo Store</div><h4 id="pay-aed-150-00-3">Pay AED 150.00</h4>
-<div class="qrbox blur"><svg class="qr" viewBox="0 0 132 132" width="132" height="132" role="img" aria-label="Sample QR code, illustrative and not scannable"><rect width="132" height="132" fill="#fff"/><rect x="0.00" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="5.28" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="5.28" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="5.28" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="5.28" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="10.56" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="10.56" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="10.56" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="10.56" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="10.56" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="10.56" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="15.84" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="15.84" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="26.40" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="26.40" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="26.40" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="26.40" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="31.68" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="31.68" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="31.68" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="31.68" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="31.68" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="0.00" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="21.12" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="36.96" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="15.84" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="0.00" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="36.96" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="0.00" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="21.12" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="36.96" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="15.84" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="21.12" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="0.00" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="0.0" y="0.0" width="36.96" height="36.96" fill="#1c2431"/><rect x="5.28" y="5.28" width="26.400000000000002" height="26.400000000000002" fill="#fff"/><rect x="10.56" y="10.56" width="15.84" height="15.84" fill="#1c2431"/><rect x="95.04" y="0.0" width="36.96" height="36.96" fill="#1c2431"/><rect x="100.32000000000001" y="5.28" width="26.400000000000002" height="26.400000000000002" fill="#fff"/><rect x="105.60000000000001" y="10.56" width="15.84" height="15.84" fill="#1c2431"/><rect x="0.0" y="95.04" width="36.96" height="36.96" fill="#1c2431"/><rect x="5.28" y="100.32000000000001" width="26.400000000000002" height="26.400000000000002" fill="#fff"/><rect x="10.56" y="105.60000000000001" width="15.84" height="15.84" fill="#1c2431"/></svg><div class="over"><b>QR expired</b><br>We are confirming the payment status.</div></div>
-<div class="spin" aria-hidden="true"></div>
-<div class="timer">00:42</div>
-<p class="hint">Please keep this page open.</p>
-</div></div><p class="cap"><b>Minute 3 to 4.</b> The QR is blurred, and a 1-minute timer runs while the status is confirmed. Section 4.</p></div><div class="scr"><div class="term"><div class="gh">
-<div class="env">Demo Store · Terminal 01</div><h4 id="aed-150-00">AED 150.00</h4>
-<div class="qrbox"><svg class="qr" viewBox="0 0 132 132" width="132" height="132" role="img" aria-label="Sample QR code, illustrative and not scannable"><rect width="132" height="132" fill="#fff"/><rect x="0.00" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="0.00" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="0.00" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="0.00" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="5.28" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="5.28" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="5.28" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="5.28" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="5.28" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="5.28" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="5.28" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="5.28" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="10.56" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="10.56" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="10.56" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="10.56" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="15.84" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="15.84" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="15.84" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="21.12" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="26.40" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="26.40" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="26.40" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="31.68" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="31.68" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="31.68" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="31.68" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="31.68" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="31.68" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="31.68" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="36.96" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="15.84" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="21.12" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="36.96" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="42.24" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="21.12" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="47.52" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="15.84" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="36.96" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="52.80" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="58.08" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="21.12" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="63.36" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="5.28" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="21.12" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="36.96" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="68.64" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="15.84" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="21.12" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="36.96" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="73.92" y="116.16" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="0.00" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="26.40" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="36.96" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="79.20" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="10.56" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="31.68" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="36.96" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="84.48" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="89.76" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="95.04" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="100.32" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="105.60" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="42.24" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="47.52" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="73.92" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="95.04" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="110.88" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="89.76" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="116.16" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="79.20" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="105.60" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="110.88" width="5.28" height="5.28" fill="#1c2431"/><rect x="121.44" y="126.72" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="52.80" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="58.08" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="63.36" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="68.64" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="84.48" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="100.32" width="5.28" height="5.28" fill="#1c2431"/><rect x="126.72" y="121.44" width="5.28" height="5.28" fill="#1c2431"/><rect x="0.0" y="0.0" width="36.96" height="36.96" fill="#1c2431"/><rect x="5.28" y="5.28" width="26.400000000000002" height="26.400000000000002" fill="#fff"/><rect x="10.56" y="10.56" width="15.84" height="15.84" fill="#1c2431"/><rect x="95.04" y="0.0" width="36.96" height="36.96" fill="#1c2431"/><rect x="100.32000000000001" y="5.28" width="26.400000000000002" height="26.400000000000002" fill="#fff"/><rect x="105.60000000000001" y="10.56" width="15.84" height="15.84" fill="#1c2431"/><rect x="0.0" y="95.04" width="36.96" height="36.96" fill="#1c2431"/><rect x="5.28" y="100.32000000000001" width="26.400000000000002" height="26.400000000000002" fill="#fff"/><rect x="10.56" y="105.60000000000001" width="15.84" height="15.84" fill="#1c2431"/></svg></div><div class="timer">02:41</div>
-<p class="hint">Customer scans with the Binance app.</p>
-<span class="paybtn">Cancel</span>
-</div><div class="keys" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
-<p class="cap"><b>POS terminal.</b> The cashier selects Pay by Crypto and enters the AED amount. Section 4.</p></div><div class="scr"><div class="gx">
-<div class="gx-top"><b>Transactions</b><span class="mid">MID 000000000001</span></div>
-<div class="body"><table><thead><tr><th>Date</th><th>Method</th><th>AED</th><th>Status</th></tr></thead><tbody>
-<tr><td>Mon</td><td>Pay by Crypto</td><td>150.00</td><td><span class="pill ok">Approved</span></td></tr>
-<tr><td>Mon</td><td>Pay by Crypto</td><td>80.00</td><td><span class="pill ok">Approved</span></td></tr>
-</tbody></table>
-<div class="banner">Refund Initiated. Please check status after 2 minutes</div>
-</div></div><p class="cap"><b>Merchant Portal refund.</b> Full refunds only. The final result comes from APEX. Section 6.</p></div><div class="scr"><div class="gx">
-<div class="gx-top"><b>APM Hub</b><span class="mid">MID 000000000001</span></div>
-<div class="body">
-<div class="trow"><div><b>Pay by Crypto</b><div class="d">Operations enters the merchant data for Zand in a form (phase 1).</div></div></div>
-<table><tbody><tr><td>Activation at Zand</td><td><span class="pill amb">Pending</span></td></tr>
-<tr><td>Channels</td><td>POS, ecommerce</td></tr></tbody></table>
-</div></div><p class="cap"><b>APM Hub status.</b> Pending, then active, or the reason that Zand returns. Section 3.</p></div></div>
+<style>
+.ifs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.if{border:1px solid var(--soft);border-radius:16px;overflow:hidden;display:grid;grid-template-rows:auto auto 1fr;background:#fff}
+.if h3{padding:18px 18px 0;font-size:19px;line-height:1.25}
+.if .v{height:118px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--text2)}.if .v svg.i{width:50px;height:50px}.if .v .ar{width:34px;height:34px;color:var(--line);stroke-width:3}
+.if p{background:var(--green-bg);color:#065F46;padding:14px 18px 16px;font-weight:500;line-height:1.45}
+.if .bad{color:var(--rose)}.if .good{color:var(--green)}
+@media(max-width:760px){.ifs{grid-template-columns:minmax(0,1fr);gap:12px}.if{grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto 1fr}.if .v{grid-column:1;grid-row:1/3;height:auto;flex-direction:column;gap:2px;border-right:1px solid var(--soft);padding:8px}.if .v svg.i{width:36px;height:36px}.if .v .ar{width:20px;height:20px;rotate:90deg}.if h3{grid-column:2;grid-row:1;padding:12px 14px 8px;font-size:17px}.if p{grid-column:2;grid-row:2;padding:10px 14px 12px;font-size:15px}}
+</style>
+<section class="scene" id="what-if" data-t="What if something goes wrong">
+<h2 id="each-problem-has-one-clear-answer" tabindex="-1">Each problem has one clear answer.</h2>
+<p>A closed payment never changes to paid. Money that arrives after that goes back to the customer.</p>
+<div class="pic"><div class="ifs">
+<div class="if a"><h3 id="the-customer-changes-their-mind">The customer changes their mind</h3><div class="v"><svg class="i bad" viewBox="0 0 48 48"><use href="#cross"/></svg><svg class="i ar" viewBox="0 0 48 48"><use href="#arrow"/></svg><svg class="i good" viewBox="0 0 48 48"><use href="#card"/></svg></div><p>They cancel before they pay. Online, they can then choose another payment method.</p></div>
+<div class="if a" style="--n:1"><h3 id="the-payment-arrives-too-late">The payment arrives too late</h3><div class="v"><svg class="i bad" viewBox="0 0 48 48"><use href="#clock"/></svg><svg class="i ar" viewBox="0 0 48 48"><use href="#arrow"/></svg><svg class="i good" viewBox="0 0 48 48"><use href="#undo"/></svg></div><p>Geidea refunds the customer automatically and in full. The merchant is not charged.</p></div>
+<div class="if a" style="--n:2"><h3 id="the-merchant-wants-to-refund">The merchant wants to refund</h3><div class="v"><svg class="i" viewBox="0 0 48 48"><use href="#shop"/></svg><svg class="i ar" viewBox="0 0 48 48"><use href="#arrow"/></svg><svg class="i good" viewBox="0 0 48 48"><use href="#wallet"/></svg></div><p>Full amount only, within 30 days. The money returns to the wallet that paid.</p></div>
+</div></div>
 </section>
 
-<section id="safeguards">
-<h2 id="safeguards-2">Safeguards</h2>
-<p class="intro">What Risk, Compliance and Finance need to know.</p>
-<div class="guards">
-<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="zand-decides-the-result">Zand decides the result</h3><p>The channel shows success only after Zand confirms SUCCESS.</p></div></div>
-<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="one-final-status">One final status</h3><p>Approved, Declined, Canceled or Timed out. A closed order never changes to paid. A late payment is refunded.</p></div></div>
-<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="no-scan-after-qr-expiry">No scan after QR expiry</h3><p>At minute 3 the QR is blurred, and a 1-minute timer starts. The HPP blocks a second payment for the same order.</p></div></div>
-<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="paid-from-file">Payout from the settlement file</h3><p>APEX pays only successful payments that are in the Zand settlement file.</p></div></div>
-<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="verified-data-only">Verified data only</h3><p>Zand receives only merchant data that Geidea verified, with the Geidea risk rating.</p></div></div>
-<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="payer-screening">Payer screening</h3><p>Zand screens the wallet and name of the payer for each payment. Refunds return only to the payer wallet.</p></div></div>
-</div>
-<p style="margin:16px 0 0;font-size:15px">Source: <a href="docs/product.html#payment">Product document section 4</a>, <a href="docs/product.html#payout-rules">section 8.2</a> and <a href="docs/product.html#risk">section 9</a>.</p>
+<style>
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.teams a{display:grid;gap:4px;padding:16px 18px;border:1px solid var(--soft);border-radius:14px;text-decoration:none;color:var(--text);background:#fff;line-height:1.42;align-content:start}
+.teams a:hover{border-color:var(--blue);background:var(--blue-bg)}.teams b{font-family:var(--head);font-size:18px;color:var(--ink)}.teams em{font-style:normal;font-weight:600;font-size:15px;color:var(--blue);margin-top:4px}
+@media(max-width:760px){.teams{grid-template-columns:minmax(0,1fr);gap:10px}.teams a{padding:12px 14px}}
+</style>
+<section class="scene" id="who-does-what" data-t="Who does what">
+<h2 id="find-your-team-and-go-to-your-part" tabindex="-1">Find your team and go to your part.</h2>
+<p>Each link opens the exact section you need.</p>
+<div class="pic"><div class="teams" id="teams"></div></div>
 </section>
 
-<section id="marketing">
-<h2 id="how-to-talk-about-it">How to talk about it</h2>
-<p class="intro">For marketing and sales. Check the limits before you promise anything.</p>
-<div class="mk">
-<div class="card" id="mk-copy">
-<div class="label">Headline</div>
-<blockquote>Your customers pay from Binance. You get AED.</blockquote>
-<div class="label">Short description</div>
-<p style="margin:4px 0 0">Pay by Crypto lets your customers pay from their Binance account on your Geidea terminal or payment page. You sell in AED and are paid in AED, with your other payments.</p>
-<div class="label">Three benefits</div>
-<ul><li><b>No crypto to hold.</b> You see and receive AED only.</li><li><b>One payout.</b> Crypto payments arrive with your card payments.</li><li><b>Simple to pay.</b> The customer scans a QR and approves in Binance.</li></ul>
-<button class="copy" type="button" data-copy="mk-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 011-1h10"/></svg><span>Copy this text</span></button>
-<p class="draft">Draft messaging. Needs Marketing and Business sign-off.</p>
+<div class="go"><button type="button" class="btn" id="back">Back</button><span id="count" aria-live="polite"></span><button type="button" class="btn main" id="next">Next</button></div>
 </div>
-<div class="card">
-<h3 id="before-you-promise-anything">Before you promise anything</h3>
-<div class="label">What's in scope today</div>
-<ul><li>POS, HPP and Pay by Link in the UAE</li><li>AED only, from AED 20</li><li>Binance accounts, with USDT and USDC</li><li>Full refunds only, within 30 days</li></ul>
-<div class="label">Don't say</div>
-<ul class="dont"><li><span>Any launch date (15-Jan-2027 is a target, not confirmed)</span></li><li><span>"Any wallet" (Binance accounts only)</span></li><li><span>"Partial refunds" (full refunds only)</span></li><li><span>"Paid next day" (crypto payments are paid from T+2)</span></li><li><span>"No fees for the customer" (Binance charges a network fee)</span></li></ul>
-</div>
-</div>
-</section>
-
-<section id="glossary">
-<h2 id="words-we-use">Words we use</h2>
-<div class="card">
-<dl class="gloss">
-<dt>Stablecoin</dt><dd>A digital asset with a value fixed to a currency. USDT and USDC follow the US dollar.</dd>
-<dt>Zand BPG</dt><dd>Zand Bank's Blockchain Payment Gateway. It receives the crypto, screens, converts to AED and settles Geidea.</dd>
-<dt>MW</dt><dd>Geidea VAS Payments Middleware. It holds the one connection to Zand.</dd>
-<dt>APM Hub</dt><dd>The area in MA where Operations registers a MID for a payment method, after the risk approval.</dd>
-<dt>HPP</dt><dd>Geidea hosted payment page.</dd>
-<dt>QR expiry</dt><dd>3 minutes from QR creation. After this time the customer cannot start a payment.</dd>
-<dt>Payment window</dt><dd>4 minutes from QR creation: the QR expiry plus 1 minute.</dd>
-<dt>Final status</dt><dd>Approved, Declined, Canceled or Timed out. It never changes to Approved later.</dd>
-<dt>Timed out</dt><dd>Zand has no final result at minute 4. The channel shows a failed payment.</dd>
-<dt>Late payment</dt><dd>A payment that Zand confirms after the order is closed. Geidea refunds it automatically.</dd>
-<dt>Reversal</dt><dd>How APEX records the automatic refund of a late payment. It has no effect on the merchant payout.</dd>
-<dt>PTLF</dt><dd>The file that MW sends to APEX. It starts the payout.</dd>
-<dt>Refund pending</dt><dd>The first answer to a refund request. The final result follows.</dd>
-<dt>D, D-1, D-2</dt><dd>D is the day Geidea pays the merchant. D-1 and D-2 are the days before it.</dd>
-</dl>
-</div>
-</section>
-
-<section id="go-deeper">
-<h2 id="go-deeper-2">Go deeper</h2>
-<p class="intro">Every page below reflects product document v2.1 and functional requirement document v1.4.</p>
-<div class="deeper">
-<a class="card" href="flows.html"><div class="q">What happens, step by step?</div><div class="p">Transaction flows</div><div class="d">Sixteen flows with success and failure paths. Filter by channel, use case and system.</div><div class="aud">Everyone</div></a>
-<a class="card" href="docs/product.html"><div class="q">What exactly is agreed?</div><div class="p">Product document v2.1</div><div class="d">The master document, linked to the flows and stories.</div><div class="aud">Everyone</div></a>
-<a class="card" href="docs/requirements.html"><div class="q">What must each system build?</div><div class="p">Functional requirements and dev stories</div><div class="d">Requirements by flow with a filter for each system, and the work items for each story.</div><div class="aud">Engineering, QA</div></a>
-</div>
-<details class="eng" id="engineering"><summary>Engineering details</summary>
-<ul>
-<li>MW holds the only Zand connection. PGW and POS are its internal clients.</li>
-<li>MW keeps its own 4-minute timer. At minute 4 without a final result it sets the order to Timed out and sends the purchase to APEX with a timeout reason code.</li>
-<li>A later SUCCESS webhook makes MW refund the customer automatically.</li>
-<li>Zand has no refund webhook. MW checks the refund status and sends the final result to APEX, PGW and the POS terminal.</li>
-<li>MW gets the settlement file by API. It sends APEX a PTLF with the MW status of each settled transaction. The PTLF starts the payout.</li>
-</ul></details>
-</section>
-
-<nav class="foot-nav"><a href="./">Pay by Crypto home</a><a href="flows.html">Transaction flows</a></nav>
+<div class="more-links"><p>Screens are drawings, not final designs. Reflects product document v2.1 and functional requirements v1.4.</p><p>Need more? <a href="overview-details.html">Detailed overview</a> with terms, safeguards and marketing text · <a href="index.html">All pages and stories</a></p></div>
 </main>
-<footer class="lab-footer">PGW Feature Lab · Pay by Crypto · 23-Dec-2026 · Illustrative values only</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="phone"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 38h6M19 13h4v4h-4zM26 13h3M26 17h3M19 21h3v3M26 21h3v3h-3zM19 28h10"/></g>
+<g id="swap"><circle cx="24" cy="24" r="19"/><path d="M15 20h17l-4-4M33 28H16l4 4"/></g>
+<g id="shop"><path d="M8 21v20h32V21M5 14l4-8h30l4 8c0 4-3 6-6.300 6S30.300 18 30.300 14c0 4-3 6-6.300 6s-6.300-2-6.300-6c0 4-3 6-6.300 6S5 18 5 14zM20 41V29h9v12"/></g>
+<g id="wallet"><path d="M7 13h31a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4h24"/><path d="M42 23h-9a4 4 0 0 0 0 8h9"/></g>
+<g id="bank"><path d="M5 18 24 6l19 12zM10 18v17M19 18v17M29 18v17M38 18v17M5 41h38M7 35h34"/></g>
+<g id="hub"><rect x="9" y="4" width="30" height="40" rx="5"/><rect x="15" y="10" width="18" height="10" rx="2"/><path d="M16 27h2M23 27h2M30 27h2M16 33h2M23 33h2M30 33h2M16 39h16"/></g>
+<g id="cross"><circle cx="24" cy="24" r="18"/><path d="m17 17 14 14M31 17 17 31"/></g>
+<g id="card"><rect x="5" y="11" width="38" height="27" rx="4"/><path d="M5 19h38M11 31h8"/></g>
+<g id="clock"><circle cx="24" cy="24" r="18"/><path d="M24 13v11l8 5"/></g>
+<g id="undo"><path d="M9 20h22a9 9 0 0 1 0 18H18M16 12l-8 8 8 8"/></g>
+<g id="arrow"><path d="M8 24h32M29 13l11 11-11 11"/></g>
+<g id="tick"><path d="m11 25 9 9 18-20"/></g>
+</defs></svg>
 <script>
-document.addEventListener('click', function (e) {
-  var b = e.target.closest('button.copy'); if (!b) return;
-  var el = document.getElementById(b.getAttribute('data-copy')); if (!el) return;
-  var t = Array.prototype.filter.call(el.childNodes, function (n) { return !(n.nodeType === 1 && (n.matches('button') || n.matches('.draft'))); })
-    .map(function (n) { return n.textContent; }).join('\n').replace(/\n{3,}/g, '\n\n').trim();
-  var s = b.querySelector('span');
-  function ok() { s.textContent = 'Copied'; setTimeout(function () { s.textContent = 'Copy this text'; }, 1600); }
-  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(ok, function () {}); }
-});
+{
+const $=i=>document.getElementById(i),ic=(n,c='i')=>`<svg class="${c}" viewBox="0 0 48 48" aria-hidden="true"><use href="#${n}"/></svg>`;
+$('cast').innerHTML=[['Customer','Has a Binance account','phone',''],['Binance','Holds the customer’s crypto and sends it','wallet','x'],['Zand Bank','Checks the payer and converts to AED','bank','x'],['Geidea','Onboards the merchant, runs the payment, pays out','hub',''],['Merchant','Sells and is paid in AED','shop','g']]
+ .map(([n,r,k,c],j)=>`<div class="node a ${c}" style="--n:${j}"><i>${ic(k)}</i><b>${n}</b><small>${r}</small></div>`).join('');
+// sample QR picture, not scannable
+let s=7,q='';const rnd=()=>(s=s*16807%2147483647)/2147483647;
+for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12);if(!f&&rnd()>.52)q+=`<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`}
+for(const[x,y]of[[0,0],[14,0],[0,14]])q+=`<path d="M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5zM${x+2} ${y+2}h3v3h-3z" fill-rule="evenodd"/>`;
+const qr=`<svg class="q" viewBox="0 0 21 21" role="img" aria-label="Sample QR code" fill="#0F172A">${q}</svg>`;
+const bn=`<div class="dev bn"><span>Binance app</span><b>Approve payment</b><span>to Zand Bank</span><u>Confirm</u></div>`;
+const ok=t=>`<div class="dev"><span class="ok">${ic('tick')}</span><b>${t}</b><span>AED 150.00</span></div>`;
+const M={online:[['Chooses Pay by Crypto on the payment page',`<div class="dev"><b>AED 150.00</b><span class="r">Card</span><span class="r y">Pay by Crypto</span></div>`],['Scans the QR, or opens Binance on the phone',`<div class="dev"><b>AED 150.00</b>${qr}<u>Cancel</u></div>`],['Approves in the Binance app',bn],['Sees that the order is paid',ok('Paid')]],
+store:[['The cashier selects Pay by Crypto on the terminal',`<div class="dev"><span>Terminal</span><b>AED 150.00</b><span class="r y">Pay by Crypto</span></div>`],['The customer scans the QR on the terminal',`<div class="dev"><b>AED 150.00</b>${qr}<u>Cancel</u></div>`],['The customer approves in the Binance app',bn],['The terminal prints a receipt in AED',ok('Approved')]]};
+const seg=[...document.querySelectorAll('.seg button')];
+const shots=m=>{$('shots').className='shots '+m;$('shots').innerHTML=M[m].map(([t,d],j)=>`<div class="shot a" style="--n:${j}">${d}<p>${t}</p></div>`).join('');seg.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};
+seg.forEach(b=>b.onclick=()=>shots(b.dataset.m));shots('online');
+const D='docs/';
+$('teams').innerHTML=[['Risk & Compliance','Approves every merchant and sets the risk rating.','Controls','product.html#risk'],['Operations','Registers approved merchants in APM Hub.','Merchant onboarding','product.html#onboarding'],['FinOps and Finance','Finance moves the funds. FinOps reconciles every day.','Settlement','product.html#settlement'],['Business','Manages the agreement with Zand.','Scope','product.html#scope'],['Pricing','Sets the merchant rate and terms.','Fees','product.html#fees'],['Engineering','Builds the parts for each system.','Requirements and stories','requirements.html']]
+ .map(([n,r,l,h],j)=>`<a class="a" style="--n:${j/2}" href="${D+h}"><b>${n.replace('&','&amp;')}</b>${r}<em>${l}</em></a>`).join('');
+const S=[...document.querySelectorAll('.scene')];let c=0;
+$('steps').innerHTML=S.map((e,j)=>`<button type="button" aria-label="${j+1}. ${e.dataset.t}">${e.dataset.t}</button>`).join('');const B=[...$('steps').children];
+const show=(n,focus)=>{c=Math.max(0,Math.min(S.length-1,n));S.forEach((e,j)=>e.classList.toggle('on',j===c));B.forEach((b,j)=>{b.classList.toggle('done',j<c);j===c?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+ $('back').disabled=c===0;$('next').textContent=c===S.length-1?'Start again':'Next';$('count').textContent=`${c+1} of ${S.length}`;if(focus){S[c].querySelector('h2').focus({preventScroll:true});const t=document.querySelector('.stage').getBoundingClientRect().top-document.querySelector('.lab-header').offsetHeight-8;if(t<0)scrollBy({top:t,behavior:'instant'})}};
+const to=n=>{show(n,true);history.replaceState(null,'','#'+S[c].id)};
+B.forEach((b,j)=>b.onclick=()=>to(j));$('back').onclick=()=>to(c-1);$('next').onclick=()=>to(c===S.length-1?0:c+1);
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,#lab-search'))return;if(e.key==='ArrowRight')to(c+1);if(e.key==='ArrowLeft')to(c-1)});
+const h=()=>{const e=location.hash&&$(decodeURIComponent(location.hash.slice(1)));show(Math.max(0,S.indexOf(e&&e.closest('.scene'))))};addEventListener('hashchange',h);h();
+}
 </script>
 <script src="../assets/search.js" defer></script>
 </body>

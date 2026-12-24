@@ -1,0 +1,12 @@
+{
+  "pay-by-crypto": {
+    "name": "Pay by Crypto",
+    "tabs": [
+      ["Overview", "overview.html"],
+      ["How it works", "flows.html"],
+      ["Rules and documents", "docs/product.html"],
+      ["For engineers", "docs/requirements.html"]
+    ],
+    "also": { "overview-details.html": "Overview", "index.html": "" }
+  }
+}
