@@ -36,8 +36,6 @@ SECTIONS = [
             "golive": [("Go-live checklist", "direct-debit/go-live.html")],
             "note": "Visual pages are being built.",
         },
-    ]),
-    ("works", "In the works", "Solution being written; pages follow the documents.", [
         {
             "name": "MCP", "href": "mcp/", "overview": "mcp/overview.html", "meta": "Multi-currency pricing",
             "line": "The customer pays on HPP in their own currency; the merchant stays in AED.",
@@ -49,7 +47,7 @@ SECTIONS = [
                       ("Calculator", "mcp/calculator.html"),
                       ("Order model", "mcp/order-model.html"),
                       ("Federation and enrichment", "mcp/federation-enrichment.html")],
-            "note": "Planned: Rate file lifecycle, What can go wrong. Parked: Federation and enrichment.",
+            "note": "Planned pages: Rate file lifecycle, What can go wrong.",
         },
         {
             "name": "Network Tokenization", "href": "network-tokenization/", "overview": "network-tokenization/overview.html", "meta": "Visa network token mandate",
@@ -61,7 +59,7 @@ SECTIONS = [
                       ("What PGW records", "network-tokenization/what-pgw-records.html"),
                       ("Switches and rollout", "network-tokenization/switches-and-rollout.html"),
                       ("Not yet defined", "network-tokenization/not-yet-defined.html")],
-            "note": "Parked: NT-A1 (APEX keys), NT-X (token status). Guest checkout in POC.",
+            "note": "Covers saved cards (CIT and MIT). Guest checkout and Click to Pay are not in this scope.",
         },
         {
             "name": "Pay by Crypto", "href": "pay-by-crypto/", "overview": "pay-by-crypto/overview.html", "meta": "via Zand Bank",
