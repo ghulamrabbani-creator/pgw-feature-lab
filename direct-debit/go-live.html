@@ -36,19 +36,10 @@ table.gl{width:100%;border-collapse:collapse;font-size:14px;min-width:960px}
 .pill{display:inline-block;font:600 11px var(--mono);padding:2px 8px;border-radius:999px;white-space:nowrap;background:#F1F5F9;color:#475569;margin:0 4px 4px 0}
 .gD{background:#FFF1F2;color:#BE123C}.gG{background:#FFF7ED;color:#C2410C}
 .dep a{display:inline-block;font:600 12px var(--mono);margin:0 6px 4px 0;color:var(--accent)}
-.gl select,.gl input,.gl textarea,.add input,.add select,.add textarea{width:100%;box-sizing:border-box;font:13.5px var(--sans);padding:6px 8px;border:1px solid var(--border-2);border-radius:8px;background:#fff;color:var(--text)}
-.gl textarea{min-height:70px;resize:vertical}
-.st-NotStarted{border-left:4px solid #CBD5E1}.st-InProgress{border-left:4px solid #3B82F6}.st-DevDone{border-left:4px solid #14B8A6}.st-Verified{border-left:4px solid #10B981}.st-Blocked{border-left:4px solid #E11D48}
-.saved{font-size:11.5px;color:var(--muted);min-height:15px;margin-top:3px}.saved.ok{color:#047857}.saved.err{color:#BE123C}
 .new{display:inline-block;font:600 10px var(--mono);background:var(--accent-bg);color:var(--accent);padding:1px 6px;border-radius:999px;margin-left:4px}
-.add{background:var(--card);border:1px dashed var(--border-2);border-radius:14px;padding:14px 16px;margin:20px 0}
-.add h3{font:700 16px var(--head);margin:0 0 10px;color:var(--ink)}
-.add .g{display:grid;grid-template-columns:minmax(0,2fr) 130px 150px minmax(0,1fr);gap:8px;margin-bottom:8px}
-.add textarea{min-height:70px;margin-bottom:8px}
-.btn{font:600 13px var(--sans);border:0;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer}
 .note{background:var(--warn-bg);color:var(--warn-fg);border-radius:12px;padding:12px 16px;font-size:14px;margin:0 0 18px}
 .err{background:#FFF1F2;color:#BE123C;border-radius:12px;padding:12px 16px;font-size:14px;margin:0 0 16px;display:none}
-@media (max-width:900px){table.gl{min-width:0}.gl thead{display:none}.gl,.gl tbody,.gl tr,.gl td{display:block;width:100%;box-sizing:border-box}.gl td.req{min-width:0;max-width:none}.gl tr{border-top:1px solid var(--border)}.gl td{border-top:0;padding:6px 12px}.gl td[data-l]::before{content:attr(data-l);display:block;font:600 11px var(--mono);color:var(--muted);text-transform:uppercase;margin-bottom:2px}.add .g{grid-template-columns:1fr}}
+@media (max-width:900px){table.gl{min-width:0}.gl thead{display:none}.gl,.gl tbody,.gl tr,.gl td{display:block;width:100%;box-sizing:border-box}.gl td.req{min-width:0;max-width:none}.gl tr{border-top:1px solid var(--border)}.gl td{border-top:0;padding:6px 12px}.gl td[data-l]::before{content:attr(data-l);display:block;font:600 11px var(--mono);color:var(--muted);text-transform:uppercase;margin-bottom:2px}}
 </style>
 </head>
 <body>
@@ -57,33 +48,24 @@ table.gl{width:100%;border-collapse:collapse;font-size:14px;min-width:960px}
 <nav class="lab-crumbs"><a href="../">Home</a> / <a href="./">Direct Debit</a> / Go-live Checklist</nav>
 </div></header>
 <main class="wrap wide">
-<span class="eyebrow">Direct Debit · go-live work list</span>
+<span class="eyebrow">Direct Debit · go-live work list · view only</span>
 <h1 style="font:700 32px var(--head);color:var(--ink);margin:0 0 10px">Go-live Checklist</h1>
 <p class="lead">The work needed to take Direct Debit live, and only that: items on DDS's go-live checklist and items Geidea must have. Each item says what the feature must do, which team works on it, what it depends on and where the full detail is in the <a href="docs/product.html">Product Document</a>. An item is closed when QA has verified it in the test environment.</p>
-<div class="note">Status and notes save automatically and show on every device. This list is the starting point for go-live tracking (refinement, 06-Dec-2026). Out of go-live scope: pause and resume (so no Skipped collections), bulk upload, activity history, TBFC and Credit Card.</div>
+<div class="note"><b>View only.</b> This list was the starting point for go-live (refinement, 06-Dec-2026). The work is now tracked in Jira. Out of go-live scope: pause and resume (so no Skipped collections), bulk upload, activity history, TBFC and Credit Card.</div>
 <div class="err" id="err"></div>
 <div class="counts" id="counts"></div>
 <div class="bar">
 <span class="lab">Gate</span><select id="fg"><option value="">All</option><option>DDS checklist</option><option>Geidea must</option></select>
 <span class="lab">Team</span><select id="ft"><option value="">All</option><option>FE + BE</option><option>BE</option><option>APM Hub</option><option>MP FE</option></select>
-<span class="lab">Status</span><select id="fs"><option value="">All</option></select>
 <input id="q" type="search" placeholder="Search">
 </div>
-<div class="tw"><table class="gl"><thead><tr><th>ID</th><th>Requirement</th><th>Team</th><th>Depends on</th><th>Gate</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb"><tr><td colspan="7">Loading…</td></tr></tbody></table></div>
-<form class="add" id="add">
-<h3 id="add-an-item">Add an item</h3>
-<div class="g"><input name="title" placeholder="Title" required><select name="team"><option>FE + BE</option><option>FE</option><option>BE</option><option>APM Hub</option><option>MP FE</option></select><select name="gate"><option>DDS checklist</option><option selected>Geidea must</option></select><input name="depends_on" placeholder="Depends on (e.g. GL-04, GL-09)"></div>
-<textarea name="requirement" placeholder="What the feature must do. One sentence per line."></textarea>
-<textarea name="notes" placeholder="Notes" style="min-height:50px"></textarea>
-<button class="btn" type="submit">Add item</button> <span class="saved" id="addmsg"></span>
-</form>
+<div class="tw"><table class="gl"><thead><tr><th>ID</th><th>Requirement</th><th>Team</th><th>Depends on</th><th>Gate</th><th>Notes</th></tr></thead><tbody id="tb"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
 </main>
 <script>
 const SB='https://hzbkdrmhmwufgzlbxqzk.supabase.co/rest/v1/lab_dd_golive_items';
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6Ymtkcm1obXd1Zmd6bGJ4cXprIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3NTI5NDMsImV4cCI6MjEwMTMyODk0M30.prV5rQceIfnOuV-HTfbKNGIb-RkhWABj9311pWYnWyw';
-const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
-const ST=['Not started','In progress','Dev done','Verified','Blocked'];
-let rows=[],editing=new Set();
+const H={apikey:KEY,Authorization:'Bearer '+KEY};
+let rows=[];
 const $=s=>document.querySelector(s);
 const esc=s=>(s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function md(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>`<a href="${u}"${/^https?:/.test(u)?' target="_blank" rel="noopener"':''}>${t}</a>`).replace(/\b(GL-\d+)\b(?![^<]*<\/a>)/g,'<a href="#$1">$1</a>')}
@@ -99,49 +81,29 @@ function fmt(src){const L=(src||'').split('\n');let o='',ul=[],tb=[],code=null;
     if(x.startsWith('## ')){fu();o+=`<div class="sh">${esc(x.slice(3))}</div>`;continue}
     if(x.trim())ul.push(x)}
   fu();ft();if(code)o+=`<pre>${esc(code.join('\n'))}</pre>`;return o}
-function stc(s){return 'st-'+(s||'Not started').replace(/ /g,'')}
-function counts(){const c={};ST.forEach(s=>c[s]=0);rows.forEach(r=>c[r.status||'Not started']++);
-  $('#counts').innerHTML=`<div class="c"><b>${rows.length}</b><span>Items</span></div>`+ST.map(s=>`<div class="c ${stc(s)}"><b>${c[s]}</b><span>${s}</span></div>`).join('')}
-$('#fs').innerHTML='<option value="">All</option>'+ST.map(s=>`<option>${s}</option>`).join('');
+function counts(){const g=k=>rows.filter(r=>r.gate===k).length;
+  $('#counts').innerHTML=[[rows.length,'Items'],[g('DDS checklist'),'DDS checklist'],[g('Geidea must'),'Geidea must']].map(([n,t])=>`<div class="c"><b>${n}</b><span>${t}</span></div>`).join('')}
 function showErr(m){const e=$('#err');e.textContent=m;e.style.display=m?'block':'none'}
 async function load(){
   try{const r=await fetch(SB+'?select=*&order=sort.asc,id.asc',{headers:H});if(!r.ok)throw new Error(r.status+' '+await r.text());
-    const fresh=await r.json();rows=fresh.map(n=>{const o=rows.find(x=>x.id===n.id);return editing.has(n.id)&&o?o:n});showErr('');render();
+    const fresh=await r.json();rows=fresh;showErr('');render();
     if(location.hash&&!window._jumped){window._jumped=1;const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
   }catch(e){showErr('Could not load the list: '+e.message)}
 }
 function render(){
   counts();
-  const g=$('#fg').value,t=$('#ft').value,s=$('#fs').value,q=$('#q').value.toLowerCase();
-  const v=rows.filter(r=>(!g||r.gate===g)&&(!t||r.team===t)&&(!s||(r.status||'Not started')===s)&&(!q||[r.code,r.title,r.requirement,r.notes].join(' ').toLowerCase().includes(q)));
-  $('#tb').innerHTML=v.length?v.map(r=>`<tr id="${esc(r.code)}" data-id="${r.id}" class="${stc(r.status)}">
+  const g=$('#fg').value,t=$('#ft').value,q=$('#q').value.toLowerCase();
+  const v=rows.filter(r=>(!g||r.gate===g)&&(!t||r.team===t)&&(!q||[r.code,r.title,r.requirement,r.notes].join(' ').toLowerCase().includes(q)));
+  $('#tb').innerHTML=v.length?v.map(r=>`<tr id="${esc(r.code)}">
 <td class="id">${esc(r.code)}${r.is_new?'<span class="new">added</span>':''}</td>
 <td class="req" data-l="Requirement"><span class="t">${esc(r.title)}</span>${fmt(r.requirement)}${r.doc_ref?`<span class="ref">Product Document: ${md(r.doc_ref)}</span>`:''}${r.proto_ref?`<span class="ref">Prototype (Go-live scope): ${md(r.proto_ref)}</span>`:''}</td>
 <td data-l="Team"><span class="pill">${esc(r.team)}</span></td>
 <td class="dep" data-l="Depends on">${(r.depends_on||'').split(',').filter(Boolean).map(d=>`<a href="#${esc(d.trim())}">${esc(d.trim())}</a>`).join('')||'—'}</td>
 <td data-l="Gate"><span class="pill ${r.gate==='DDS checklist'?'gD':'gG'}">${esc(r.gate)}</span></td>
-<td data-l="Status" style="min-width:130px"><select data-f="status">${ST.map(o=>`<option${o===(r.status||'Not started')?' selected':''}>${o}</option>`).join('')}</select></td>
-<td class="notes" data-l="Notes"><textarea data-f="notes" placeholder="Notes">${esc(r.notes)}</textarea><div class="saved"></div></td></tr>`).join(''):'<tr><td colspan="7">No items match.</td></tr>';
+<td class="notes" data-l="Notes">${fmt(r.notes)||"—"}</td></tr>`).join(''):'<tr><td colspan="6">No items match.</td></tr>';
 }
-async function save(id,field,value,el){
-  const msg=el.closest('tr').querySelector('.saved');msg.className='saved';msg.textContent='Saving…';
-  try{const r=await fetch(SB+'?id=eq.'+id,{method:'PATCH',headers:{...H,Prefer:'return=representation'},body:JSON.stringify({[field]:value||null})});
-    if(!r.ok)throw new Error(r.status);const [u]=await r.json();const i=rows.findIndex(x=>x.id===id);if(i>=0)rows[i]=u;
-    msg.className='saved ok';msg.textContent='Saved '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-    if(field==='status'){el.closest('tr').className=stc(value);counts()}
-  }catch(e){msg.className='saved err';msg.textContent='Not saved ('+e.message+'). Try again.'}
-}
-document.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f)return;save(+e.target.closest('tr').dataset.id,f,e.target.value,e.target)});
-document.addEventListener('focusin',e=>{const tr=e.target.closest('tr[data-id]');if(tr&&e.target.dataset.f)editing.add(+tr.dataset.id)});
-document.addEventListener('focusout',e=>{const tr=e.target.closest('tr[data-id]');if(tr)setTimeout(()=>editing.delete(+tr.dataset.id),500)});
-['#fg','#ft','#fs'].forEach(s=>$(s).addEventListener('change',render));$('#q').addEventListener('input',render);
-$('#add').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);const m=$('#addmsg');
-  const n=Math.max(0,...rows.map(r=>+((r.code||'').match(/GL-(\d+)/)||[0,0])[1]))+1;
-  const body={code:'GL-'+String(n).padStart(2,'0'),title:f.get('title'),team:f.get('team'),gate:f.get('gate'),depends_on:(f.get('depends_on')||'').replace(/\s/g,'')||null,requirement:f.get('requirement')||null,notes:f.get('notes')||null,is_new:true,sort:9000+n};
-  m.className='saved';m.textContent='Adding…';
-  try{const r=await fetch(SB,{method:'POST',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status+' '+await r.text());
-    e.target.reset();m.className='saved ok';m.textContent='Added as '+body.code;await load();}catch(err){m.className='saved err';m.textContent='Not added: '+err.message}});
-load();setInterval(()=>{if(!document.hidden&&!editing.size)load()},20000);
+['#fg','#ft'].forEach(s=>$(s).addEventListener('change',render));$('#q').addEventListener('input',render);
+load();
 </script>
 <script src="../assets/search.js" defer></script>
 </body>
