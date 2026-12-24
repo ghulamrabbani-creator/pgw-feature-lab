@@ -87,6 +87,7 @@ ICONS = {
     "next": '<circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/>',
     "arrow": '<path d="M3 8h10M9 4l4 4-4 4"/>',
     "ext": '<path d="M9 3h4v4M13 3L7 9M11 9.5V13H3V5h3.5"/>',
+    "chev": '<path d="M4 6l4 4 4-4"/>',
     "search": '<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>',
 }
 LABEL = {"done": "Solutioning complete", "works": "In the works", "next": "To work on next"}
@@ -126,25 +127,31 @@ def card(f, status):
     note = f'<p class="note">{e(f["note"])}</p>' if f["note"] else ""
     systems = "".join(f"<li>{e(s)}</li>" for s in f["systems"])
     title = f'<a href="{f["href"]}">{e(f["name"])}</a>' if has_lab else e(f["name"])
-    if f.get("overview"):
-        open_ = f'<a class="open" href="{f["overview"]}">Product Overview {icon("arrow")}</a>'
-    else:
-        open_ = f'<a class="open" href="{f["href"]}">Open {e(f["name"])} {icon("arrow")}</a>' if has_lab else ""
-    cls = "feat" + ("" if has_lab else " nolab") + (" small" if status == "next" else "")
-    return f"""<article class="{cls}" id="{e(f['name'].lower().replace(' ', '-'))}">
-<p class="feat-meta">{e(f['meta'])}</p>
-<div class="feat-title"><h3>{title}</h3>{open_}</div>
+    open_ = f'<a class="open" href="{f["overview"]}">Product Overview {icon("arrow")}</a>' if f.get("overview") else ""
+    fid = f["name"].lower().replace(" ", "-")
+    n = lambda k, w: f"{k} {w}{'' if k == 1 else 's'}" if k else ""
+    count = " · ".join(x for x in (n(len(f["docs"]), "document"), n(len(f["pages"]) + len(f.get("golive", [])), "page")) if x)
+    return f"""<article class="feat" id="{e(fid)}">
+<div class="feat-row">
+<button type="button" class="tog" aria-expanded="true" aria-controls="{e(fid)}-more" aria-label="{e(f['name'])}: documents, pages and systems">{icon("chev")}</button>
+<div class="feat-name"><h3>{title}</h3><p class="feat-meta">{e(f['meta'])}</p></div>
 <p class="feat-line">{e(f['line'])}</p>
+<span class="count">{count}</span>
+{open_}
+</div>
+<div class="feat-body" id="{e(fid)}-more">
 {cols}{note}
 <div class="feat-foot"><span class="lbl">Systems</span><ul class="sys">{systems}</ul></div>
+</div>
 </article>"""
 
 
 def section(status, title, lead, feats):
     cards = "\n".join(card(f, status) for f in feats)
+    all_ = '<button type="button" class="all" hidden>Expand all</button>' if len(feats) > 1 else ""
     return f"""<section class="sec st-{status}" id="{status}">
-<div class="sec-head"><span class="badge b-{status}">{icon(status)}{e(LABEL[status])}</span><p class="sec-lead">{e(lead)}</p></div>
-<div class="feats n{len(feats)}">{cards}</div>
+<div class="sec-head"><span class="badge b-{status}">{icon(status)}{e(LABEL[status])}</span><p class="sec-lead">{e(lead)}</p>{all_}</div>
+<div class="feats">{cards}</div>
 </section>"""
 
 
@@ -170,20 +177,32 @@ CSS = """
 .b-done{color:var(--s-pass);background:var(--s-pass-bg);border-color:var(--s-pass)}
 .b-works{color:var(--s-released);background:var(--s-released-bg);border-color:var(--s-released)}
 .b-next{color:var(--s-undef);border-color:#94A3B8;border-style:dashed;background:repeating-linear-gradient(135deg,#F8FAFC 0 6px,#EEF2F7 6px 9px)}
-.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.feats.n1{grid-template-columns:minmax(0,1fr)}
-.feat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:box-shadow .2s,border-color .2s}
-.feat:hover{box-shadow:0 8px 24px rgba(15,23,42,.08);border-color:#BFDBFE}
-.st-done .feat{border-top:3px solid var(--s-pass)}
-.st-works .feat{border-top:3px solid var(--s-released)}
-.feat.small{max-width:700px}
-.st-next .feat{border-style:dashed;border-color:#CBD5E1}
-.feat-meta{font:12px var(--mono);color:var(--muted);margin:0}
-.feat h3{font:700 24px var(--head);letter-spacing:-.015em;margin:2px 0 0}
-.feat h3 a{color:inherit;text-decoration:none}.feat h3 a:hover{color:var(--accent)}
-.feat-line{margin:10px 0 16px;color:var(--text)}
+.feats{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.04);overflow:hidden}
+.st-done .feats{border-top:3px solid var(--s-pass)}
+.st-works .feats{border-top:3px solid var(--s-released)}
+.st-next .feats{border-style:dashed;border-color:#CBD5E1}
+.feat{scroll-margin-top:80px}
+.feat+.feat{border-top:1px solid var(--border)}
+.feat-row{display:grid;grid-template-columns:32px minmax(190px,250px) minmax(0,1fr) auto auto;align-items:center;gap:6px 18px;padding:14px 20px 14px 16px;transition:background .15s}
+.js .feat-row{cursor:pointer}
+.js .feat-row:hover{background:#F8FAFC}
+.tog{display:none;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:none;color:var(--text-2);cursor:pointer}
+.js .tog{display:inline-flex}
+.tog:hover{background:#EFF6FF;color:var(--accent)}
+.tog:focus-visible,.all:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tog .ic{width:18px;height:18px;transition:transform .2s}
+.tog[aria-expanded=false] .ic{transform:rotate(-90deg)}
+.feat-meta{font:12px var(--mono);color:var(--muted);margin:2px 0 0}
+.feat h3{font:700 18px/1.3 var(--head);letter-spacing:-.01em;margin:0}
+.feat h3 a{color:inherit;text-decoration:none}.feat h3 a:hover{color:var(--accent);text-decoration:underline}
+.count{font:12px var(--mono);color:var(--muted);white-space:nowrap}
+.feat-body{padding:10px 20px 20px 66px}
+.feat-body[hidden]{display:none}
+.all{margin-left:auto;font:600 14px var(--sans);color:var(--accent);background:none;border:0;border-radius:6px;padding:6px 8px;cursor:pointer}
+.all:hover{text-decoration:underline}
+.feat-line{margin:0;color:var(--text-2);font-size:15px;line-height:1.45}
 .feat-cols,.note{margin-bottom:18px}
-.feat-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;flex:1}
+.feat-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px 24px}
 .feat h4{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
 .eps{list-style:none;margin:0;padding:0}
 .eps li{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:5px 0}
@@ -191,21 +210,53 @@ CSS = """
 .eps a:hover{color:var(--accent);text-decoration:underline}
 .eps .ext{width:13px;height:13px;color:var(--muted)}
 .ver{font:12px var(--mono);color:var(--muted)}
-.note{font-size:13.5px;color:var(--text-2);margin:12px 0 0;padding:8px 12px;border-radius:10px;background:var(--bg)}
+.note{font-size:13.5px;color:var(--text-2);margin:12px 0 14px;padding:8px 12px;border-radius:10px;background:var(--bg)}
 .feat-foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--border)}
 .lbl{font:12px var(--mono);color:var(--muted)}
 .sys{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .sys li{font:12px var(--mono);padding:2px 9px;background:#F1F5F9;color:#334155;border-radius:999px}
-.feat-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-top:2px}
-.feat-title h3{margin:0}
 .open{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--accent);text-decoration:none;white-space:nowrap;padding:6px 12px;border:1px solid #BFDBFE;border-radius:999px;background:#EFF6FF;transition:background .2s,border-color .2s}
 .open:hover{background:#DBEAFE;border-color:var(--accent)}
 .open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .open .ic{width:14px;height:14px}
 .ic{display:inline-block;vertical-align:middle}
-@media (max-width:1100px){.feats{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.tog .ic{transition:none}}
+@media (max-width:1000px){.feat-row{grid-template-columns:32px minmax(0,1fr) auto}.feat-row .feat-line{grid-column:2/-1;grid-row:2}.feat-row .count{display:none}}
 @media (max-width:900px){.home-hero{grid-template-columns:minmax(0,1fr);gap:28px}.home-hero h1.page{font-size:34px}}
-@media (max-width:640px){.feat-cols{grid-template-columns:minmax(0,1fr)}.feat{padding:18px}.badge{font-size:18px}.hsearch kbd{display:none}}
+@media (max-width:640px){.feat-cols{grid-template-columns:minmax(0,1fr)}.feat-row{padding:14px 14px 14px 8px;gap:6px 10px}.feat-row .open{grid-column:2/-1;grid-row:3;justify-self:start}.feat-body{padding:4px 14px 18px 50px}.badge{font-size:18px}.hsearch kbd{display:none}}
+"""
+
+
+JS = """
+(function () {
+  var KEY = 'lab-home-open', root = document.documentElement, feats = [].slice.call(document.querySelectorAll('.feat')), saved = [];
+  root.classList.add('js');
+  try { saved = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch (e) {}
+  function isOpen(f) { return f.querySelector('.tog').getAttribute('aria-expanded') === 'true'; }
+  function set(f, on) { f.querySelector('.tog').setAttribute('aria-expanded', on ? 'true' : 'false'); f.querySelector('.feat-body').hidden = !on; }
+  function sync() {
+    document.querySelectorAll('.sec').forEach(function (s) {
+      var b = s.querySelector('.all'); if (!b) return;
+      b.hidden = false; b.textContent = [].every.call(s.querySelectorAll('.feat'), isOpen) ? 'Collapse all' : 'Expand all';
+    });
+    try { sessionStorage.setItem(KEY, JSON.stringify(feats.filter(isOpen).map(function (f) { return f.id; }))); } catch (e) {}
+  }
+  function fromHash() { var f = document.getElementById(location.hash.slice(1)); if (f && f.classList.contains('feat')) { set(f, true); sync(); f.scrollIntoView(); } }
+  feats.forEach(function (f) {
+    set(f, saved.indexOf(f.id) > -1);
+    f.querySelector('.feat-row').addEventListener('click', function (ev) {
+      if (ev.target.closest('a') || String(getSelection())) return;
+      set(f, !isOpen(f)); sync();
+    });
+  });
+  document.querySelectorAll('.all').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.textContent === 'Expand all';
+      b.closest('.sec').querySelectorAll('.feat').forEach(function (f) { set(f, on); }); sync();
+    });
+  });
+  sync(); fromHash(); window.addEventListener('hashchange', fromHash);
+})();
 """
 
 
@@ -230,7 +281,7 @@ def page():
 <section class="home-hero">
 <div>
 <p class="eyebrow">payment gateway · new features</p>
-<h1 class="page">How new PGW features work, end to end</h1>
+<h1 class="page">Product Design &amp; Solutioning</h1>
 <p class="lead">Each feature has its documents and visual pages: flows, simulators and scenarios that show the configuration, the calls between systems and what can go wrong. The documents are the reference; the visual pages illustrate them.</p>
 <button type="button" class="hsearch" data-lab-search aria-label="Search the Lab">{icon("search")}<span>Search pages, fields, checks, scenarios</span><kbd>Ctrl K</kbd></button>
 <p class="tries">Try: {tries}</p>
@@ -240,6 +291,7 @@ def page():
 {secs}
 </main>
 <footer class="lab-footer">Pages marked Illustrative use fictional numbers. The published documents are the reference.</footer>
+<script>{JS}</script>
 <script src="assets/search.js" defer></script>
 </body>
 </html>
