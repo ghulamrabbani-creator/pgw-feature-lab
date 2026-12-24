@@ -50,6 +50,14 @@ Each product is one row, collapsed at first. Expand shows its documents, pages, 
 - Every visual page states which doc version it reflects and links back to the doc anchor.
 - Exception: anything that depicts a Geidea screen (PGW config modal, MA config, HPP, Merchant Portal) uses Geidea Design System tokens (`.gx`, `.gh` scopes).
 
+## Simulator pages (agreed 24-Dec-2026)
+- Four numbered steps, each heading is an action: 1 Configure the merchant, 2 Choose the payment scenario, 3 Make the payment, 4 Observe the impact.
+- Each setting is one line: owner label (PGW, MPGS, CyberSource, Merchant, Customer, Planet), name, current value. The first view shows the lines only; steps 1 and 2 share one open panel.
+- Keep the settings of each system apart, and show only the settings of the chosen gateway. A value that differs from the default is highlighted.
+- Examples go in one grouped list (`select#tries`), with a Reset button. `#try=` links keep working.
+- Terms, decisions, versions and sources go in one closed section at the end.
+- Shared parts: `assets/steps.css`, `assets/steps.js`. First page: `mcp/hpp-simulator.html`.
+
 ## Search
 - `assets/search.js` on every page (Ctrl/Cmd+K, "/", header button, home search box). Results jump to page + section and flash the target.
 - Index: `assets/search-index.js`, built by `python3 tools/build_search_index.py` from the rendered pages (includes content built by JavaScript and every `#try=` scenario link). Re-run after any page or doc change. It also adds missing ids to h2–h4 and the script tag to new pages.

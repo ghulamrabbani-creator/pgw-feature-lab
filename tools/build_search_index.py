@@ -100,7 +100,7 @@ EXTRACT = r"""
       if (/^H[1-4]$/.test(n.tagName) && n !== h1) {
         const id = anchorOf(n);
         if (id) lastId = id;
-        const lvl = +n.tagName[1], h = n.innerText.replace(/\s+/g, ' ').trim();
+        const lvl = +n.tagName[1], h = (n.dataset.h || n.innerText).replace(/\s+/g, ' ').trim();
         while (stack.length && stack[stack.length - 1].lvl >= lvl) stack.pop();
         const parent = stack.length ? stack[stack.length - 1].h : '';
         stack.push({ lvl, h });
@@ -113,6 +113,7 @@ EXTRACT = r"""
   };
   walk(root);
   const tries = [...document.querySelectorAll('a[href^="#try="]')].map(a => ({ t: a.innerText.replace(/\s+/g,' ').trim(), href: a.getAttribute('href'), title: a.getAttribute('title') || '' }));
+  document.querySelectorAll('select#tries option').forEach(o => { if (o.value) tries.push({ t: o.textContent.trim(), href: '#try=' + o.value, title: '' }); });
   return { pageTitle, title: document.title, secs: secs.map(s => ({ h: s.h, id: s.id, lvl: s.lvl, parent: s.parent || '', x: s.x.join(' ') })), tries };
 }
 """
