@@ -1,22 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 895" width="920" height="895" font-family="Inter, Arial, Helvetica, sans-serif"><defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1a1a1a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5f5f5f"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#E04A12"/></marker></defs><rect width="920" height="895" fill="#fff"/>
-<rect x="8" y="251" width="904" height="616" rx="4" fill="#FFF9F6" stroke="#C9591F" stroke-width="1.3"/>
-<rect x="18" y="461" width="884" height="310" rx="4" fill="#FFFFFF" stroke="#C9591F" stroke-width="1.3"/>
-<rect x="28" y="560" width="864" height="195" rx="4" fill="#FAFAFA" stroke="#C9591F" stroke-width="1.3"/>
-<line x1="104" y1="66" x2="104" y2="887" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
-<line x1="282" y1="66" x2="282" y2="887" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
-<line x1="460" y1="66" x2="460" y2="887" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
-<line x1="638" y1="66" x2="638" y2="887" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
-<line x1="816" y1="66" x2="816" y2="887" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
-<rect x="28" y="560" width="35.25" height="23" rx="3" fill="#C9591F"/><text x="45.625" y="576.5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">alt</text><rect x="67.25" y="561" width="105.015625" height="21" fill="#FFEEE7"/><text x="74.25" y="576.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[order found]</text>
-<line x1="28" y1="677" x2="892" y2="677" stroke="#C9591F" stroke-width="1.2" stroke-dasharray="7 5"/><rect x="32" y="678" width="130.765625" height="21" fill="#FFEEE7"/><text x="39" y="693.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[order not found]</text>
-<rect x="18" y="461" width="47.8125" height="23" rx="3" fill="#C9591F"/><text x="41.90625" y="477.5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">loop</text><rect x="69.8125" y="462" width="196.828125" height="21" fill="#FFEEE7"/><text x="76.8125" y="477.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[for each record of the file]</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 853" width="920" height="853" font-family="Inter, Arial, Helvetica, sans-serif"><defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1a1a1a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5f5f5f"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#E04A12"/></marker></defs><rect width="920" height="853" fill="#fff"/>
+<rect x="8" y="251" width="904" height="574" rx="4" fill="#FFF9F6" stroke="#C9591F" stroke-width="1.3"/>
+<rect x="18" y="419" width="884" height="310" rx="4" fill="#FFFFFF" stroke="#C9591F" stroke-width="1.3"/>
+<rect x="28" y="518" width="864" height="195" rx="4" fill="#FAFAFA" stroke="#C9591F" stroke-width="1.3"/>
+<line x1="104" y1="66" x2="104" y2="845" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="282" y1="66" x2="282" y2="845" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="460" y1="66" x2="460" y2="845" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="638" y1="66" x2="638" y2="845" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="816" y1="66" x2="816" y2="845" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="28" y="518" width="35.25" height="23" rx="3" fill="#C9591F"/><text x="45.625" y="534.5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">alt</text><rect x="67.25" y="519" width="105.015625" height="21" fill="#FFEEE7"/><text x="74.25" y="534.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[order found]</text>
+<line x1="28" y1="635" x2="892" y2="635" stroke="#C9591F" stroke-width="1.2" stroke-dasharray="7 5"/><rect x="32" y="636" width="130.765625" height="21" fill="#FFEEE7"/><text x="39" y="651.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[order not found]</text>
+<rect x="18" y="419" width="47.8125" height="23" rx="3" fill="#C9591F"/><text x="41.90625" y="435.5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">loop</text><rect x="69.8125" y="420" width="196.828125" height="21" fill="#FFEEE7"/><text x="76.8125" y="435.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[for each record of the file]</text>
 <rect x="8" y="251" width="35.25" height="23" rx="3" fill="#C9591F"/><text x="25.625" y="267.5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">alt</text><rect x="47.25" y="252" width="150.984375" height="21" fill="#FFEEE7"/><text x="54.25" y="267.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[file is not available]</text>
-<line x1="8" y1="382" x2="912" y2="382" stroke="#C9591F" stroke-width="1.2" stroke-dasharray="7 5"/><rect x="12" y="383" width="125.234375" height="21" fill="#FFEEE7"/><text x="19" y="398.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[file is available]</text>
+<line x1="8" y1="340" x2="912" y2="340" stroke="#C9591F" stroke-width="1.2" stroke-dasharray="7 5"/><rect x="12" y="341" width="125.234375" height="21" fill="#FFEEE7"/><text x="19" y="356.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[file is available]</text>
 <rect x="24" y="14" width="160" height="52" rx="8" fill="#F4F4F4" stroke="#9a9a9a" stroke-width="1.8"/><text x="104" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">Zand</text>
 <rect x="202" y="14" width="160" height="52" rx="8" fill="#FFEEE7" stroke="#FF5A1F" stroke-width="1.8"/><text x="282" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">MW</text>
 <rect x="380" y="14" width="160" height="52" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/><text x="460" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">SFTP</text>
 <rect x="558" y="14" width="160" height="52" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/><text x="638" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">APEX</text>
-<rect x="736" y="14" width="160" height="52" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/><text x="816" y="37" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">FinOps</text><text x="816" y="56" text-anchor="middle" font-size="12.5" font-weight="500" fill="#555">and Operations</text>
+<rect x="736" y="14" width="160" height="52" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/><text x="816" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">FinOps</text>
 <rect x="20" y="104" width="880" height="31" rx="4" fill="#F4F4F4" stroke="#9a9a9a" stroke-width="1"/>
 <text x="460.0" y="124" text-anchor="middle" font-size="15" font-weight="500" fill="#333">T+1, 16:00: Zand issues the settlement file for the payments of day T</text>
 <rect x="123.8359375" y="152" width="112.328125" height="18" fill="#fff"/><text x="180.0" y="166" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Get Settlement</text>
@@ -25,27 +25,24 @@
 <rect x="164.390625" y="209" width="31.21875" height="18" fill="#fff"/><text x="180.0" y="223" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">File</text>
 <line x1="282" y1="232" x2="107" y2="232" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
 <circle cx="267" cy="232" r="11" fill="#1a1a1a"/><text x="267" y="236.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
-<rect x="500.359375" y="294" width="123.28125" height="18" fill="#fff"/><text x="562.0" y="308" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Alert Operations</text>
-<line x1="282" y1="317" x2="813" y2="317" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
-<circle cx="297" cy="317" r="11" fill="#1a1a1a"/><text x="297" y="321.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
-<rect x="198" y="335" width="524" height="31" rx="4" fill="#F4F4F4" stroke="#9a9a9a" stroke-width="1"/>
-<text x="460.0" y="355" text-anchor="middle" font-size="15" font-weight="500" fill="#333">MW tries again. No PTLF and no payout until the file arrives</text>
-<rect x="151.3515625" y="419" width="109.296875" height="18" fill="#fff"/><text x="206.0" y="433" text-anchor="middle" font-size="15" font-weight="500" fill="#5f5f5f">Settlement file</text>
-<line x1="104" y1="442" x2="279" y2="442" stroke="#5f5f5f" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#g)"/>
-<circle cx="119" cy="442" r="11" fill="#5f5f5f"/><text x="119" y="446.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
-<rect x="199.0" y="508" width="166" height="35" rx="6" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
-<text x="282" y="529" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Look up the order</text>
-<circle cx="199.0" cy="508" r="11" fill="#1a1a1a"/><text x="199.0" y="512.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
-<rect x="199.0" y="607" width="166" height="54" rx="6" fill="#FFEEE7" stroke="#FF5A1F" stroke-width="1.5"/>
-<text x="282" y="628" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Add to the PTLF with</text>
-<text x="282" y="647" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">the MW status</text>
-<circle cx="199.0" cy="607" r="11" fill="#1a1a1a"/><text x="199.0" y="611.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">5</text>
-<rect x="496.1953125" y="714" width="131.609375" height="18" fill="#fff"/><text x="562.0" y="728" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Report the record</text>
-<line x1="282" y1="737" x2="813" y2="737" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
-<circle cx="297" cy="737" r="11" fill="#1a1a1a"/><text x="297" y="741.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">6</text>
-<rect x="325.46875" y="788" width="117.0625" height="18" fill="#fff"/><text x="384.0" y="802" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Place the PTLF,</text>
-<rect x="335.546875" y="807" width="96.90625" height="18" fill="#fff"/><text x="384.0" y="821" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">directly after</text>
-<rect x="341.2109375" y="826" width="85.578125" height="18" fill="#fff"/><text x="384.0" y="840" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">processing</text>
-<line x1="282" y1="849" x2="457" y2="849" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
-<circle cx="297" cy="849" r="11" fill="#1a1a1a"/><text x="297" y="853.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">7</text>
+<rect x="198" y="293" width="524" height="31" rx="4" fill="#F4F4F4" stroke="#9a9a9a" stroke-width="1"/>
+<text x="460.0" y="313" text-anchor="middle" font-size="15" font-weight="500" fill="#333">MW tries again. No PTLF and no payout until the file arrives</text>
+<rect x="151.3515625" y="377" width="109.296875" height="18" fill="#fff"/><text x="206.0" y="391" text-anchor="middle" font-size="15" font-weight="500" fill="#5f5f5f">Settlement file</text>
+<line x1="104" y1="400" x2="279" y2="400" stroke="#5f5f5f" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#g)"/>
+<circle cx="119" cy="400" r="11" fill="#5f5f5f"/><text x="119" y="404.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+<rect x="199.0" y="466" width="166" height="35" rx="6" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="282" y="487" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Look up the order</text>
+<circle cx="199.0" cy="466" r="11" fill="#1a1a1a"/><text x="199.0" y="470.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+<rect x="199.0" y="565" width="166" height="54" rx="6" fill="#FFEEE7" stroke="#FF5A1F" stroke-width="1.5"/>
+<text x="282" y="586" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Add to the PTLF with</text>
+<text x="282" y="605" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">the MW status</text>
+<circle cx="199.0" cy="565" r="11" fill="#1a1a1a"/><text x="199.0" y="569.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+<rect x="496.1953125" y="672" width="131.609375" height="18" fill="#fff"/><text x="562.0" y="686" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Report the record</text>
+<line x1="282" y1="695" x2="813" y2="695" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
+<circle cx="297" cy="695" r="11" fill="#1a1a1a"/><text x="297" y="699.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">5</text>
+<rect x="325.46875" y="746" width="117.0625" height="18" fill="#fff"/><text x="384.0" y="760" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Place the PTLF,</text>
+<rect x="335.546875" y="765" width="96.90625" height="18" fill="#fff"/><text x="384.0" y="779" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">directly after</text>
+<rect x="341.2109375" y="784" width="85.578125" height="18" fill="#fff"/><text x="384.0" y="798" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">processing</text>
+<line x1="282" y1="807" x2="457" y2="807" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
+<circle cx="297" cy="807" r="11" fill="#1a1a1a"/><text x="297" y="811.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">6</text>
 </svg>

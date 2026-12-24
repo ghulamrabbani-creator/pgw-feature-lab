@@ -1,22 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1041" width="920" height="1041" font-family="Inter, Arial, Helvetica, sans-serif"><defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1a1a1a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5f5f5f"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#E04A12"/></marker></defs><rect width="920" height="1041" fill="#fff"/>
-<rect x="8" y="185" width="904" height="828" rx="4" fill="#FFF9F6" stroke="#C9591F" stroke-width="1.3"/>
-<rect x="18" y="466" width="884" height="164" rx="4" fill="#FFFFFF" stroke="#C9591F" stroke-width="1.3"/>
-<rect x="18" y="647" width="884" height="308" rx="4" fill="#FFFFFF" stroke="#C9591F" stroke-width="1.3"/>
-<line x1="104" y1="66" x2="104" y2="1033" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
-<line x1="282" y1="66" x2="282" y2="1033" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
-<line x1="460" y1="66" x2="460" y2="1033" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
-<line x1="638" y1="66" x2="638" y2="1033" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
-<line x1="816" y1="66" x2="816" y2="1033" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 742 1023" width="742" height="1023" font-family="Inter, Arial, Helvetica, sans-serif"><defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1a1a1a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5f5f5f"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#E04A12"/></marker></defs><rect width="742" height="1023" fill="#fff"/>
+<rect x="8" y="185" width="726" height="810" rx="4" fill="#FFF9F6" stroke="#C9591F" stroke-width="1.3"/>
+<rect x="18" y="466" width="706" height="164" rx="4" fill="#FFFFFF" stroke="#C9591F" stroke-width="1.3"/>
+<rect x="18" y="647" width="706" height="271" rx="4" fill="#FFFFFF" stroke="#C9591F" stroke-width="1.3"/>
+<line x1="104" y1="66" x2="104" y2="1015" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="282" y1="66" x2="282" y2="1015" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="460" y1="66" x2="460" y2="1015" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="638" y1="66" x2="638" y2="1015" stroke="#BDBDBD" stroke-width="1.4" stroke-dasharray="5 5"/>
 <rect x="18" y="466" width="47.8125" height="23" rx="3" fill="#C9591F"/><text x="41.90625" y="482.5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">loop</text><rect x="69.8125" y="467" width="156.390625" height="21" fill="#FFEEE7"/><text x="76.8125" y="482.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[until the final result]</text>
 <rect x="18" y="647" width="35.25" height="23" rx="3" fill="#C9591F"/><text x="35.625" y="663.5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">alt</text><rect x="57.25" y="648" width="149.078125" height="21" fill="#FFEEE7"/><text x="64.25" y="663.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[refund successful]</text>
-<line x1="18" y1="835" x2="902" y2="835" stroke="#C9591F" stroke-width="1.2" stroke-dasharray="7 5"/><rect x="22" y="836" width="112.125" height="21" fill="#FFEEE7"/><text x="29" y="851.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[refund failed]</text>
+<line x1="18" y1="835" x2="724" y2="835" stroke="#C9591F" stroke-width="1.2" stroke-dasharray="7 5"/><rect x="22" y="836" width="112.125" height="21" fill="#FFEEE7"/><text x="29" y="851.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[refund failed]</text>
 <rect x="8" y="185" width="35.25" height="23" rx="3" fill="#C9591F"/><text x="25.625" y="201.5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">alt</text><rect x="47.25" y="186" width="126.828125" height="21" fill="#FFEEE7"/><text x="54.25" y="201.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[payment failed]</text>
-<line x1="8" y1="274" x2="912" y2="274" stroke="#C9591F" stroke-width="1.2" stroke-dasharray="7 5"/><rect x="12" y="275" width="163.78125" height="21" fill="#FFEEE7"/><text x="19" y="290.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[payment successful]</text>
+<line x1="8" y1="274" x2="734" y2="274" stroke="#C9591F" stroke-width="1.2" stroke-dasharray="7 5"/><rect x="12" y="275" width="163.78125" height="21" fill="#FFEEE7"/><text x="19" y="290.5" text-anchor="start" font-size="14" font-weight="700" fill="#7a2c05">[payment successful]</text>
 <rect x="24" y="14" width="160" height="52" rx="8" fill="#F4F4F4" stroke="#9a9a9a" stroke-width="1.8"/><text x="104" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">Zand</text>
 <rect x="202" y="14" width="160" height="52" rx="8" fill="#FFEEE7" stroke="#FF5A1F" stroke-width="1.8"/><text x="282" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">MW</text>
 <rect x="380" y="14" width="160" height="52" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/><text x="460" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">APEX</text>
-<rect x="558" y="14" width="160" height="52" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/><text x="638" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">Operations</text>
-<rect x="736" y="14" width="160" height="52" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/><text x="816" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">FinOps</text>
+<rect x="558" y="14" width="160" height="52" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/><text x="638" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">FinOps</text>
 <rect x="150.7109375" y="105" width="110.578125" height="18" fill="#fff"/><text x="206.0" y="119" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Webhook for a</text>
 <rect x="157.4765625" y="124" width="97.046875" height="18" fill="#fff"/><text x="206.0" y="138" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Timed out or</text>
 <rect x="147.8359375" y="143" width="116.328125" height="18" fill="#fff"/><text x="206.0" y="157" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Canceled order</text>
@@ -49,13 +47,10 @@
 <rect x="376" y="769" width="168" height="50" rx="4" fill="#F4F4F4" stroke="#9a9a9a" stroke-width="1"/>
 <text x="460.0" y="789" text-anchor="middle" font-size="15" font-weight="500" fill="#333">No effect on the</text>
 <text x="460.0" y="808" text-anchor="middle" font-size="15" font-weight="500" fill="#333">merchant payout</text>
-<rect x="422.6953125" y="872" width="100.609375" height="18" fill="#fff"/><text x="473.0" y="886" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Send an alert</text>
-<line x1="282" y1="895" x2="635" y2="895" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
-<circle cx="297" cy="895" r="11" fill="#1a1a1a"/><text x="297" y="899.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">7</text>
-<rect x="233.7421875" y="914" width="248.515625" height="18" fill="#fff"/><text x="358.0" y="928" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Request a manual refund by email</text>
-<line x1="638" y1="937" x2="107" y2="937" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
-<circle cx="623" cy="937" r="11" fill="#1a1a1a"/><text x="623" y="941.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">8</text>
-<rect x="415.015625" y="972" width="293.96875" height="18" fill="#fff"/><text x="562.0" y="986" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Daily report: MW status and Zand status</text>
-<line x1="282" y1="995" x2="813" y2="995" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
-<circle cx="297" cy="995" r="11" fill="#1a1a1a"/><text x="297" y="999.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">9</text>
+<rect x="198" y="871" width="346" height="31" rx="4" fill="#F4F4F4" stroke="#9a9a9a" stroke-width="1"/>
+<text x="371.0" y="891" text-anchor="middle" font-size="15" font-weight="500" fill="#333">Nothing is sent to APEX</text>
+<rect x="332.2421875" y="935" width="281.515625" height="18" fill="#fff"/><text x="473.0" y="949" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">Daily report: payment and refund, with</text>
+<rect x="429.7265625" y="954" width="86.546875" height="18" fill="#fff"/><text x="473.0" y="968" text-anchor="middle" font-size="15" font-weight="500" fill="#1a1a1a">their status</text>
+<line x1="282" y1="977" x2="635" y2="977" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#k)"/>
+<circle cx="297" cy="977" r="11" fill="#1a1a1a"/><text x="297" y="981.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">7</text>
 </svg>
