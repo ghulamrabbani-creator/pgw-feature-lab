@@ -6,15 +6,13 @@
 <title>NT Payment explorer · PGW Feature Lab</title>
 <link rel="stylesheet" href="../assets/lab.css">
 <link rel="stylesheet" href="nt.css">
+<link rel="stylesheet" href="../assets/steps.css">
 <style>
-.grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 20px; align-items: start; }
-.col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-.sticky { position: sticky; top: 72px; }
 .outrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .outrow .k { font: 500 11px var(--mono); color: var(--muted); width: 100%; }
 /* Sequence */
 .lanes, .srow .ar-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.lanes { position: sticky; top: 56px; z-index: 2; background: #fff; border-bottom: 1px solid var(--border); padding: 10px 18px; gap: 0; }
+.lanes { background: #fff; border-bottom: 1px solid var(--border); padding: 10px 18px; gap: 0; }
 .lanes div { font: 600 12px var(--sans); color: var(--ink); text-align: center; padding: 0 4px; }
 .lanes div small { display: block; font: 400 11px var(--mono); color: var(--muted); }
 .seq { padding: 6px 18px 14px; position: relative; }
@@ -48,8 +46,28 @@
 .trec td:first-child code { white-space: nowrap; }
 .trec .chg td { background: var(--money-bg); }
 .trec .unk td { background: #F8FAFC; }
-@media (max-width: 1100px) { .grid { grid-template-columns: minmax(0, 1fr); } .sticky { position: static; } .objgrid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1100px) { .objgrid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .lanes div { font-size: 11px; } .lanes div small { display: none; } .seq, .lanes { padding-left: 10px; padding-right: 10px; } .seq::before { inset: 0 10px; } }
+.outrow .k, .f > .lbl { font: 600 14px var(--sans); color: var(--ink); }
+.phase { font: 600 14px var(--sans); }
+.srow .lab { font-size: 14px; } .srow .det { font-size: 14px; }
+.legend { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 14px; }
+/* The path of the payment */
+.path { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 22px 20px 20px; }
+.path ol { list-style: none; margin: 0 0 18px; padding: 0; }
+.nd { display: flex; align-items: center; gap: 12px; font: 700 17px var(--head); color: var(--ink); }
+.nd i { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; color: #fff; flex: none; } .nd svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nd small { display: block; font: 14px var(--sans); color: var(--text-2); }
+.hop { position: relative; min-height: 66px; margin-left: 22px; padding: 0 0 0 34px; display: flex; align-items: center; border-left: 3px solid var(--border-2); }
+.hop span { font: 600 14.5px var(--sans); border-radius: 99px; padding: 5px 13px; background: #F1F5F9; color: var(--muted); border: 1px dashed var(--border-2); }
+.sent .hop span { border-style: solid; }
+.sent .hop .card { background: #475569; color: #fff; border-color: #475569; } .sent .hop .tok { background: var(--accent); color: #fff; border-color: var(--accent); } .sent .hop .gtok { background: #0F766E; color: #fff; border-color: #0F766E; } .sent .hop .ntok { background: var(--money); color: #fff; border-color: var(--money); } .sent .hop .unk { background: #fff; color: var(--ink); border-style: dashed; }
+.sent .hop { border-color: var(--ink); }
+@keyframes land { from { opacity: 0; transform: translateY(-16px); } }
+.run .hop span { animation: land .45s cubic-bezier(.2,.8,.2,1) calc(var(--n) * .55s) backwards; }
+.send { width: 100%; min-height: 50px; border: 0; border-radius: 99px; background: var(--accent); color: #fff; font: 600 16px var(--sans); cursor: pointer; } .send:hover { background: #1E40AF; }
+.send:disabled { background: var(--money-bg); color: var(--money); cursor: default; }
+@media (prefers-reduced-motion: reduce) { .run .hop span { animation: none; } }
 </style>
 </head>
 <body>
@@ -57,35 +75,49 @@
 <a class="lab-brand" href="../"><span>pgw/</span>Feature Lab</a>
 <nav class="lab-crumbs"><a href="./">Network Tokenization</a> / Payment explorer</nav>
 </div></header>
-<main class="wrap">
-<p class="eyebrow">visual page</p>
-<h1 class="page">Payment explorer: MPGS and CyberSource side by side</h1>
-<p class="lead">Pick a gateway, a card, the switches and the saved card's state. The sequence shows each call between the merchant, PGW, the gateway and the scheme, what changes for PGW, and how the payment goes to the scheme: with the network token or with the card number.</p>
-<div class="vp-meta"><span class="tag warn">Illustrative</span><span class="tag grey">Reflects PGW dev stories v1.2 · 25-Nov-2026</span><a href="docs/stories.html#story-map">Story map</a><a href="docs/stories.html#rules-for-every-story">Rules for every story</a></div>
-<div class="terms"><b>Terms.</b> <b>Geidea token</b> = the <code>tokenId</code> the merchant holds. <b>Gateway token</b> = MPGS token (MPGS) or instrument identifier, II (CyberSource). <b>Network token</b> = the token Visa (VTS) or Mastercard (MDES) issues for the card; the gateway sends it with a cryptogram. PGW never sees the full network token or the cryptogram. <b>CIT</b> = customer-initiated, <b>MIT</b> = merchant-initiated payment with a saved card. All identifiers are dummy values. <a href="token-layers.html">Token layers</a> explains the layers.</div>
-
-<h2 id="try-a-case" class="section-title" style="margin-top:8px">Try a case</h2>
-<div class="tries" id="tries"></div>
-
-<div class="grid">
-<div class="col sticky">
-<section class="card" aria-labelledby="h-set"><header><h2 id="h-set">Settings</h2></header><div class="in" id="ctl"></div></section>
-</div>
-<div class="col">
-<section class="card" aria-labelledby="h-out"><header><h2 id="h-out">Result</h2><span class="who" id="out-who"></span></header><div class="in" id="out"></div></section>
-<section class="card" aria-labelledby="h-seq"><header><h2 id="h-seq">Sequence</h2><span class="who">click a step for the payload</span></header>
-<div class="lanes" aria-hidden="true"><div>Merchant / HPP</div><div>Geidea PGW</div><div id="lane-gw">Gateway</div><div>Scheme<small>VTS / MDES</small></div></div>
-<div class="seq" id="seq"></div>
-<div class="in" style="border-top:1px solid var(--border)"><div class="legend"><span class="tg nc">NO CHANGE</span> today's behaviour <span class="tg chg">CHANGED</span> an existing call changes <span class="tg new">NEW</span> build needed <span class="tg gw">GATEWAY</span> done by the gateway <span class="tg async">ASYNC</span> in the background <span class="tg off">SKIPPED</span> not done in this case</div></div>
-</section>
-<section class="card" aria-labelledby="h-rec"><header><h2 id="h-rec">What PGW records</h2><span class="who"><a href="what-pgw-records.html">Field-by-field mapping</a></span></header><div class="in"><div class="objgrid">
+<main class="wrap steps">
+<div class="sim-top"><div><h1 class="page">See when a payment uses a network token</h1><p>Choose the settings, make the payment, then observe the impact. <span class="tag warn">Illustrative</span></p></div>
+<div class="ex"><label for="tries">Start from an example<select id="tries"></select></label><button type="button" class="rs" id="reset" hidden>Reset</button></div></div>
+<div class="lay">
+<section class="zone z1" data-g="set" aria-labelledby="configure-the-merchant"><div class="zh"><span>1</span><h2 id="configure-the-merchant">Configure the merchant</h2><small>once for each merchant</small></div>
+<div class="set"><div class="item"><h3 id="gateway" data-h="Gateway"><button type="button" class="hd" id="h-g" aria-expanded="false" aria-controls="p-g"><span class="own pgw" id="o-g">PGW</span><span class="tt" id="t-g">Gateway</span><span class="vv" id="v-g"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button></h3>
+<div class="pn" id="p-g" role="region" aria-labelledby="h-g" hidden><p class="wy" id="w-g">The payments of this merchant go to the gateway that you choose here. The rules are different on each gateway.</p><div class="chips" id="c-g"></div></div></div>
+<div class="item"><h3 id="generate-and-use-network-token" data-h="Generate and Use Network Token"><button type="button" class="hd" id="h-t" aria-expanded="false" aria-controls="p-t"><span class="own pgw" id="o-t">PGW</span><span class="tt" id="t-t">Generate and Use Network Token</span><span class="vv" id="v-t"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button></h3>
+<div class="pn" id="p-t" role="region" aria-labelledby="h-t" hidden><p class="wy" id="w-t"></p><div class="chips" id="c-t"></div></div></div>
+<div class="item"><h3 id="network-tokens-set-up-for-the-mid" data-h="Network tokens set up for the MID"><button type="button" class="hd" id="h-c" aria-expanded="false" aria-controls="p-c"><span class="own gw" id="o-c">MPGS</span><span class="tt" id="t-c">Network tokens set up for the MID</span><span class="vv" id="v-c"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button></h3>
+<div class="pn" id="p-c" role="region" aria-labelledby="h-c" hidden><p class="wy" id="w-c"></p><div class="chips" id="c-c"></div></div></div>
+</div></section>
+<section class="zone z4" data-g="set" aria-labelledby="choose-the-payment-scenario"><div class="zh"><span>2</span><h2 id="choose-the-payment-scenario">Choose the payment scenario</h2><small>for this payment</small></div>
+<div class="set"><div class="item"><h3 id="payment-type" data-h="Payment type"><button type="button" class="hd" id="h-f" aria-expanded="false" aria-controls="p-f"><span class="own mer" id="o-f">Merchant</span><span class="tt" id="t-f">Payment type</span><span class="vv" id="v-f"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button></h3>
+<div class="pn" id="p-f" role="region" aria-labelledby="h-f" hidden><p class="wy" id="w-f">A saved card payment is started by the customer (CIT) or by the merchant (MIT).</p><div class="chips" id="c-f"></div></div></div>
+<div class="item"><h3 id="card-scheme" data-h="Card scheme"><button type="button" class="hd" id="h-b" aria-expanded="false" aria-controls="p-b"><span class="own cus" id="o-b">Customer</span><span class="tt" id="t-b">Card scheme</span><span class="vv" id="v-b"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button></h3>
+<div class="pn" id="p-b" role="region" aria-labelledby="h-b" hidden><p class="wy" id="w-b">Visa issues its network tokens through VTS, and Mastercard through MDES.</p><div class="chips" id="c-b"></div></div></div>
+<div class="item"><h3 id="saved-card" data-h="Saved card"><button type="button" class="hd" id="h-s" aria-expanded="false" aria-controls="p-s"><span class="own gw" id="o-s">MPGS</span><span class="tt" id="t-s">Saved card</span><span class="vv" id="v-s"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button></h3>
+<div class="pn" id="p-s" role="region" aria-labelledby="h-s" hidden><p class="wy" id="w-s">The state of the card decides if a network token is available for this payment.</p><div class="chips" id="c-s"></div></div></div>
+</div></section>
+<section class="zone z2" data-g="pay" aria-labelledby="make-the-payment"><div class="zh"><span>3</span><h2 id="make-the-payment">Make the payment</h2></div><p class="say" id="say" aria-live="polite"></p>
+<div class="path" id="pathbox"><ol id="path"></ol><button type="button" class="send" id="send">Send the payment</button></div></section>
+<section class="zone z3" data-g="why" aria-labelledby="observe-the-impact"><div class="zh"><span>4</span><h2 id="observe-the-impact">Observe the impact</h2></div>
+<div class="set"><div class="item"><h3 id="what-did-the-scheme-receive" data-h="What did the scheme receive?"><button type="button" class="hd" id="h-out" aria-expanded="false" aria-controls="p-out"><span class="own " id="o-out">Scheme</span><span class="tt" id="t-out">What did the scheme receive?</span><span class="vv" id="v-out"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button></h3>
+<div class="pn" id="p-out" role="region" aria-labelledby="h-out" hidden><p class="wy" id="w-out">A network token replaces the card number between the gateway and the scheme.</p><div id="out"></div></div></div>
+<div class="item"><h3 id="what-happened-step-by-step" data-h="What happened, step by step?"><button type="button" class="hd" id="h-seq" aria-expanded="false" aria-controls="p-seq"><span class="own " id="o-seq">All</span><span class="tt" id="t-seq">What happened, step by step?</span><span class="vv" id="v-seq"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button></h3>
+<div class="pn" id="p-seq" role="region" aria-labelledby="h-seq" hidden><p class="wy" id="w-seq">Select a step to see its message.</p><div class="lanes" aria-hidden="true"><div>Merchant / HPP</div><div>Geidea PGW</div><div id="lane-gw">Gateway</div><div>Scheme<small>VTS / MDES</small></div></div>
+<div class="seq" id="seq"></div><div class="legend"><span class="tg nc">NO CHANGE</span> today's behaviour <span class="tg chg">CHANGED</span> an existing call changes <span class="tg new">NEW</span> build needed <span class="tg gw">GATEWAY</span> done by the gateway <span class="tg async">ASYNC</span> in the background <span class="tg off">SKIPPED</span> not done in this case</div></div></div>
+<div class="item"><h3 id="what-does-pgw-record" data-h="What does PGW record?"><button type="button" class="hd" id="h-rec" aria-expanded="false" aria-controls="p-rec"><span class="own pgw" id="o-rec">PGW</span><span class="tt" id="t-rec">What does PGW record?</span><span class="vv" id="v-rec"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button></h3>
+<div class="pn" id="p-rec" role="region" aria-labelledby="h-rec" hidden><p class="wy" id="w-rec">PGW keeps the details on the transaction and on the Geidea token.</p><div class="objgrid">
 <div><div class="f"><span class="lbl">transactions[].networkTokenDetails (returned to the merchant)</span><pre class="code" id="obj"></pre></div><div id="obj-note"></div></div>
 <div><div class="f"><span class="lbl">Geidea token record (internal, not returned)</span><div class="tblwrap"><table class="tbl trec" id="trec"></table></div></div><div id="trec-note"></div></div>
-</div></div></section>
+</div><p class="src"><a href="what-pgw-records.html">Field-by-field mapping</a></p></div></div>
+</div></section>
 </div>
-</div>
+<details class="more"><summary>Terms, decisions and sources</summary>
+<p class="hint">This page reflects PGW dev stories v1.2 (25-Nov-2026). The token rules agreed from 12 to 21 December are not in it yet.</p>
+<div class="terms"><b>Terms.</b> <b>Geidea token</b> = the <code>tokenId</code> the merchant holds. <b>Gateway token</b> = MPGS token (MPGS) or instrument identifier, II (CyberSource). <b>Network token</b> = the token Visa (VTS) or Mastercard (MDES) issues for the card; the gateway sends it with a cryptogram. PGW never sees the full network token or the cryptogram. <b>CIT</b> = customer-initiated, <b>MIT</b> = merchant-initiated payment with a saved card. All identifiers are dummy values. <a href="token-layers.html">Token layers</a> explains the layers.</div>
+<p><a href="docs/stories.html#story-map">Story map</a> · <a href="docs/stories.html#rules-for-every-story">Rules for every story</a> · <a href="./">Back to Network Tokenization</a></p>
+</details>
 </main>
 <footer class="lab-footer">Illustrative. Requirements are in the <a href="docs/stories.html">PGW dev stories v1.2</a>; if this page and the stories differ, the stories win.</footer>
+<script src="../assets/steps.js"></script>
 <script src="nt-data.js"></script>
 <script>
 (function () {
@@ -113,11 +145,12 @@
     mpgs: [['ready', 'Network token provisioned'], ['pending', 'Not provisioned yet']],
     cybs: [['ii', 'II stored on the Geidea token'], ['miss', 'No II stored'], ['fail', 'No II stored, CYBS call fails']]
   };
+  var DEF = { g: 'mpgs', b: 'visa', t: 'on', c: 'on', f: 'cit', s: 'ready' }, sent = null, timer = 0;
   var CTL = [
     ['g', 'Gateway', [['mpgs', 'MPGS'], ['cybs', 'CyberSource']]],
     ['b', 'Card', [['visa', 'Visa'], ['mc', 'Mastercard']]],
-    ['f', 'Payment', [['save', 'First payment, save card'], ['cit', 'Token CIT'], ['mit', 'Token MIT'], ['follow', 'Refund of a token CIT']]],
-    ['t', 'PGW: Generate and Use Network Token', [['on', 'ON'], ['off', 'OFF']]],
+    ['f', 'Payment', [['save', 'First payment, save card'], ['cit', 'Customer pays with a saved card (CIT)'], ['mit', 'Merchant charges a saved card (MIT)'], ['follow', 'Refund of a saved card payment']]],
+    ['t', 'PGW: Generate and Use Network Token', [['on', 'On'], ['off', 'Off']]],
     ['c', 'gwcfg', [['on', 'Yes'], ['off', 'No']]],
     ['s', 'state', null]
   ];
@@ -294,36 +327,38 @@
   }
 
   function render() {
-    // Controls
-    var h = '';
+    // Settings: one head for each, with its owner
+    var gwN = S.g === 'mpgs' ? 'MPGS' : 'CyberSource', M = S.g === 'mpgs';
     CTL.forEach(function (c) {
-      var k = c[0], label = c[1], opts = c[2];
-      if (k === 'c') label = S.g === 'mpgs' ? 'MPGS: network tokens set up for the MID (P1)' : 'CYBS: token permission on the MID (P2)';
+      var k = c[0], label = c[1], opts = c[2], own = null;
+      if (k === 'c') { label = M ? 'Network tokens set up for the MID' : 'Token permission on the MID'; own = gwN; }
       if (k === 's') {
-        if (S.f === 'save') { label = S.g === 'mpgs' ? 'Network token at the token call' : 'Card at CYBS'; opts = S.g === 'mpgs' ? [['ready', 'Already provisioned'], ['pending', 'Not yet (async)']] : [['miss', 'New card'], ['ii', 'Card already known'], ['fail', 'CYBS call fails']]; }
-        else { label = S.g === 'mpgs' ? 'Saved card on MPGS' : 'Saved card on PGW'; opts = ST[S.g]; }
+        own = M || S.f === 'save' ? gwN : 'PGW';
+        if (S.f === 'save') { label = M ? 'Network token when the card is saved' : 'Card at CyberSource'; opts = M ? [['ready', 'Already provisioned'], ['pending', 'Not yet']] : [['miss', 'New card'], ['ii', 'Card already known'], ['fail', 'CyberSource call fails']]; }
+        else { label = 'Saved card'; opts = ST[S.g]; }
       }
-      h += '<div class="f"><span class="lbl">' + label + '</span><div class="chips" role="group" aria-label="' + esc(label) + '">' + opts.map(function (o) {
-        return '<button class="chip" data-k="' + k + '" data-v="' + o[0] + '" aria-pressed="' + (S[k] === o[0]) + '">' + o[1] + '</button>';
-      }).join('') + '</div></div>';
+      var o = opts.filter(function (x) { return x[0] === S[k]; })[0], def = k === 's' ? okStates()[0] : DEF[k];
+      if (own) { $('o-' + k).textContent = own; $('o-' + k).className = 'own ' + (own === 'PGW' ? 'pgw' : 'gw'); $('t-' + k).textContent = label; }
+      Steps.put(k, k === 's' ? SHORT[S.s] : k === 'f' ? { save: 'Save card', cit: 'Saved card, CIT', mit: 'Saved card, MIT', follow: 'Refund' }[S.f] : o[1], S[k] !== def);
+      $('c-' + k).innerHTML = opts.map(function (x) { return '<button type="button" class="chip" data-k="' + k + '" data-v="' + x[0] + '" aria-pressed="' + (S[k] === x[0]) + '">' + x[1] + '</button>'; }).join('');
     });
-    h += '<p class="hint">' + (S.g === 'mpgs' ? 'MPGS: the gateway set-up decides if the network token is used. The PGW toggle decides only what PGW records.' : 'CYBS: the PGW toggle decides if PGW creates and pays with the instrument identifier. Token permission decides if CYBS then uses a network token.') + ' ' + st('Rule 1') + '</p>';
-    document.getElementById('ctl').innerHTML = h;
+    $('w-t').innerHTML = (M ? 'On MPGS, this switch decides only what PGW records.' : 'On CyberSource, this switch decides if PGW creates the instrument identifier and pays with it.') + ' ' + st('Rule 1');
+    $('w-c').innerHTML = (M ? 'This set-up on MPGS decides if the network token is used.' : 'This permission decides if CyberSource uses a network token.') + ' ' + st(M ? 'P1' : 'P2');
     document.getElementById('lane-gw').innerHTML = GW[S.g] + '<small>' + D.mid[S.g] + '</small>';
 
     var r = build(), x = D.brand[S.b];
+    pathView(r, x, gwN);
     // Result
     var went = r.went === true ? '<span class="out nt"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Network token (' + x.provider + ')</span>'
              : r.went === 'unk' ? '<span class="out unk">Not verified: expected card number (open point 1)</span>'
              : '<span class="out card">Card number</span>';
     var fee = S.b === 'visa' && r.went !== true ? '<span class="out fee">Visa PAN Integrity Fee applies (not network-tokenized)</span>' : S.b === 'visa' ? '<span class="out nt">No Visa PAN Integrity Fee</span>' : '<span class="out card">Visa fee: not applicable (Mastercard)</span>';
     var recd = S.t === 'on' ? '<span class="out nt">PGW records it</span>' : '<span class="out card">PGW records nothing (<code>null</code>)</span>';
-    var out = '<div class="outrow"><span class="k">went to the scheme with</span>' + went + '</div>' +
-              '<div class="outrow" style="margin-top:12px"><span class="k">fee exposure · PGW record</span>' + fee + recd + '</div>';
+    var out = '<div class="outrow"><span class="k">Sent to the scheme</span>' + went + '</div>' +
+              '<div class="outrow" style="margin-top:12px"><span class="k">Fee and PGW record</span>' + fee + recd + '</div>';
     if (S.f === 'save') out += '<div class="note"><b>Phase 1 is card on file.</b> The first payment, when the customer types the card, always goes with the card number. For Visa this is guest-checkout scope (fee since 17-Oct-2026). See <a href="not-yet-defined.html#guest-checkout-poc">guest checkout POC</a>.</div>';
     if (S.g === 'mpgs' && S.t === 'off' && r.went === true) out += '<div class="info">MPGS already pays with the network token: the payment request does not change. With the toggle OFF, PGW just does not record it.</div>';
     document.getElementById('out').innerHTML = out;
-    document.getElementById('out-who').textContent = GW[S.g] + ' · ' + x.name;
 
     // Sequence
     var n = 0, sq = '';
@@ -351,18 +386,53 @@
     document.getElementById('trec').innerHTML = tr + '</tbody>';
     document.getElementById('trec-note').innerHTML = r.recNote || '<p class="hint"><code>tokenStatus</code> is added now; nothing reads or changes it in this release (NT-X). Green rows changed in this case.</p>';
 
-    // Tries
+    // Impact heads: open only after the payment is sent
+    var done = sent === JSON.stringify(S), work = r.steps.filter(function (p) { return p.t === 'new' || p.t === 'chg'; }).length;
+    ['out', 'seq', 'rec'].forEach(function (k) { $('h-' + k).disabled = !done; });
+    if (!done) Steps.open($('h-out'), false);
+    var first = S.f === 'follow' ? 'Send the refund first' : 'Send the payment first';
+    Steps.put('out', !done ? first : r.went === true ? 'Network token' : r.went === 'unk' ? 'Not verified' : 'Card number');
+    Steps.put('seq', !done ? first : n + ' steps, ' + work + ' new or changed');
+    Steps.put('rec', !done ? first : S.t === 'on' ? 'Network token details' : 'Nothing');
+    // Examples
     var key = '';
     TRIES.forEach(function (t) { var c = t[2], m = true; for (var k in c) if (c[k] !== S[k]) m = false; if (m) key = t[0]; });
-    document.querySelectorAll('#tries a').forEach(function (a) { a.classList.toggle('on', a.dataset.k === key); });
+    $('tries').value = key;
+    $('reset').hidden = key === 'mpgs-cit' && !done;
     var hash = key ? '#try=' + key : '#' + Object.keys(S).map(function (k) { return k + '=' + S[k]; }).join('&');
     if (location.hash !== hash) history.replaceState(null, '', hash);
   }
 
-  function fixState() {
-    var ok = (S.f === 'save') ? (S.g === 'mpgs' ? ['ready', 'pending'] : ['miss', 'ii', 'fail']) : ST[S.g].map(function (o) { return o[0]; });
-    if (ok.indexOf(S.s) < 0) S.s = ok[0];
+  function $(id) { return document.getElementById(id); }
+  var SHORT = { ready: 'Network token ready', pending: 'Not provisioned yet', ii: 'Identifier stored', miss: 'No identifier', fail: 'No identifier, call fails' };
+  function okStates() { return S.f === 'save' ? (S.g === 'mpgs' ? ['ready', 'pending'] : ['miss', 'ii', 'fail']) : ST[S.g].map(function (o) { return o[0]; }); }
+  function fixState() { var ok = okStates(); if (ok.indexOf(S.s) < 0) S.s = ok[0]; }
+
+  /* The path: what each party passes to the next one */
+  var IC = { shop: '<path d="M4 10v10h16V10M3 7l2-4h14l2 4c0 2-1.500 3-3 3s-3-1-3-3c0 2-1.500 3-3 3S9 9 9 7c0 2-1.500 3-3 3S3 9 3 7z"/>', pgw: '<rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.500h.01M8 17.500h.01M12 10v4"/>', gw: '<path d="M4 8h15l-4-4M20 16H5l4 4"/>', net: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>' };
+  function pathView(r, x, gwN) {
+    var f = S.f, ii = S.g === 'cybs' && S.t === 'on' && S.s !== 'fail', ref = f === 'follow';
+    var hops = [ref ? ['Refund request', 'tok'] : f === 'save' ? ['Card number', 'card'] : ['Geidea token', 'tok'],
+      ref ? ['Refund request', 'tok'] : f === 'save' ? ['Card number', 'card'] : S.g === 'mpgs' ? ['MPGS token', 'gtok'] : ii ? ['Instrument identifier', 'gtok'] : ['Card number', 'card'],
+      r.went === true ? [ref ? 'Original used a network token' : 'Network token', 'ntok'] : r.went === 'unk' ? ['Not verified', 'unk'] : [ref ? 'Original used the card number' : 'Card number', 'card']];
+    var done = sent === JSON.stringify(S);
+    var nodes = [['shop', '#047857', 'Merchant'], ['pgw', '#1D4ED8', 'Geidea PGW'], ['gw', '#0F766E', gwN], ['net', '#334155', x.name]];
+    $('path').innerHTML = nodes.map(function (n, i) {
+      return '<li><div class="nd"><i style="background:' + n[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC[n[0]] + '</svg></i><span>' + n[2] + '</span></div>' + (i < 3 ? '<div class="hop" style="--n:' + i + '"><span class="' + hops[i][1] + '">' + (done ? hops[i][0] : 'What is sent?') + '</span></div>' : '') + '</li>';
+    }).join('');
+    $('pathbox').classList.toggle('sent', done);
+    $('send').disabled = done;
+    $('send').textContent = done ? (ref ? 'Refund sent' : 'Payment approved') : ref ? 'Send the refund' : 'Send the payment';
+    $('say').innerHTML = !done ? 'Press the button to see what each party sends to the next one.'
+      : r.went === 'unk' ? 'This case is <b>not verified</b> yet. Step 4 shows what is expected.'
+      : ref ? 'The refund follows the original payment. Step 4 shows what PGW records.'
+      : r.went === true ? x.name + ' receives a <b>network token</b>. Step 4 shows the details.' : x.name + ' receives the <b>card number</b>. Step 4 shows why.';
   }
+  $('send').onclick = function () {
+    sent = JSON.stringify(S); render(); $('pathbox').classList.add('run');
+    clearTimeout(timer);
+    timer = setTimeout(function () { $('pathbox').classList.remove('run'); if (sent === JSON.stringify(S)) Steps.open($('h-out'), true); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1700);
+  };
   function fromHash() {
     var h = location.hash.slice(1);
     if (h.indexOf('try=') === 0) {
@@ -372,10 +442,15 @@
     h.split('&').forEach(function (kv) { var p = kv.split('='); if (p[0] in S && p[1]) S[p[0]] = p[1]; });
     fixState();
   }
-  document.getElementById('tries').innerHTML = '<span>try</span>' + TRIES.map(function (t) { return '<a href="#try=' + t[0] + '" data-k="' + t[0] + '">' + t[1] + '</a>'; }).join('');
-  document.getElementById('ctl').addEventListener('click', function (e) {
+  $('tries').innerHTML = '<option value="">Choose an example</option>' + [['MPGS', 'mpgs'], ['CyberSource', 'cybs']].map(function (g) {
+    return '<optgroup label="' + g[0] + '">' + TRIES.filter(function (t) { return t[2].g === g[1]; }).map(function (t) { var n = t[1].replace(/^\w+: /, ''); return '<option value="' + t[0] + '">' + n[0].toUpperCase() + n.slice(1) + '</option>'; }).join('') + '</optgroup>';
+  }).join('');
+  $('tries').onchange = function (e) { var t = TRIES.filter(function (x) { return x[0] === e.target.value; })[0]; if (t) { for (var k in t[2]) S[k] = t[2][k]; sent = null; Steps.closeAll(); render(); } };
+  $('reset').onclick = function () { for (var k in DEF) S[k] = DEF[k]; sent = null; Steps.closeAll(); render(); };
+  document.querySelector('.lay').addEventListener('click', function (e) {
     var b = e.target.closest('.chip'); if (!b) return;
-    S[b.dataset.k] = b.dataset.v; fixState(); render();
+    var k = b.dataset.k; S[k] = b.dataset.v; sent = null; fixState(); render();
+    var n = document.querySelector('.chip[data-k="' + k + '"][aria-pressed="true"]'); if (n) n.focus();
   });
   document.getElementById('seq').addEventListener('click', function (e) {
     var b = e.target.closest('.lab'); if (!b || e.target.closest('a')) return;
