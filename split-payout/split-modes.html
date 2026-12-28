@@ -212,7 +212,7 @@ table.t td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical
       <table class="legs"><tr><th>Vendor ID</th><th>${d.type === 'PERCENTAGE' ? 'Sent' : 'Amount'}</th>${d.type === 'PERCENTAGE' ? '<th style="text-align:right">APEX amount</th>' : ''}</tr>
       ${rows.map(x => `<tr><td style="font-family:var(--mono)">${x.p}</td><td style="font-family:var(--mono)">${d.type === 'PERCENTAGE' ? x.v + '%' : f(x.v)}</td>${d.type === 'PERCENTAGE' ? `<td class="n">${f(x.a)}</td>` : ''}</tr>`).join('')}
       <tr class="rest"><td colspan="${d.type === 'PERCENTAGE' ? 2 : 1}">Partner keeps the rest</td><td class="n">${over ? '—' : f(r2(amt - tot))}</td></tr></table>
-      <p style="margin:10px 0 0;font-size:12px">${over ? '<span style="color:#BE123C">The legs add up to ${f(tot)}, more than the maximum split of 95% of this order (${f(limit)}). PGW rejects the order at Create Session (SP-6 check 3.6).</span>' : 'Before MDR, VAT, partner commission and remittance fees. See <a href="money-flow.html">Money flow</a>.'}</p>`;
+      <p style="margin:10px 0 0;font-size:12px">${over ? `<span style="color:#BE123C">The legs add up to ${f(tot)}, more than the maximum split of 95% of this order (${f(limit)}). PGW rejects the order at Create Session (SP-6 check 3.6).</span>` : 'Before MDR, VAT, partner commission and remittance fees. See <a href="money-flow.html">Money flow</a>.'}</p>`;
     $('foot').textContent = d.foot;
   }
   document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mode = b.dataset.m; render(); });
