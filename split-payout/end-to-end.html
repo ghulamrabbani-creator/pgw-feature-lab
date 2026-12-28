@@ -102,7 +102,7 @@ svg.links path.on { stroke: var(--ink); stroke-width: 2; }
 <p class="lead">One order from start to payout, across the customer, the partner, PGW, APEX and the vendors. Change the settings below and both flows redraw: the split mode, when the split is sent, who bears the transfer fees, and what goes wrong on the way.</p>
 <div class="vp-meta">
 <span class="tag warn">Illustrative</span>
-<span class="tag grey">Reflects product doc v1.6 and PGW stories v0.6</span>
+<span class="tag grey">Reflects product doc v1.7 and PGW stories v0.7</span>
 <a href="docs/product.html#transaction-flow">Read the requirement →</a>
 <a href="docs/stories.html#sp-6-be-create-session-with-split-payout">Stories: SP-6 →</a>
 <a href="docs/stories.html#sp-8-be-pgw-split-payout-api">SP-8 →</a>
@@ -163,7 +163,7 @@ svg.links path.on { stroke: var(--ink); stroke-width: 2; }
     ['s', 'Split sent', [['with', 'With the order'], ['deferred', 'Later (deferredSplit)']]],
     ['f', 'Transfer fees borne by', [['partner', 'Partner'], ['vendor', 'Vendors']]],
     ['a', 'APEX real-time call', [['up', 'Reached'], ['down', 'Not reachable']]],
-    ['v', 'APEX outcome', [['pass', 'Accepted'], ['fixed', 'Rejected in the call, corrected same day'], ['released', 'Amount check fails']]]
+    ['v', 'APEX outcome', [['pass', 'Accepted'], ['fixed', 'Rejected in the call, corrected same day'], ['released', 'Amount check fails at pricing']]]
   ];
   function ctrlHtml() {
     $('ctrl').innerHTML = CTRL.map(([k, t, opts]) => `<div class="g"><span>${t}</span><div class="seg" role="group" aria-label="${t}">${opts.map(([v, l]) =>
@@ -223,7 +223,7 @@ svg.links path.on { stroke: var(--ink); stroke-width: 2; }
           'Advice status becomes PROCESSED. No further updates.'],
         src: [['Product doc 6.6', PD + 'calculation-and-payout'], ['4.2 worked example', PD + 'worked-example']], also: [['See the numbers in Money flow', 'money-flow.html']] } }),
       S({ id: prefix + 'ven', lane: L.V, kind: 'money', title: 'Vendors receive their payouts', sub: vb ? 'leg − commission − fee' : 'leg − commission', d: { by: 'Vendors',
-        p: `Each vendor receives its leg (${legsText()}) minus any partner commission${vb ? ' and its own transfer fee' : ''}. Each vendor gets a payout report: amount received against each transaction reference and any fee deducted.`,
+        p: `Each vendor receives its leg (${legsText()}) minus any partner commission${vb ? ' and its own transfer fee' : ''}. The partner gets a payout report for each vendor and passes it on: amount received against each transaction reference and any fee deducted.`,
         list: ['Vendors have no portal access. Geidea talks to the partner only.', 'A failed transfer follows the existing exception process: retry, then an exception record shown in the split payout report.'],
         src: [['Product doc 6.7 reporting', PD + 'reporting'], ['4.3 outcomes', PD + 'outcomes']] } }),
       S({ id: prefix + 'res', lane: L.P, kind: 'money', par: true, title: 'Partner receives the residual', sub: vb ? 'after MDR, own fee' : 'after MDR, all fees', d: { by: 'Partner',
@@ -239,18 +239,18 @@ svg.links path.on { stroke: var(--ink); stroke-width: 2; }
       S({ id: prefix + 'rv', lane: L.V, kind: 'rel', par: true, title: 'Vendors not paid through Geidea', sub: 'partner settles them', d: { by: 'Vendors', p: 'No payout is made to the vendors for this transaction. Settling with them is between the partner and its vendors.', src: [['Product doc 4.3', PD + 'outcomes']] } })
     ];
   }
-  const AGREED = 'Agreed with APEX on 23-Nov: the APEX advice API only creates advices. An UPDATE is not sent in real time; it goes in the day-end file, where it overwrites the earlier advice. Stories v0.6 and doc v1.6 still describe a real-time U.';
-  const RULE = 'Rule (Rabbani, 24-Nov): an UPDATE is accepted on the transaction date only. An UPDATE after that day’s day-end file is rejected.';
+  const AGREED = 'Agreed with APEX on 23-Nov: the APEX advice API only creates advices. An UPDATE is not sent in real time; it goes in the day-end file, where it overwrites the earlier advice.';
+  const RULE = 'Rule (SP-8 2.7): an UPDATE is accepted on the transaction date only. An UPDATE after that day’s day-end file is rejected.';
   function validationSteps(prefix) {
     const pct = split().type === 'PERCENTAGE';
-    const ok = S({ id: prefix + 'val', lane: L.X, kind: 'sys', title: 'Amount validation', sub: 'Rule 1, Rule 2: pass', d: { by: 'APEX, scheduled once pricing is known',
-      p: 'APEX checks the amounts against the real fees.' + (pct ? ' Percentages are first converted to amounts on the gross order amount.' : ''),
-      list: ['Rule 1: partner residual not negative (net − legs + commissions − fees borne by the partner ≥ 0).', 'Rule 2: every leg above zero after commission and its fee (if the vendor bears it).', 'Single payout: a transaction is never paid out twice.'],
+    const ok = S({ id: prefix + 'val', lane: L.X, kind: 'sys', title: 'Final amount check', sub: 'Rule 1, Rule 2: pass', d: { by: 'APEX, at pricing',
+      p: 'APEX checks the split against the real MDR. If it already had the transaction, it also checked the amounts in the API call (the APEX platform vendor still has to confirm this).' + (pct ? ' Percentages are first converted to amounts on the gross order amount.' : ''),
+      list: ['Rule 1: the split is within the partner’s net (net − legs ≥ 0; net = amount − MDR − VAT on MDR).', 'Rule 2: every leg is above zero after commission and VAT on commission.', 'Single payout: a transaction is never paid out twice.'],
       src: [['Product doc 6.5', PD + 'amount-validation']], also: [['Money flow: amount validation', 'money-flow.html#amount-validation']] } });
     if (O.v !== 'released') return [ok];
-    const fail = S({ id: prefix + 'valx', lane: L.X, kind: 'fail', title: 'Amount validation fails', sub: 'Rule 1 · REJECTED', d: { by: 'APEX',
-      p: 'Rule 1 fails: once MDR, VAT and fees come off, the partner’s residual would be negative. APEX rejects the whole advice with a reason code. Nothing is paid to vendors; the transaction stays held.',
-      flag: 'Open points: whether PGW learns of this rejection (its record still shows ACCEPTED); and when APEX runs amount validation. If it runs after the transaction date, this rejection can no longer be corrected (UPDATE on the transaction date only).',
+    const fail = S({ id: prefix + 'valx', lane: L.X, kind: 'fail', title: 'Amount check fails', sub: 'Rule 1 · REJECTED', d: { by: 'APEX, at pricing',
+      p: 'Rule 1 fails: the split is more than the partner’s net after MDR and VAT. This is rare. PGW already keeps a minimum merchant share for the partner, so it happens only when the MDR plus VAT is higher than that share. APEX rejects the whole advice with a reason code. Nothing is paid to vendors; the transaction stays held.',
+      flag: 'A rejection at pricing comes after the transaction date, so it can no longer be corrected (UPDATE on the transaction date only). Open point: whether PGW learns of it (its record still shows ACCEPTED).',
       src: [['Product doc 6.5', PD + 'amount-validation']], also: [['What can go wrong: Rule 1', 'what-can-go-wrong.html#amt-rule1']] } });
     const rep = S({ id: prefix + 'repx', phx: 'Validation', lane: L.P, kind: 'act', title: 'Reads the reason', sub: 'no UPDATE possible now', d: { by: 'Partner', flag: RULE,
       p: 'The rejection and its reason code reach the partner through the APEX split payout report. The transaction date has passed, so the partner can no longer send an UPDATE. The transaction stays held until it is released.', src: [['Product doc 6.7', PD + 'reporting']] } });
@@ -263,9 +263,9 @@ svg.links path.on { stroke: var(--ink); stroke-width: 2; }
         flag: fromApi ? null : 'Open point: how the partner learns of this on the same day for a split sent with the order (the stories store the status; the split payout report comes later).', src: [['Story SP-7 section 4', ST + 'errors-and-retry'], ['SP-8 section 4', ST + 'response']] } }),
       S({ id: prefix + 'upd', lane: L.P, kind: 'act', title: 'Sends UPDATE', sub: 'on the transaction date', d: { by: 'Partner → PGW', flag: RULE, p: 'The partner sends the complete corrected split with UPDATE and the latest advice ID, before midnight on the transaction date.', pre: apiReq('UPDATE', true), preCap: 'Payout Advice API request', src: [['Story SP-8 section 1', ST + 'request'], ['Product doc 7.3', PD + 'payout-advice-api']], tryH: 'simulator.html#try=apex-reject', tryT: 'Try it in the simulator' } }),
       S({ id: prefix + 'u', lane: L.G, kind: 'sys', title: 'Checks and stores it', sub: 'not sent now', d: { by: 'PGW', flag: AGREED,
-        p: 'PGW checks the call (2.5: the advice ID is the latest; the transaction date is today), stores the new split on the order and answers the partner. It does not send the update to APEX in real time.',
-        list: ['Check numbers and the message for the transaction-date rule: stories v0.6.'],
-        pre: { splitAdviceId: 'ADV-2', splitAdviceStatus: '...', '...': '... status value for a stored UPDATE not defined yet (stories v0.6)' }, preCap: 'Response to the partner', src: [['Story SP-8 section 2', ST + 'checks']] } }),
+        p: 'PGW checks the call (2.5: the advice ID is the latest; 2.7: the transaction date is today), stores the new split on the order and answers the partner. It does not send the update to APEX in real time.',
+        list: ['The new split must also pass the maximum split check (2.6).'],
+        pre: { splitAdviceId: 'ADV-2', splitAdviceStatus: 'STORED', '...': '... STORED is a proposed name' }, preCap: 'Response to the partner', src: [['Story SP-8 section 2', ST + 'checks']] } }),
       S({ id: prefix + 'ueod', lane: L.G, kind: 'sys', title: 'Day-end file', sub: 'carries the updated split', d: { by: 'PGW, after the Ecomm cut-off (midnight, UAE time)', flag: AGREED,
         p: 'The day-end file carries the latest split for the order: the update. This is the only way an update reaches APEX.', pre: adviceBody('U', true), preCap: 'Record in the day-end file (APEX draft, P3)',
         src: [['Story SP-9', ST + 'sp-9-be-day-end-split-advice-file-waiting-on-emcrey-p3'], ['Product doc 6.4', PD + 'day-end-split-advice-file']] } }),
@@ -306,12 +306,12 @@ svg.links path.on { stroke: var(--ink); stroke-width: 2; }
         p: d ? 'The partner does not know the split yet. It creates the order with deferredSplit = true and will send the split later.' : O.m === 'DYNAMIC' ? 'The partner sends the split with the order: the split type and one leg per vendor.' : O.m === 'PROFILE' ? 'The partner sends the ID of one of its profiles. Each profile holds a predefined split.' : 'A Fixed MID sends no split fields. PGW applies the template configured on the MID.',
         pre: sessionReq(), preCap: 'POST /payment-intent/api/v2/direct/session', src: [['Story SP-6 section 1', ST + 'new-request-fields-create-session'], ['Product doc 7.2', PD + 'order-creation-request']], tryH: 'simulator.html#cfg=' + O.m.toLowerCase(), tryT: 'Try it in the simulator' } }),
       S({ id: 'a2', lane: L.G, kind: 'sys', title: 'Check and store the split', sub: `row ${row} · checks 3.1–3.9`, d: { by: 'PGW, before payment',
-        p: (O.m === 'FIXED' ? 'PGW copies the Fixed template legs to the order and checks the total against this order (3.6). ' : O.m === 'PROFILE' && !d ? 'PGW copies the profile’s legs to the order and checks them. ' : d ? 'PGW stores deferredSplit = true and no legs. ' : 'PGW checks the legs and stores them on the order. ') + 'Any failure rejects the session (HTTP 400) and no payment is taken.',
-        list: ['3.1 split fields match the MID and mode', '3.2 Pay only · 3.3 AED only', '3.4 vendor IDs known, once each · 3.5 max 10 legs', '3.6 total ≤ order amount or 100% · 3.7 values above 0, 2 decimals', '3.8 profile ID known · 3.9 not split detail and deferredSplit together'],
+        p: (O.m === 'FIXED' ? 'PGW copies the Fixed template legs to the order and checks that the total is within the maximum split of this order (3.6). ' : O.m === 'PROFILE' && !d ? 'PGW copies the profile’s legs to the order and checks them. ' : d ? 'PGW stores deferredSplit = true and no legs. ' : 'PGW checks the legs and stores them on the order. ') + 'Any failure rejects the session (HTTP 400) and no payment is taken.',
+        list: ['3.1 split fields match the MID and mode', '3.2 Pay only · 3.3 AED only', '3.4 vendor IDs known, once each · 3.5 max 10 legs', '3.6 total ≤ maximum split (95% by default), so the partner always keeps a share for the MDR · 3.7 values above 0, 2 decimals', '3.8 profile ID known · 3.9 not split detail and deferredSplit together'],
         pre: orderRec(), preCap: 'Stored on the order', src: [['Story SP-6 sections 2–4', ST + 'what-pgw-does-with-each-request'], ['checks', ST + 'checks-before-payment']], also: [['What can go wrong: Create Session', 'what-can-go-wrong.html#stage-cs']] } }),
       S({ id: 'a3', lane: L.C, kind: 'act', title: 'Pays', sub: 'card, wallet', d: { by: 'Customer', p: 'The customer pays as today. PGW authorises through the existing route (MPGS or CyberSource) and confirms the result to the partner. Split payout changes nothing for the customer.', src: [['Product doc 7.7', PD + 'transaction-flow']] } }),
       S({ id: 'a4', lane: L.G, kind: 'sys', title: 'Federate the sale', sub: 'splitPayout = Y', d: { by: 'PGW → APEX (createTransaction, real time and day-end transaction file)',
-        p: 'A successful Pay on a split order goes to APEX with the new split flag. PTLF carries the same value in field 49 (waits on P4).', pre: { '...': '... existing createTransaction fields, unchanged', splitPayout: 'Y' }, preCap: 'createTransaction', src: [['Story SP-6 section 6', ST + 'split-flag-to-apex'], ['Product doc 7.4', PD + 'split-flag-in-federation']], tryH: 'simulator.html#s4', tryT: 'See it in the simulator' } }),
+        p: 'A successful Pay on a split order goes to APEX with the new split flag. PTLF carries the same value; the APEX team sets its position (P4).', pre: { '...': '... existing createTransaction fields, unchanged', splitPayout: 'Y' }, preCap: 'createTransaction', src: [['Story SP-6 section 6', ST + 'split-flag-to-apex'], ['Product doc 7.4', PD + 'split-flag-in-federation']], tryH: 'simulator.html#s4', tryT: 'See it in the simulator' } }),
       S({ id: 'a5', lane: L.X, kind: 'held', title: 'Hold the transaction', sub: 'until a valid advice', d: { by: 'APEX', p: 'APEX holds a flagged transaction from payout until a valid advice is PROCESSED for it. Unflagged transactions of the same MID settle as normal. If no valid advice is processed within N days of the scheduled payout date, APEX releases it to the partner.', src: [['Product doc 6.3', PD + 'hold-of-flagged-transactions']] } })
     ];
     if (d) {

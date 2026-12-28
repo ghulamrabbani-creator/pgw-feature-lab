@@ -132,7 +132,7 @@ details.edit .body { padding: 4px 16px 16px; border-top: 1px solid var(--border)
 <p class="lead mf">Who gets paid, how much, and why, for one order. The picture starts on the product document's worked example. Band widths are to scale.</p>
 <div class="vp-meta">
 <span class="tag warn">Illustrative</span>
-<span class="tag grey">Reflects product doc v1.6 · 10-Nov-2026</span>
+<span class="tag grey">Reflects product doc v1.7 · 28-Dec-2026</span>
 <a class="back" href="docs/product.html#money-flow">Read the requirement →</a>
 <a class="back" href="docs/stories.html#checks-before-payment">Stories: SP-6 check 3.6 →</a>
 </div>
@@ -148,12 +148,13 @@ details.edit .body { padding: 4px 16px 16px; border-top: 1px solid var(--border)
 <details class="edit" id="the-numbers">
 <summary><span class="tag" id="srcBadge">Doc worked example (4.2)</span><span class="sum" id="sumChips"></span><span class="go">Change the numbers <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
 <div class="body nums">
-<div class="nums-head"><span class="nums-note"><b>MDR</b>: what Geidea deducts from the partner (MID). <b>Commission</b>: what the partner takes from each vendor's leg. Numbers are fictional; what matters is how each component works.</span><button type="button" class="btn-s" id="reset">Reset to the doc example</button></div>
+<div class="nums-head"><span class="nums-note"><b>MDR</b>: what Geidea deducts from the partner (MID). <b>Commission</b>: what the partner takes from each vendor's leg. <b>Minimum merchant share</b>: the part of the order the partner must keep, so that the MDR can be deducted (5% by default). Numbers are fictional; what matters is how each component works.</span><button type="button" class="btn-s" id="reset">Reset to the doc example</button></div>
 <div class="ngrid">
 <label class="nf"><span>Order amount (AED)</span><input id="nTxn" inputmode="decimal"></label>
 <label class="nf"><span>Geidea MDR (%)</span><input id="nMdr" inputmode="decimal"></label>
 <label class="nf"><span>VAT on MDR (%)</span><input id="nVat" inputmode="decimal"></label>
 <label class="nf"><span>Fee per payout (AED)</span><input id="nFee" inputmode="decimal"></label>
+<label class="nf"><span>Minimum merchant share (%)</span><input id="nMin" inputmode="decimal"></label>
 <div class="nf"><span>Split type</span><div class="seg sm" role="group" aria-label="Split type"><button type="button" data-stype="AMOUNT" aria-pressed="true">Amount</button><button type="button" data-stype="PERCENTAGE" aria-pressed="false">Percentage</button></div></div>
 </div>
 <div class="vtw"><table class="vt"><thead><tr><th>Vendor</th><th id="splitHd">Split (AED)</th><th>Partner commission (%)</th><th></th></tr></thead><tbody id="vRows"></tbody></table></div>
@@ -184,13 +185,20 @@ details.edit .body { padding: 4px 16px 16px; border-top: 1px solid var(--border)
 </div>
 </div>
 
+<h2 class="section-title" id="maximum-split">The partner always keeps a share</h2>
+<div class="panel">
+<p style="margin:0 0 12px;font-size:14px;color:var(--text-2)">Geidea's MDR comes out of the partner's share, so a split can never use the full order. PGW does not know the partner's MDR. It uses the <b>minimum merchant share</b> set on the MID (5% by default) and rejects a split above the maximum before the customer pays.</p>
+<div id="limit"></div>
+<p class="src" style="margin-top:12px">Maximum split = 100% − minimum merchant share. Business sets the value from the partner's highest MDR plus VAT, with a small buffer. Source: <a href="docs/product.html#validations">product doc 7.6</a>, <a href="docs/stories.html#checks-before-payment">SP-6 check 3.6</a>.</p>
+</div>
+
 <h2 class="section-title" id="amount-validation">APEX amount validation</h2>
 <div class="panel">
-<p style="margin:0 0 12px;font-size:14px;color:var(--text-2)">A scheduled APEX process, once pricing is available. Any failure rejects the whole advice with a reason code. "Split ≤ net" is not enough: it passes advices that leave the partner negative once fees are taken, and rejects valid ones where commission covers the gap.</p>
+<p style="margin:0 0 12px;font-size:14px;color:var(--text-2)">The second control, with the real MDR. APEX checks the amounts in the API call if it already has the transaction (the APEX platform vendor still has to confirm this), and makes the final check at pricing. Any failure rejects the whole advice with a reason code. Vendor commission does not count towards the net, because it reaches the partner only after the payout.</p>
 <div id="rules"></div>
-<p class="src" style="margin-top:12px">Source: product doc v1.6, <a href="docs/product.html#amount-validation">6.5 Amount validation</a>.</p>
+<p class="src" style="margin-top:12px">Source: product doc v1.7, <a href="docs/product.html#amount-validation">6.5 Amount validation</a>.</p>
 </div>
-<p class="src">Source: product doc v1.6, 4.1 How funds move and 4.2 Worked example. The doc example uses MDR 1%, remittance fee AED 1.00 per payout (illustrative), VAT on MDR left out.</p>
+<p class="src">Source: product doc v1.7, 4.1 How funds move and 4.2 Worked example. The doc example uses MDR 1%, remittance fee AED 1.00 per payout (illustrative), VAT on MDR left out.</p>
 
 <h2 id="the-sequence-in-apex" class="section-title">The sequence in APEX</h2>
 <div class="panel">
@@ -206,7 +214,7 @@ details.edit .body { padding: 4px 16px 16px; border-top: 1px solid var(--border)
 <li>Whether vendor payouts go through a separate staging account, or APEX posts them directly from the merchant payout account.</li>
 <li>Accounting of fund movements, and VAT on vendor commission and remittance fees.</li>
 </ul></div>
-<p class="src">Source: product doc v1.6, <a href="docs/product.html#how-funds-move">4.1 How funds move</a>.</p>
+<p class="src">Source: product doc v1.7, <a href="docs/product.html#how-funds-move">4.1 How funds move</a>.</p>
 </div>
 
 <h2 class="section-title" id="outcomes">What happens in each situation</h2>
@@ -215,7 +223,7 @@ details.edit .body { padding: 4px 16px 16px; border-top: 1px solid var(--border)
 <li><div class="s">Transaction not flagged for split</div><p>Settles to the partner through the normal process, after Geidea's MDR.</p></li>
 <li><div class="s">Flagged, valid advice processed</div><p>Vendors receive their net payouts; the partner receives the residual.</p></li></ul></div>
 <div class="og"><div class="stc"><span class="st held">Held at APEX</span><p>Nothing moves until the split is fixed or N days pass.</p></div><ul>
-<li><div class="s">Flagged, advice rejected</div><p>Nothing is paid to vendors; the transaction stays held. The rejection and reason show in the split payout report. The partner may send a corrected, complete advice through the Payout Advice API.</p></li>
+<li><div class="s">Flagged, advice rejected</div><p>Nothing is paid to vendors; the transaction stays held. The rejection and reason show in the split payout report. The partner may send a corrected, complete advice through the Payout Advice API, on the transaction date only.</p></li>
 <li><div class="s">Flagged, no advice received</div><p>The transaction stays held. Example: a deferred split never sent, or an advice lost in transit and not in the day-end file.</p></li>
 <li><div class="s">Advice in API but missing in the day-end file</div><p>Marked as mismatched; settlement held until resolved.</p></li></ul></div>
 <div class="og"><div class="stc"><span class="st rel">Released</span><p>Paid to the partner without a split.</p></div><ul>
@@ -224,14 +232,14 @@ details.edit .body { padding: 4px 16px 16px; border-top: 1px solid var(--border)
 <li><div class="s">Advice received before the transaction</div><p>Parked as <code>PENDING_MATCH</code> and linked when the transaction arrives; rejected with a reason if still unmatched at day end.</p></li>
 <li><div class="s">Transfer to a vendor fails</div><p>Existing exception process: retry up to the configured limit, then an exception record, shown in the split payout report. Geidea contacts the partner only, never the vendor.</p></li></ul></div>
 </div>
-<p class="src">Source: product doc v1.6, <a href="docs/product.html#outcomes">4.3 Outcomes</a>.</p>
+<p class="src">Source: product doc v1.7, <a href="docs/product.html#outcomes">4.3 Outcomes</a>.</p>
 <nav class="foot-nav" aria-label="Page navigation"><a href="overview.html">Back to the Split Payout overview</a><a href="onboarding.html">Next: Onboarding</a></nav>
 </main>
 <footer class="lab-footer">Illustrative view of the product document. The document is the requirement; where they differ, the document wins.</footer>
 
 <script>
 (function () {
-  const DOC = { txn: '1000.00', mdr: '1', vat: '0', fee: '1.00', type: 'AMOUNT',
+  const DOC = { txn: '1000.00', mdr: '1', vat: '0', fee: '1.00', minShare: '5', type: 'AMOUNT',
     vendors: [{ name: 'Vendor A', split: '500.00', pct: '2.00' }, { name: 'Vendor B', split: '300.00', pct: '1.50' }, { name: 'Vendor C', split: '100.00', pct: '0' }] };
   const MAXV = 10;
   let P = JSON.parse(JSON.stringify(DOC));
@@ -250,7 +258,7 @@ details.edit .body { padding: 4px 16px 16px; border-top: 1px solid var(--border)
   // ---------------- numbers panel ----------------
   function isDoc() { return JSON.stringify(P) === JSON.stringify(DOC); }
   function renderInputs() {
-    $('nTxn').value = P.txn; $('nMdr').value = P.mdr; $('nVat').value = P.vat; $('nFee').value = P.fee;
+    $('nTxn').value = P.txn; $('nMdr').value = P.mdr; $('nVat').value = P.vat; $('nFee').value = P.fee; $('nMin').value = P.minShare;
     document.querySelectorAll('[data-stype]').forEach(b => b.setAttribute('aria-pressed', b.dataset.stype === P.type));
     $('splitHd').textContent = P.type === 'PERCENTAGE' ? 'Split (% of gross)' : 'Split (AED)';
     $('vRows').innerHTML = P.vendors.map((v, i) => `<tr>
@@ -262,7 +270,7 @@ details.edit .body { padding: 4px 16px 16px; border-top: 1px solid var(--border)
     document.querySelectorAll('[data-v]').forEach(inp => inp.oninput = () => { P.vendors[+inp.dataset.v][inp.dataset.k] = inp.value; update(); });
     document.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { P.vendors.splice(+b.dataset.rm, 1); renderInputs(); update(); });
   }
-  [['nTxn', 'txn'], ['nMdr', 'mdr'], ['nVat', 'vat'], ['nFee', 'fee']].forEach(([id, k]) => $(id).oninput = e => { P[k] = e.target.value; update(); });
+  [['nTxn', 'txn'], ['nMdr', 'mdr'], ['nVat', 'vat'], ['nFee', 'fee'], ['nMin', 'minShare']].forEach(([id, k]) => $(id).oninput = e => { P[k] = e.target.value; update(); });
   document.querySelectorAll('[data-stype]').forEach(b => b.onclick = () => {
     if (P.type === b.dataset.stype) return;
     const txn = parseFloat(P.txn) || 0;
@@ -275,16 +283,30 @@ details.edit .body { padding: 4px 16px 16px; border-top: 1px solid var(--border)
   function read() {
     const bad = [];
     const num = (id, v, pos) => { const ok = NUM.test(String(v).trim()) && (!pos || parseFloat(v) > 0); if (!ok) bad.push(id); return ok ? parseFloat(v) : 0; };
-    const txn = num('nTxn', P.txn, true), mdrPct = num('nMdr', P.mdr), vatPct = num('nVat', P.vat), fee = num('nFee', P.fee);
+    const txn = num('nTxn', P.txn, true), mdrPct = num('nMdr', P.mdr), vatPct = num('nVat', P.vat), fee = num('nFee', P.fee), minShare = num('nMin', P.minShare, true);
+    if (minShare >= 100) bad.push('nMin');
     const vendors = P.vendors.map((v, i) => ({ name: v.name || 'Vendor ' + (i + 1), raw: num('v' + i + 's', v.split, true), pct: num('v' + i + 'c', v.pct) }));
     document.querySelectorAll('.nums input').forEach(i => i.classList.remove('bad'));
     bad.forEach(id => { const m = id.match(/^v(\d+)([sc])$/); const el = m ? document.querySelector(`[data-v="${m[1]}"][data-k="${m[2] === 's' ? 'split' : 'pct'}"]`) : $(id); if (el) el.classList.add('bad'); });
-    const pctTot = P.type === 'PERCENTAGE' ? vendors.reduce((s, v) => s + v.raw, 0) : 0;
-    let err = bad.length ? 'Enter positive numbers in the highlighted fields.' : '';
-    if (!err && P.type === 'PERCENTAGE' && pctTot > 100) err = 'Percentages add up to more than 100%. PGW rejects this order at Create Session (SP-6 check 3.6), so it never reaches APEX.';
-    if (!err && P.type === 'AMOUNT' && vendors.reduce((s, v) => s + v.raw, 0) > txn + 1e-9) err = 'Splits add up to more than the order amount. PGW rejects this order at Create Session (SP-6 check 3.6), so it never reaches APEX.';
+    let err = bad.length ? 'Enter valid numbers in the highlighted fields. The minimum merchant share is above 0 and below 100.' : '';
+    const maxPct = r2(100 - minShare), limit = Math.floor(txn * maxPct + 1e-6) / 100;
+    const tot = r2(vendors.reduce((s, v) => s + v.raw, 0));
+    const over = P.type === 'PERCENTAGE' ? tot > maxPct + 1e-9 : tot > limit + 1e-9;
+    if (!err && over) err = `Split total is more than the maximum split of ${maxPct}% of the order amount. PGW rejects this order at Create Session (SP-6 check 3.6), so the customer never pays and nothing reaches APEX.`;
+    limitView(bad.length ? null : { txn, minShare, maxPct, limit, tot, over });
     $('numsErr').textContent = err;
     return err ? null : { txn, mdrPct, vatPct, fee, vendors };
+  }
+  function limitView(x) {
+    if (!x) { $('limit').innerHTML = ''; return; }
+    const pct = P.type === 'PERCENTAGE', u = v => pct ? v + '%' : f(v);
+    const lim = pct ? x.maxPct : x.limit;
+    $('limit').innerHTML = `<div class="rule"><h4><span class="${x.over ? 'fail' : 'pass'}">${x.over ? 'FAIL' : 'pass'}</span> PGW check before payment (SP-6 3.6)</h4>
+      <div class="rcalc"><div><span>order amount</span><span>${f(x.txn)}</span></div>
+      <div><span>minimum merchant share ${x.minShare}%: the partner keeps at least</span><span>${f(r2(x.txn - x.limit))}</span></div>
+      <div><span>maximum split (${x.maxPct}%)</span><span>${pct ? x.maxPct + '%' : f(x.limit)}</span></div>
+      <div><span>this split</span><span>${u(x.tot)}</span></div>
+      <div class="t ${x.over ? 'bad' : 'ok'}"><span>${x.over ? 'above the maximum: order rejected, customer not charged' : 'still free under the maximum'}</span><span>${u(r2(Math.abs(lim - x.tot)))}</span></div></div></div>`;
   }
 
   // ---------------- maths (product doc 4.1, 4.2, 6.5) ----------------
@@ -296,13 +318,13 @@ details.edit .body { padding: 4px 16px 16px; border-top: 1px solid var(--border)
       const a = P.type === 'PERCENTAGE' ? r2(N.txn * v.raw / 100) : r2(v.raw);
       const comm = r2(a * v.pct / 100);
       const fee = m === 'opt2' ? N.fee : 0;
-      return { ...v, a, comm, fee, payout: r2(a - comm - fee) };
+      return { ...v, a, comm, fee, payout: r2(a - comm - fee), afterComm: r2(a - comm) };
     });
     const sa = r2(legs.reduce((s, l) => s + l.a, 0)), comm = r2(legs.reduce((s, l) => s + l.comm, 0)), paid = r2(legs.reduce((s, l) => s + l.payout, 0));
     const fees = r2((legs.length + 1) * N.fee);
     const feesPartner = m === 'opt1' ? fees : N.fee;
-    const rule1 = r2(net - sa + comm - feesPartner);
-    const rule2Bad = legs.filter(l => !(l.payout > 0));
+    const rule1 = r2(net - sa);
+    const rule2Bad = legs.filter(l => !(l.afterComm > 0));
     const valid = rule1 >= 0 && rule2Bad.length === 0;
     return { ...base, legs, sa, comm, paid, fees, feesPartner, rule1, rule2Bad, valid, residual: valid ? r2(net - paid - (m === 'opt1' ? fees : r2(legs.length * N.fee) + N.fee)) : null };
   }
@@ -371,7 +393,7 @@ details.edit .body { padding: 4px 16px 16px; border-top: 1px solid var(--border)
     const how = `${f(N.txn)} − ${f(c.mdr)}${c.vat ? ' − ' + f(c.vat) : ''}`;
     let rows, tot, why;
     if (m === 'none') { rows = [[lessMdr, f(c.net), how]]; tot = c.net; why = 'one payout, normal settlement'; }
-    else if (!c.valid) { rows = [[lessMdr, f(c.net), how]]; tot = null; why = 'advice rejected: the whole amount stays held at APEX until a valid UPDATE, or is released to the partner after N days'; }
+    else if (!c.valid) { rows = [[lessMdr, f(c.net), how]]; tot = null; why = 'advice rejected: the whole amount stays held at APEX until a valid UPDATE on the transaction date, or is released to the partner after N days'; }
     else {
       const n = c.legs.length;
       rows = [[lessMdr, f(c.net), how], ['Less: net payouts to vendors', '−' + f(c.paid), `payouts 1 to ${n}`]];
@@ -386,17 +408,15 @@ details.edit .body { padding: 4px 16px 16px; border-top: 1px solid var(--border)
   function rules(N, c, m) {
     if (m === 'none') { $('rules').innerHTML = '<p class="empty" style="font-size:14px;color:var(--muted);margin:0">No split advice, so APEX runs no amount validation. Pick a split scenario above.</p>'; return; }
     const r1 = c.rule1 >= 0;
-    const r1h = `<div class="rule"><h4><span class="${r1 ? 'pass' : 'fail'}">${r1 ? 'pass' : 'FAIL'}</span> Rule 1 – partner residual not negative</h4>
-      <p class="f">net − Σ advised amounts + Σ partner commissions − remittance fees borne by the partner ≥ 0</p>
+    const r1h = `<div class="rule"><h4><span class="${r1 ? 'pass' : 'fail'}">${r1 ? 'pass' : 'FAIL'}</span> Rule 1 – split within the partner’s net</h4>
+      <p class="f">net − Σ advised amounts ≥ 0</p>
       <div class="rcalc"><div><span>net (${f(N.txn)} − MDR ${f(c.mdr)} − VAT ${f(c.vat)})</span><span>${f(c.net)}</span></div>
       <div><span>− Σ advised amounts</span><span>−${f(c.sa)}</span></div>
-      <div><span>+ Σ partner commissions</span><span>+${f(c.comm)}</span></div>
-      <div><span>− remittance fees borne by the partner (${m === 'opt1' ? (c.legs.length + 1) + ' payouts' : 'its own payout'})</span><span>−${f(c.feesPartner)}</span></div>
       <div class="t ${r1 ? 'ok' : 'bad'}"><span>result</span><span>${f(c.rule1)}</span></div></div>
-      ${r1 && c.sa > c.net ? '<p style="font-size:13px;margin:8px 0 0">The splits are above the partner’s net, but commission covers the gap: valid. A plain "split ≤ net" check would wrongly reject this.</p>' : ''}</div>`;
+      <p style="font-size:13px;margin:8px 0 0">Vendor commission and remittance fees are not part of the check.${c.valid && c.residual < 0 ? ` Here the fees take the partner’s balance to ${f(c.residual)}: APEX recovers it from later payouts.` : ''}</p></div>`;
     const r2h = `<div class="rule"><h4><span class="${c.rule2Bad.length ? 'fail' : 'pass'}">${c.rule2Bad.length ? 'FAIL' : 'pass'}</span> Rule 2 – every leg above zero</h4>
-      <p class="f">advised amount − commission − remittance fee (only when the vendor bears it) &gt; 0, for every vendor</p>
-      <div class="rcalc">${c.legs.map(l => `<div><span>${esc(l.name)}: ${f(l.a)} − ${f(l.comm)}${m === 'opt2' ? ' − ' + f(l.fee) : ''}</span><span${l.payout > 0 ? '' : ' style="color:#BE123C"'}>${f(l.payout)}</span></div>`).join('')}</div></div>`;
+      <p class="f">advised amount − commission − VAT on commission &gt; 0, for every vendor (VAT on commission is left out here)</p>
+      <div class="rcalc">${c.legs.map(l => `<div><span>${esc(l.name)}: ${f(l.a)} − ${f(l.comm)}</span><span${l.afterComm > 0 ? '' : ' style="color:#BE123C"'}>${f(l.afterComm)}</span></div>`).join('')}</div></div>`;
     const r3 = `<div class="rule"><h4><span class="na">rule</span> Single payout</h4><p class="f" style="margin:0">A transaction is never paid out twice.</p></div>`;
     $('rules').innerHTML = r1h + r2h + r3;
   }
@@ -407,10 +427,10 @@ details.edit .body { padding: 4px 16px 16px; border-top: 1px solid var(--border)
     $('srcBadge').textContent = isDoc() ? 'Doc worked example (4.2)' : 'Your numbers · fictional';
     $('srcBadge').className = isDoc() ? 'tag' : 'tag warn';
     const N = read();
-    if (!N) { $('the-numbers').open = true; return; }
+    if (!N) { $('the-numbers').open = true; const v = $('verdict'); v.className = 'verdict bad'; v.innerHTML = `<b>Not calculated.</b> ${esc($('numsErr').textContent)} The picture below shows the last valid numbers.`; return; }
     const k = (a, b) => `<span class="k"><b>${a}</b>${b}</span>`;
     $('sumChips').innerHTML = k('Order', 'AED ' + f(N.txn)) + k('MDR', N.mdrPct + '%') + (N.vatPct ? k('VAT on MDR', N.vatPct + '%') : '') +
-      k('Fee per payout', f(N.fee)) + k('Vendors', N.vendors.length) + k('Split', P.type === 'PERCENTAGE' ? '% of gross' : 'amounts');
+      k('Fee per payout', f(N.fee)) + k('Max split', r2(100 - parseFloat(P.minShare)) + '%') + k('Vendors', N.vendors.length) + k('Split', P.type === 'PERCENTAGE' ? '% of gross' : 'amounts');
     last = N;
     const c = compute(N, mode);
     document.querySelectorAll('.seg [data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
@@ -418,7 +438,7 @@ details.edit .body { padding: 4px 16px 16px; border-top: 1px solid var(--border)
     const v = $('verdict');
     if (mode === 'none') { v.className = 'verdict'; v.innerHTML = ''; }
     else if (c.valid) { v.className = 'verdict ok'; v.innerHTML = '<b>APEX accepts the advice.</b> Rule 1 and Rule 2 pass: vendors are paid and the partner receives the residual (advice PROCESSED).'; }
-    else { v.className = 'verdict bad'; v.innerHTML = `<b>APEX rejects the whole advice (${c.rule1 < 0 ? 'Rule 1' : 'Rule 2'}).</b> Nothing is paid to vendors; the transaction stays held. The partner can send a corrected advice with UPDATE within N days; after that, APEX releases it to the partner after MDR.`; }
+    else { v.className = 'verdict bad'; v.innerHTML = `<b>APEX rejects the whole advice (${c.rule1 < 0 ? 'Rule 1' : 'Rule 2'}).</b> Nothing is paid to vendors; the transaction stays held. The partner can send a corrected advice with UPDATE on the transaction date only; otherwise APEX releases the money to the partner after N days, after MDR.`; }
     draw(N, c, mode); breakdown(N, c, mode); rules(N, c, mode);
     document.querySelectorAll('.leg').forEach(l => {
       l.onmouseenter = () => svg.querySelectorAll(`.band[data-key="${l.dataset.key}"]`).forEach(p => p.classList.add('hl'));

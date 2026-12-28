@@ -68,7 +68,7 @@ table.t td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical
 <p class="lead">Each partner MID uses one split mode. The mode decides who defines the split, and when: the partner with each order, or Geidea once in the PGW configuration.</p>
 <div class="vp-meta">
 <span class="tag warn">Illustrative</span>
-<span class="tag grey">Reflects product doc v1.6 and PGW stories v0.6</span>
+<span class="tag grey">Reflects product doc v1.7 and PGW stories v0.7</span>
 <a href="docs/product.html#split-modes">Read the requirement →</a>
 </div>
 <div class="terms"><b>Terms:</b> partner = the Geidea merchant (MID) with split payout on; vendor = a payee of the split, identified by an ID from APEX (the stories call it a Partner ID). Field names are from the PGW stories and can be renamed by PGW engineering.</div>
@@ -112,7 +112,7 @@ table.t td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical
 <a class="try" href="simulator.html#cfg=profile">Try it in the simulator →</a>
 </article>
 </div>
-<p class="src">Source: product doc v1.6, <a href="docs/product.html#use-cases">2 Use cases</a> and <a href="docs/product.html#split-modes">3.2 Split modes</a>; stories <a href="docs/stories.html#sp-3-febe-enable-split-partner-ids-and-dynamic-mode">SP-3</a>, <a href="docs/stories.html#sp-4-febe-fixed-mode">SP-4</a>, <a href="docs/stories.html#sp-5-febe-profile-mode">SP-5</a>, <a href="docs/stories.html#what-pgw-does-with-each-request">SP-6 section 2</a>, <a href="docs/stories.html#checks">SP-8 check 2.1</a>.</p>
+<p class="src">Source: product doc v1.7, <a href="docs/product.html#use-cases">2 Use cases</a> and <a href="docs/product.html#split-modes">3.2 Split modes</a>; stories <a href="docs/stories.html#sp-3-febe-enable-split-partner-ids-and-dynamic-mode">SP-3</a>, <a href="docs/stories.html#sp-4-febe-fixed-mode">SP-4</a>, <a href="docs/stories.html#sp-5-febe-profile-mode">SP-5</a>, <a href="docs/stories.html#what-pgw-does-with-each-request">SP-6 section 2</a>, <a href="docs/stories.html#checks">SP-8 check 2.1</a>.</p>
 
 <h2 id="one-order-three-modes" class="section-title">One order, three modes</h2>
 <div class="panel">
@@ -144,9 +144,10 @@ table.t td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical
 <li>Templates and profiles are configured by Geidea only. The partner has no access to split configuration.</li>
 <li>A split carries vendor IDs and values only. Bank details always come from Geidea's records, never from the partner's request.</li>
 <li>Maximum 10 legs per split (template, profile, or a split sent with an order or through the API). Configured as a system setting.</li>
-<li>Amount legs are checked against the order amount at Create Session, not at setup: the order amount is not known when a template or profile is saved.</li>
+<li><b>The partner always keeps a share.</b> The legs can add up to the maximum split, never to the full order. Maximum split = 100% − the minimum merchant share of the MID (5% by default, so 95%). Geidea's MDR is deducted from the partner's share.</li>
+<li>Percentage templates and profiles are checked against the maximum split at setup. Amount legs are checked at Create Session, not at setup: the order amount is not known when a template or profile is saved.</li>
 </ul>
-<p class="src">Source: product doc v1.6, <a href="docs/product.html#split-modes">3.2 Rules common to all modes</a>; stories SP-2 section 2, SP-4 section 2, SP-6 check 3.6.</p>
+<p class="src">Source: product doc v1.7, <a href="docs/product.html#split-modes">3.2 Rules common to all modes</a>; stories SP-2 section 2, SP-4 section 2, SP-6 check 3.6.</p>
 </div>
 
 <h2 id="changing-the-mode-or-the-set-up" class="section-title">Changing the mode or the set-up</h2>

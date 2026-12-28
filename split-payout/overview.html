@@ -169,7 +169,7 @@ details.eng a { text-decoration: underline; }
 <main class="ov">
 
 <div class="hero">
-<div class="meta"><span class="tag">Solutioning complete</span><span class="tag grey">Reflects product doc v1.6</span></div>
+<div class="meta"><span class="tag">Solutioning complete</span><span class="tag grey">Reflects product doc v1.7</span></div>
 <h1>Split Payout</h1>
 <p class="promise">The customer pays once. <em>Geidea pays every vendor directly</em>, and the partner gets the rest.</p>
 <p class="lead2">For marketplaces, delivery platforms, resellers and aggregators whose one sale belongs to several businesses. Geidea splits the money at settlement and pays each vendor into its own UAE bank account. Nothing changes for the customer.</p>
@@ -243,7 +243,7 @@ details.eng a { text-decoration: underline; }
 <tr><td>Less remittance fees (4 × 1.00)</td><td class="n">−4.00</td></tr>
 <tr class="tot"><td>Paid to the partner</td><td class="n">100.50</td></tr>
 </table>
-<p style="font-size:14px;color:var(--text-2);margin:10px 0 0">The partner's 100.50 is the 90.00 it didn't allocate, plus 14.50 commission, less 4.00 fees.</p>
+<p style="font-size:14px;color:var(--text-2);margin:10px 0 0">The partner's 100.50 is the 90.00 it didn't allocate, plus 14.50 commission, less 4.00 fees. The partner left 10% unallocated, above its 5% minimum share.</p>
 <div class="earn">Geidea earns <b>AED 14.00</b><br><span style="font-size:14px;color:var(--text-2)">MDR 10.00 + remittance fees 4.00</span></div>
 <p style="margin:14px 0 0;font-size:15px"><a href="money-flow.html">Change the numbers in Money flow</a></p>
 </div>
@@ -256,7 +256,7 @@ details.eng a { text-decoration: underline; }
 <div class="rail">
 <div class="step"><div class="dot">1</div><h3 id="set-up-once">Set up once</h3><p>Risk approves the partner. Operations screens each vendor and records its bank account. Each vendor gets a beneficiary ID.</p><span class="sys">Operations, Risk &amp; Compliance, APEX</span></div>
 <div class="step"><div class="dot">2</div><h3 id="customer-pays">Customer pays</h3><p>The partner says who gets what, by beneficiary ID and amount. It can do this with the order, or later through the Payout Advice API.</p><span class="sys">Partner, PGW</span></div>
-<div class="step"><div class="dot">3</div><h3 id="geidea-checks-and-marks-it">Geidea checks and marks it</h3><p>The gateway checks the split against the partner's set-up and marks the transaction as a split.</p><span class="sys">PGW</span></div>
+<div class="step"><div class="dot">3</div><h3 id="geidea-checks-and-marks-it">Geidea checks and marks it</h3><p>The gateway checks the split against the partner's set-up, makes sure the partner keeps its minimum share, and marks the transaction as a split.</p><span class="sys">PGW</span></div>
 <div class="step held"><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></div><h3 id="the-money-is-held">The money is held</h3><p>Settlement holds the marked transaction until a valid split arrives. If none arrives within N days, the money goes to the partner.</p><span class="sys">APEX</span></div>
 <div class="step paid"><div class="dot">5</div><h3 id="everyone-is-paid">Everyone is paid</h3><p>At settlement, Geidea deducts MDR, commission and fees, pays each vendor and settles the rest to the partner.</p><span class="sys">APEX</span></div>
 </div>
@@ -275,9 +275,10 @@ details.eng a { text-decoration: underline; }
 <div class="guards">
 <div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="geidea-controls-who-is-paid">Geidea controls who is paid</h3><p>Vendors are verified and defined by Geidea. A partner can only pay vendors defined against its own MID.</p></div></div>
 <div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="a-vendor-is-not-a-merchant">A vendor is not a merchant</h3><p>Vendors have no products, channels, users or portal access. They exist only to be paid.</p></div></div>
-<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="payouts-never-exceed-the-partner-s-net">Payouts never exceed the partner's net</h3><p>The partner's residual can never go negative, and no vendor's payout can be wiped out by commission or fees.</p></div></div>
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="the-partner-always-keeps-a-share">The partner always keeps a share</h3><p>A split can never use the full order. The partner keeps at least 5% by default, which leaves room to deduct Geidea's MDR. The gateway stops a higher split before the customer pays.</p></div></div>
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="payouts-never-exceed-the-partner-s-net">Payouts never exceed the partner's net</h3><p>Settlement checks every split again, against what is left after the real MDR. A split above that is rejected.</p></div></div>
 <div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="all-or-nothing">All or nothing</h3><p>A split is paid in full or rejected in full. A partial split is never paid.</p></div></div>
-<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="fail-safe">Fail safe</h3><p>A missing or failed split delays the partner's settlement. It never sends vendor money to the partner.</p></div></div>
+<div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="fail-safe">Fail safe</h3><p>A missing or failed split holds the partner's settlement. If there is still no valid split after N days, the money goes to the partner after MDR, and Operations and Finance see it in an exception report.</p></div></div>
 <div class="card guard"><div class="ic-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3 id="risk-approves-every-partner">Risk approves every partner</h3><p>Select large partners only, case by case. The service is never on by default, and unlicensed aggregators are excluded.</p></div></div>
 </div>
 <p style="margin:16px 0 0;font-size:15px">Source: <a href="docs/product.html#design-principles">Product document 3.3, Design principles</a>.</p>
@@ -320,6 +321,7 @@ details.eng a { text-decoration: underline; }
 <dt>Commission</dt><dd>What the partner takes from a vendor's share.</dd>
 <dt>Remittance fee</dt><dd>A fee per payout: each vendor transfer and the partner's own payout.</dd>
 <dt>Residual</dt><dd>What's left for the partner after vendor payouts and fees.</dd>
+<dt>Minimum merchant share</dt><dd>The part of each split order that the partner must keep. 5% by default, set per partner. The rest is the maximum split.</dd>
 <dt>Split advice</dt><dd>The partner's instruction: which vendors get how much from one transaction.</dd>
 <dt>N days</dt><dd>How long Geidea holds a marked transaction without a valid split before releasing it to the partner. It's set per partner.</dd>
 </dl>
@@ -328,7 +330,7 @@ details.eng a { text-decoration: underline; }
 
 <section id="go-deeper">
 <h2 id="go-deeper-2">Go deeper</h2>
-<p class="intro">Every page below is interactive and reflects product doc v1.6.</p>
+<p class="intro">Every page below is interactive and reflects product doc v1.7.</p>
 <div class="deeper">
 <a class="card" href="end-to-end.html"><div class="q">How does one order get paid out?</div><div class="p">End-to-end view</div><div class="d">Follow a single order through every team and system. Switch the scenario to see deferred splits and rejections.</div><div class="aud">Everyone</div></a>
 <a class="card" href="money-flow.html"><div class="q">Who gets how much?</div><div class="p">Money flow</div><div class="d">Change the amounts, commissions and fees, and see every payout recalculated.</div><div class="aud">Finance, Business</div></a>
@@ -343,8 +345,8 @@ details.eng a { text-decoration: underline; }
 <h2 id="for-engineering">For engineering</h2>
 <p class="intro">The documents, the simulator and the dev stories.</p>
 <div class="rows">
-<a class="row" href="docs/product.html"><div class="grow"><div class="t">Product document</div><div class="d">Vendor Payout Service, MVP</div></div><span class="tag grey">v1.6 · 10-Nov-2026</span></a>
-<a class="row" href="docs/stories.html"><div class="grow"><div class="t">PGW dev stories</div><div class="d">Vendor Payout Service, PGW stories</div></div><span class="tag grey">v0.6</span></a>
+<a class="row" href="docs/product.html"><div class="grow"><div class="t">Product document</div><div class="d">Vendor Payout Service, MVP</div></div><span class="tag grey">v1.7 · 28-Dec-2026</span></a>
+<a class="row" href="docs/stories.html"><div class="grow"><div class="t">PGW dev stories</div><div class="d">Vendor Payout Service, PGW stories</div></div><span class="tag grey">v0.7</span></a>
 <a class="row" href="simulator.html"><div class="grow"><div class="t">Config &amp; Payment Simulator</div><div class="d">One section per PGW work item, with 25 ready-made scenarios</div></div><span class="tag grey">interactive</span></a>
 </div>
 <details class="card eng" style="padding:0">
@@ -366,7 +368,7 @@ details.eng a { text-decoration: underline; }
 
 <nav class="foot-nav" aria-label="Page navigation"><a href="./">Back to the current Split Payout page</a><a href="end-to-end.html">Next: End-to-end view</a></nav>
 </main>
-<footer class="lab-footer">Illustrative figures from product doc v1.6 section 4.2. Items marked Draft need confirmation.</footer>
+<footer class="lab-footer">Illustrative figures from product doc v1.7 section 4.2. Items marked Draft need confirmation.</footer>
 <script>
 document.querySelectorAll('[data-copy]').forEach(function (b) {
   b.addEventListener('click', function () {

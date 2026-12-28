@@ -98,12 +98,12 @@ table.t td:first-child { color: var(--ink); font-weight: 500; }
 <p class="lead">How a partner gets split payout, from request to go-live. Most steps are operational (emails and documents between teams). Three steps change system set-up: Operations creates the vendors in APEX (APEX generates the beneficiary IDs), the APEX team enables the partner MID, and PGW configures it.</p>
 <div class="vp-meta">
 <span class="tag warn">Illustrative</span>
-<span class="tag grey">Reflects product doc v1.6, sections 5 and 7.1, and Operations SOP v1.1 (26-Nov-2026)</span>
+<span class="tag grey">Reflects product doc v1.7, sections 5 and 7.1, and Operations SOP v1.2 (28-Dec-2026)</span>
 <a href="docs/product.html#partner-and-vendor-enablement-operational">Read the requirement →</a>
 <a href="docs/stories.html#prerequisites-not-pgw-work">Stories: prerequisites P1, P2 →</a>
 <a href="end-to-end.html">After set-up: End-to-end view →</a>
 </div>
-<div class="terms"><b>Changed 26-Nov-2026 (agreed with the APEX team):</b> Operations creates the vendors in APEX and APEX generates each beneficiary ID. Operations sends the same list to the PGW integration team and the partner. Product doc v1.6 section 5.2 still says the APEX team creates the vendors.</div>
+<div class="terms"><b>Changed 28-Dec-2026:</b> Business provides the partner's minimum merchant share, and the PGW integration team sets it on the MID (5% if Business gives no value). It is the part of each order that the partner must keep, so that Geidea's MDR can be deducted.</div>
 <div class="terms"><b>Terms:</b> partner = the Geidea merchant (MID) that asks for split payout; vendor = a payee of the split. Operations creates each vendor in APEX, which generates its beneficiary ID; Operations sends the same list to PGW and the partner. PGW uses the ID to check the partner's requests.</div>
 
 <h2 id="who-does-what" class="section-title">Who does what</h2>
@@ -136,6 +136,7 @@ table.t td:first-child { color: var(--ink); font-weight: 500; }
 <tr><td data-l="Item">Vendor definition with IBAN and any commission</td><td data-l="Set by">Operations, in the APEX interface</td><td data-l="Kept in">APEX, linked to the partner MID</td><td data-l="Used for">Paying the vendor legs</td></tr>
 <tr><td data-l="Item">Split payout on the partner MID: remittance fee, fee-bearer option, N</td><td data-l="Set by">APEX team</td><td data-l="Kept in">APEX</td><td data-l="Used for">Fees and the N-day hold. See <a href="money-flow.html">Money flow</a></td></tr>
 <tr><td data-l="Item">Beneficiary IDs</td><td data-l="Set by">APEX generates; Operations sends the list; PGW integration team enters</td><td data-l="Kept in">APEX and PGW configuration</td><td data-l="Used for">PGW checks that each leg in a request uses a known ID</td></tr>
+<tr><td data-l="Item">Minimum merchant share (5% by default)</td><td data-l="Set by">Business provides the value; PGW integration team enters it</td><td data-l="Kept in">PGW configuration</td><td data-l="Used for">The maximum split. PGW rejects an order whose split leaves the partner less than this share. See <a href="money-flow.html#maximum-split">Money flow</a></td></tr>
 <tr><td data-l="Item">Split payout enabled, split mode, fixed template or profile catalog</td><td data-l="Set by">PGW integration team</td><td data-l="Kept in">PGW configuration (the partner has no access)</td><td data-l="Used for">Building the split for each order. See <a href="split-modes.html">Split modes</a> and the <a href="simulator.html#cfg=dynamic">configuration modal</a></td></tr>
 </table>
 <p class="src">Source: <a href="docs/product.html#setup-steps">product doc 5.2</a>, <a href="docs/product.html#configuration">7.1</a></p>
@@ -156,7 +157,7 @@ table.t td:first-child { color: var(--ink); font-weight: 500; }
 </section>
 
 <h2 id="still-to-add" class="section-title">Still to add</h2>
-<div class="pending">Detail from the Vendor Payout Service Operations SOP v1.1 (26-Nov-2026): the route and form of each handover, checklists, and how the change and deactivation paths run. Steps 5 to 9 follow SOP v1.1; the other steps follow the product doc.</div>
+<div class="pending">Detail from the Vendor Payout Service Operations SOP v1.2 (28-Dec-2026): the route and form of each handover, checklists, and how the change and deactivation paths run. Steps 5 to 9 follow SOP v1.2; the other steps follow the product doc.</div>
 </main>
 <footer class="lab-footer">Illustrative explanation of the product document. The document is the requirement; where they differ, the document wins.</footer>
 
@@ -172,8 +173,8 @@ table.t td:first-child { color: var(--ink); font-weight: 500; }
       list: ['Business registration', 'Relationship or contract with the partner', 'IBAN'],
       in: [], out: ['Vendor details + documents', 'Split configuration', 'Vendor commission'], to: 'Business', res: 'Request with Business' },
     { n: 2, lane: 1, kind: 'ops', title: 'Present to Risk',
-      text: 'Business presents the partner request and its business case to Risk.',
-      in: ['Partner request'], out: ['Business case'], to: 'Risk', res: 'Request with Risk' },
+      text: 'Business presents the partner request and its business case to Risk. Business also sets the partner’s minimum merchant share: its highest MDR plus VAT, with a small buffer.',
+      in: ['Partner request'], out: ['Business case', 'Minimum merchant share'], to: 'Risk, PGW integration', res: 'Request with Risk' },
     { n: 3, lane: 2, kind: 'ops', title: 'Approve the partner',
       text: 'Risk reviews and approves the partner and its business case. Nothing is onboarded before this approval.',
       in: ['Business case'], out: ['Partner approval'], to: 'Operations', res: 'Partner approved' },
@@ -184,23 +185,23 @@ table.t td:first-child { color: var(--ink); font-weight: 500; }
     { n: 5, lane: 4, kind: 'sys', title: 'Create vendors in APEX',
       text: 'In the APEX interface, Operations creates each vendor definition, linked to the partner MID, with the IBAN and any commission. APEX generates the beneficiary ID. Operations sends the same list of beneficiary IDs and vendor names to the PGW integration team and to the partner.',
       list: ['Vendor definitions: IBAN, commission', 'Beneficiary ID generated by APEX', 'One list to PGW and the partner'],
-      in: ['Verified vendors'], out: ['Beneficiary IDs + vendor names'], to: 'APEX team, PGW integration, Partner', res: 'Beneficiary IDs', src: 'SOP v1.1, step 9 and 11 (26-Nov)' },
+      in: ['Verified vendors'], out: ['Beneficiary IDs + vendor names'], to: 'APEX team, PGW integration, Partner', res: 'Beneficiary IDs', src: 'SOP v1.2, step 9 and 11' },
     { n: 6, lane: 5, kind: 'sys', title: 'Enable split on the partner MID',
       text: 'The APEX team enables split payout on the partner MID in APEX and sets its remittance fee, the fee-bearer option and N.',
       list: ['Remittance fee, fee-bearer option, N'],
-      in: ['Partner approval'], out: ['Partner MID enabled in APEX'], to: 'PGW integration', res: 'Partner MID enabled', src: 'SOP v1.1, step 10' },
+      in: ['Partner approval'], out: ['Partner MID enabled in APEX'], to: 'PGW integration', res: 'Partner MID enabled', src: 'SOP v1.2, step 10' },
     { n: 7, lane: 6, kind: 'sys', title: 'Configure the partner MID in PGW',
-      text: 'The PGW integration team enables split payout on the partner MID and sets the split mode, the template or profiles, and the beneficiary IDs exactly as received from Operations.',
-      list: ['Split payout enabled', 'Split mode: Dynamic, Fixed or Profile', 'Fixed template or profile catalog', 'Beneficiary IDs as received from Operations'],
-      in: ['Beneficiary IDs + vendor names', 'Split configuration'], out: ['PGW configuration'], to: '', res: 'Partner configured',
+      text: 'The PGW integration team enables split payout on the partner MID and sets the minimum merchant share, the split mode, the template or profiles, and the beneficiary IDs exactly as received from Operations.',
+      list: ['Split payout enabled', 'Minimum merchant share from Business (5% if no value is given)', 'Split mode: Dynamic, Fixed or Profile', 'Fixed template or profile catalog', 'Beneficiary IDs as received from Operations'],
+      in: ['Beneficiary IDs + vendor names', 'Split configuration', 'Minimum merchant share'], out: ['PGW configuration'], to: '', res: 'Partner configured',
       link: ['Try the configuration modal', 'simulator.html#cfg=dynamic'], doc: 'configuration' },
     { n: 8, lane: 6, kind: 'ops', title: 'Support the partner’s integration',
       text: 'The PGW integration team shares the API specs with the partner and supports its integration. The partner already has the beneficiary IDs from Operations.',
-      in: ['PGW configuration'], out: ['API specs'], to: 'Partner', res: 'Partner integrated', src: 'SOP v1.1, step 13',
+      in: ['PGW configuration'], out: ['API specs'], to: 'Partner', res: 'Partner integrated', src: 'SOP v1.2, step 13',
       link: ['See the Create Session request', 'simulator.html'] },
     { n: 9, lane: 0, kind: 'ops', title: 'Go live',
       text: 'The partner goes live and sends orders with split payout.',
-      in: ['API specs', 'Beneficiary IDs + vendor names'], out: [], to: '', res: 'Live', src: 'SOP v1.1, step 14',
+      in: ['API specs', 'Beneficiary IDs + vendor names'], out: [], to: '', res: 'Live', src: 'SOP v1.2, step 14',
       link: ['Follow one order’s money', 'money-flow.html'] }
   ];
   const SIDE = [

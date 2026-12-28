@@ -60,12 +60,12 @@
 <p class="lead">Every rejection and exception in a split payout, in the order an order meets them: from the PGW configuration to after the payout. Each case shows the message, what happens to the money and how it is fixed. "Try it" opens the simulator in that exact state.</p>
 <div class="vp-meta">
 <span class="tag warn">Illustrative</span>
-<span class="tag grey">Reflects PGW stories v0.6 and product doc v1.6</span>
+<span class="tag grey">Reflects PGW stories v0.7 and product doc v1.7</span>
 <a href="docs/product.html#validations">Read the requirement →</a>
 <a href="docs/stories.html#checks-before-payment">Stories: SP-6 checks →</a>
 <a href="docs/stories.html#checks">SP-8 checks →</a>
 </div>
-<div class="terms"><b>Terms:</b> partner = the merchant (MID) with split payout on; vendor = a payee of the split. Updates reach APEX only in the day-end file, as agreed with APEX on 23-Nov, and are accepted on the transaction date only (rule of 24-Nov). Stories v0.6 and doc v1.6 still describe a real-time update. The PGW stories call these merchant and partner, so the messages quoted from them say "partner ID" for a vendor's ID. Messages are verbatim from the stories; PGW engineering sets the error codes.</div>
+<div class="terms"><b>Terms:</b> partner = the merchant (MID) with split payout on; vendor = a payee of the split. Updates reach APEX only in the day-end file, as agreed with APEX on 23-Nov, and are accepted on the transaction date only (SP-8 check 2.7). The PGW stories call these merchant and partner, so the messages quoted from them say "partner ID" for a vendor's ID. Messages are verbatim from the stories; PGW engineering sets the error codes.</div>
 
 <div class="strip" id="strip" role="group" aria-label="Filter by stage"></div>
 <div class="tools">
@@ -87,7 +87,7 @@
     ['api', 'Payout Advice API', 'The partner sends or corrects a split after payment (SP-8). A failure rejects the call (HTTP 400). The transaction stays held.'],
     ['send', 'Sending to APEX', 'PGW forwards the advice in real time (SP-7). A failure here never changes the payment result.'],
     ['apex', 'APEX checks', 'APEX structural checks, in the call (product doc 6.4).'],
-    ['amt', 'Amount validation', 'APEX checks the amounts once pricing is known (product doc 6.5). Any failure rejects the whole advice.'],
+    ['amt', 'Amount validation', 'APEX checks the split against the real MDR: in the API call if it has the transaction, and finally at pricing (product doc 6.5). Any failure rejects the whole advice.'],
     ['file', 'Day-end file', 'APEX reconciles the day-end file against the real-time advices (product doc 6.4).'],
     ['after', 'Payout and after', 'Hold timer, transfers, refunds and chargebacks (product doc 4.3, 6.3, 8).']
   ];
@@ -106,13 +106,17 @@
     { id: 'cfg-save', s: 'cfg', code: 'SP-3 5.1–5.2', title: 'Split on with no mode or no Partner ID', out: 'rej', outT: 'Not saved',
       when: 'Save changes with split payout on.', msg: ['Select a split mode.', 'Add at least one Partner ID.'],
       money: 'None.', fix: 'Select a mode and add at least one Partner ID.', story: ['SP-3 section 5', 'save'], doc: ['7.1', 'configuration'], tryHref: 'simulator.html#cfg=off', tryT: 'Open with split off' },
+    { id: 'cfg-min-share', s: 'cfg', code: 'SP-3 5.3', title: 'Minimum merchant share is not valid', out: 'rej', outT: 'Not saved',
+      when: 'Save changes with split payout on and a minimum merchant share of 0, 100 or more, or with more than 2 decimals.', msg: ['Enter a value above 0 and below 100, up to 2 decimals.'],
+      money: 'None.', fix: 'Enter the value that Business provides. The default is 5%.', note: 'Why: Geidea deducts its MDR from the merchant’s share. With a share of 0, a split could use the full order and leave nothing for the MDR.',
+      story: ['SP-3 section 5', 'save'], doc: ['7.1', 'configuration'], tryHref: 'simulator.html#cfg=dynamic', tryT: 'Open the configuration' },
     { id: 'cfg-fixed', s: 'cfg', code: 'SP-4 2.1–2.6', title: 'Fixed template is not valid', out: 'rej', outT: 'Not saved',
-      when: 'Save changes in Fixed mode.', msg: ['Add at least one leg.', 'Select a Partner ID.', 'Each partner can appear once.', 'Enter a value above 0, up to 2 decimals.', 'Maximum 10 legs.', 'Percentages cannot add up to more than 100%.'],
-      money: 'None.', fix: 'Correct the template.', note: 'An AMOUNT template is not checked against a total at set-up: the order amount is not known yet. Create Session checks it (see 3.6 below).',
+      when: 'Save changes in Fixed mode.', msg: ['Add at least one leg.', 'Select a Partner ID.', 'Each partner can appear once.', 'Enter a value above 0, up to 2 decimals.', 'Maximum 10 legs.', 'Percentages cannot add up to more than {maximum split}%.'],
+      money: 'None.', fix: 'Correct the template.', note: 'An AMOUNT template is not checked against a total at set-up: the order amount is not known yet. Create Session checks it (see 3.6 below). The maximum split is 100% − the minimum merchant share of the MID (95% by default).',
       story: ['SP-4 section 2', 'checks-on-save-changes'], tryHref: 'simulator.html#cfg=fixed', tryT: 'Open a Fixed configuration' },
-    { id: 'cfg-profile', s: 'cfg', code: 'SP-5 2.1–2.2', title: 'Profile mode with no profile, or too many', out: 'rej', outT: 'Not saved',
-      when: 'Save changes in Profile mode.', msg: ['Add at least one profile.', 'Maximum 10 profiles.'],
-      money: 'None.', fix: 'Add a profile, or remove one.', story: ['SP-5 section 2', 'checks-on-save-changes-bottom-of-the-tab'], tryHref: 'simulator.html#cfg=profile', tryT: 'Open a Profile configuration' },
+    { id: 'cfg-profile', s: 'cfg', code: 'SP-5 1.8 · 2.1–2.3', title: 'Profile mode with no profile, too many, or one above the maximum split', out: 'rej', outT: 'Not saved',
+      when: 'Save changes in Profile mode.', msg: ['Add at least one profile.', 'Maximum 10 profiles.', 'Percentages cannot add up to more than {maximum split}%.', 'Profile {id} is above the maximum split of {maximum split}%.'],
+      money: 'None.', fix: 'Add a profile, remove one, or lower its percentages.', note: 'The last message appears when the minimum merchant share is raised and a stored profile no longer fits.', story: ['SP-5 section 2', 'checks-on-save-changes-bottom-of-the-tab'], tryHref: 'simulator.html#cfg=profile', tryT: 'Open a Profile configuration' },
 
     // ---------- create session ----------
     { id: 'cs-off', s: 'cs', code: 'SP-6 2.2 · 3.1', title: 'Split fields sent to a MID with split payout off', out: 'rej', outT: 'Session rejected',
@@ -145,21 +149,21 @@
       when: 'A partnerId occurs more than once.', msg: ['Duplicate partner ID: {id}.'], money: 'No payment is taken.', fix: 'Send one leg per vendor.', story: ['SP-6 section 3', 'checks-before-payment'], tryable: 1 },
     { id: 'cs-too-many', s: 'cs', code: 'SP-6 3.5', title: 'More legs than the maximum', out: 'rej', outT: 'Session rejected',
       when: 'More legs than the system maximum (default 10, SP-2).', msg: ['Maximum {n} legs.'], money: 'No payment is taken.', fix: 'Send 10 legs or fewer.', story: ['SP-6 section 3', 'checks-before-payment'], tryable: 1 },
-    { id: 'cs-over-total', s: 'cs', code: 'SP-6 3.6', title: 'Amount legs above the order amount', out: 'rej', outT: 'Session rejected',
-      when: 'AMOUNT: the legs add up to more than the order amount.', msg: ['Split total is more than the order amount.'],
-      money: 'No payment is taken.', fix: 'Reduce the legs.', note: 'Passing 3.6 does not guarantee APEX accepts the amounts: APEX Rule 1 also takes MDR, VAT, commission and fees into account (see Amount validation).', story: ['SP-6 section 3', 'checks-before-payment'], doc: ['7.6', 'validations'], tryable: 1, also: ['Money flow', 'money-flow.html#amount-validation'] },
-    { id: 'cs-pct-over', s: 'cs', code: 'SP-6 3.6', title: 'Percentage legs above 100%', out: 'rej', outT: 'Session rejected',
-      when: 'PERCENTAGE: the legs add up to more than 100.', msg: ['Split total is more than 100%.'], money: 'No payment is taken.', fix: 'Reduce the percentages.', story: ['SP-6 section 3', 'checks-before-payment'], tryable: 1 },
-    { id: 'cs-fixed-over', s: 'cs', code: 'SP-6 2.6 · 3.6', title: 'Fixed AMOUNT template above the order amount', out: 'rej', outT: 'Session rejected',
-      when: 'A Fixed MID with an AMOUNT template larger than this order.', msg: ['Split total is more than the order amount.'],
+    { id: 'cs-over-total', s: 'cs', code: 'SP-6 3.6', title: 'Amount legs above the maximum split', out: 'rej', outT: 'Session rejected',
+      when: 'AMOUNT: the legs add up to more than the maximum split of the order amount. The maximum split is 100% − the minimum merchant share of the MID (95% by default). Example: legs of 1,000 on a 1,000 order; the limit is 950.', msg: ['Split total is more than the maximum split of 95% of the order amount.'],
+      money: 'No payment is taken.', fix: 'Reduce the legs, so that the partner keeps at least its minimum share.', note: 'Why: Geidea deducts its MDR from the partner’s share, and PGW does not know the MDR. The minimum share makes sure there is enough left. APEX still checks the split against the real MDR (see Amount validation).', story: ['SP-6 section 3', 'checks-before-payment'], doc: ['7.6', 'validations'], tryable: 1, also: ['Money flow', 'money-flow.html#amount-validation'] },
+    { id: 'cs-pct-over', s: 'cs', code: 'SP-6 3.6', title: 'Percentage legs above the maximum split', out: 'rej', outT: 'Session rejected',
+      when: 'PERCENTAGE: the legs add up to more than the maximum split (95% by default).', msg: ['Split total is more than the maximum split of 95% of the order amount.'], money: 'No payment is taken.', fix: 'Reduce the percentages.', story: ['SP-6 section 3', 'checks-before-payment'], tryable: 1 },
+    { id: 'cs-fixed-over', s: 'cs', code: 'SP-6 2.6 · 3.6', title: 'Fixed AMOUNT template above the maximum split', out: 'rej', outT: 'Session rejected',
+      when: 'A Fixed MID with an AMOUNT template larger than the maximum split of this order. Example: a 960 template on a 1,000 order.', msg: ['Split total is more than the maximum split of 95% of the order amount.'],
       money: 'No payment is taken. The partner cannot fix this per order.', fix: 'Geidea changes the template, or the partner sends larger orders only.', story: ['SP-4 section 2', 'checks-on-save-changes'], tryable: 1 },
     { id: 'cs-bad-value', s: 'cs', code: 'SP-6 3.7', title: 'Leg value of 0, negative or more than 2 decimals', out: 'rej', outT: 'Session rejected',
       when: 'A value is not above 0 with up to 2 decimals.', msg: ['Invalid split value.'], money: 'No payment is taken.', fix: 'Correct the value.', story: ['SP-6 section 3', 'checks-before-payment'], tryable: 1 },
     { id: 'cs-unknown-profile', s: 'cs', code: 'SP-6 3.8', title: 'Profile ID not configured', out: 'rej', outT: 'Session rejected',
       when: 'splitPayoutProfileId is not a profile of the MID.', msg: ['Unknown split profile: {id}.'], money: 'No payment is taken.', fix: 'Use a configured profile ID.', story: ['SP-6 section 3', 'checks-before-payment'], tryable: 1 },
-    { id: 'cs-profile-none', s: 'cs', code: 'SP-6 section 2', title: 'Profile MID sends no profile ID and no deferredSplit', out: 'tbd', outT: 'Not defined',
+    { id: 'cs-profile-none', s: 'cs', code: 'SP-6 2.12', title: 'Profile MID sends no profile ID and no deferredSplit', out: 'ok', outT: 'Normal session',
       when: 'A Profile MID sends a plain session with no split fields.', msg: null,
-      money: 'Not defined. The simulator treats it as a normal session (no split, paid to the partner as today).', fix: '—', open: 'Open point: SP-6 section 2 has no row for this case.', story: ['SP-6 section 2', 'what-pgw-does-with-each-request'] },
+      money: 'No split. The transaction is not held and settles to the partner as today.', fix: 'If the partner wanted a split, it must send a profile ID or deferredSplit with the order. A split cannot be added later.', story: ['SP-6 section 2', 'what-pgw-does-with-each-request'], tryable: 1 },
 
     // ---------- payout advice api ----------
     { id: 'api-fixed', s: 'api', code: 'SP-8 2.1', title: 'Called for a Fixed MID, or with split off', out: 'rej', outT: 'Call rejected',
@@ -180,12 +184,12 @@
       when: 'splitAdviceId is not the latest advice ID of the order.', msg: ['Advice ID is not the latest.'],
       money: 'Nothing changes. The newer correction stands.', fix: 'Use the advice ID from the latest response.', note: 'Why: a late retry of an old request must not overwrite a newer correction.', story: ['SP-8 section 2', 'checks'], tryable: 1 },
     { id: 'api-over-total', s: 'api', code: 'SP-8 2.6', title: 'The split fails the Create Session checks', out: 'rej', outT: 'Call rejected',
-      when: 'Unknown or duplicate vendor ID, too many legs, total too high, bad value or unknown profile (SP-6 3.4 to 3.8).', msg: ['As in SP-6, for example: Split total is more than the order amount.'],
+      when: 'Unknown or duplicate vendor ID, too many legs, total above the maximum split, bad value or unknown profile (SP-6 3.4 to 3.8).', msg: ['As in SP-6, for example: Split total is more than the maximum split of 95% of the order amount.'],
       money: 'Nothing changes. The transaction stays held.', fix: 'Correct the split and send again.', story: ['SP-8 section 2', 'checks'], tryable: 1 },
-    { id: 'api-late-update', s: 'api', code: 'Rule 24-Nov', title: 'UPDATE after the transaction date', out: 'rej', outT: 'Call rejected',
-      when: 'An UPDATE sent after the transaction date, once PGW has generated that day’s day-end file.', msg: ['Message to be set in stories v0.6.'],
+    { id: 'api-late-update', s: 'api', code: 'SP-8 2.7', title: 'UPDATE after the transaction date', out: 'rej', outT: 'Call rejected',
+      when: 'An UPDATE sent after the transaction date, once PGW has generated that day’s day-end file.', msg: ['Update not accepted after the transaction date.'],
       money: 'Nothing changes. The advice keeps its last status; a held transaction stays held until a valid advice or the N-day release.', fix: 'Send updates on the transaction date, before midnight (UAE time).',
-      note: 'Rule set by Rabbani on 24-Nov: updates are accepted on the transaction date only. Updates reach APEX only in that day’s day-end file (agreed with APEX on 23-Nov).',
+      note: 'Why: updates reach APEX only in that day’s day-end file (agreed with APEX on 23-Nov).',
       story: ['SP-8 section 2', 'checks'], doc: ['7.3', 'payout-advice-api'], tryable: 1 },
     { id: 'api-after-change', s: 'api', code: 'Open point 6', title: 'UPDATE after the MID’s mode was changed', out: 'tbd', outT: 'Not defined',
       when: 'An order created in the old mode is updated after Geidea changed the mode.', msg: null, money: 'Not defined.', fix: '—', open: 'Open point 6 in the stories: how an UPDATE is checked for an order created in the old mode.', story: ['Open points', 'open-points'] },
@@ -207,17 +211,17 @@
       note: 'APEX no longer checks that split payout is enabled on the MID: PGW checks it, as it holds the split set-up (agreed with APEX on 23-Nov).', doc: ['6.4', 'real-time-split-advice-api'], also: ['Advice lifecycle', 'advice-lifecycle.html#statuses'] },
     { id: 'apex-unmatched', s: 'apex', code: 'APEX 6.4', title: 'Advice arrives before its transaction, never matched', out: 'hold', outT: 'PENDING_MATCH → REJECTED',
       when: 'The advice reaches APEX before the transaction. APEX parks it as PENDING_MATCH. If still unmatched at day end, APEX rejects it with a reason code.', msg: ['Reason code from APEX.'],
-      money: 'Held until a valid advice is processed, or released after N days.', fix: 'Usually none: the transaction arrives and APEX links the advice. If rejected, the partner sends an UPDATE.', doc: ['6.4', 'transaction-not-yet-on-apex'], also: ['Advice lifecycle', 'advice-lifecycle.html#sc=early'] },
+      money: 'Held until a valid advice is processed, or released after N days.', fix: 'Usually none: the transaction arrives and APEX links the advice. If rejected, the money is released to the partner after N days: an UPDATE is accepted on the transaction date only.', doc: ['6.4', 'transaction-not-yet-on-apex'], also: ['Advice lifecycle', 'advice-lifecycle.html#sc=early'] },
 
     // ---------- amount validation ----------
-    { id: 'amt-rule1', s: 'amt', code: 'APEX Rule 1', title: 'Partner residual would be negative', out: 'hold', outT: 'Advice REJECTED · held',
-      when: 'net − Σ advised amounts + Σ vendor commissions − transfer fees borne by the partner < 0 (net = amount − MDR − VAT on MDR).', msg: ['Reason code from APEX, shown in the split payout report.'],
+    { id: 'amt-rule1', s: 'amt', code: 'APEX Rule 1', title: 'Split is more than the partner’s net after MDR', out: 'hold', outT: 'Advice REJECTED · held',
+      when: 'net − Σ advised amounts < 0 (net = amount − MDR − VAT on MDR). Vendor commission and transfer fees are not part of the check.', msg: ['Reason code from APEX, shown in the split payout report.'],
       money: 'Nothing is paid to vendors. The transaction stays held.', fix: 'An UPDATE is accepted on the transaction date only. If this rejection comes after that date, it cannot be corrected and the transaction is released to the partner after N days.',
-      note: 'A split that passes PGW check 3.6 (total ≤ order amount) can still fail here, because MDR, VAT and fees come off first.',
-      open: 'Open points: whether PGW learns of this rejection (the real-time call already returned ACCEPTED); and when APEX runs amount validation, same day or later. If later, the rejection cannot be corrected.', doc: ['6.5', 'amount-validation'], also: ['Try it in Money flow', 'money-flow.html#amount-validation'] },
+      note: 'Rare: PGW check 3.6 already keeps a minimum share for the partner. It can still fail here if the partner’s MDR plus VAT is higher than its minimum merchant share. Then Geidea raises the share in PGW.',
+      open: 'Open points: the APEX platform vendor must confirm the amount check in the API call (the final check is at pricing); and how the partner learns on the same day of a rejection for a split sent with the order.', doc: ['6.5', 'amount-validation'], also: ['Try it in Money flow', 'money-flow.html#amount-validation'] },
     { id: 'amt-rule2', s: 'amt', code: 'APEX Rule 2', title: 'A vendor leg would be zero or negative', out: 'hold', outT: 'Advice REJECTED · held',
-      when: 'For any vendor: advised amount − commission − transfer fee (if the vendor bears it) ≤ 0. Example: a leg of 0.80, commission 0.02, fee 1.00 gives −0.22.', msg: ['Reason code from APEX.'],
-      money: 'The whole advice is rejected, not only that leg.', fix: 'Correctable only with an UPDATE on the transaction date; otherwise the transaction is released after N days.', doc: ['6.5', 'amount-validation'], also: ['Try it in Money flow', 'money-flow.html#amount-validation'] },
+      when: 'For any vendor: advised amount − commission − VAT on commission ≤ 0. Example: a leg of 4.00 with a fixed commission of 5.00.', msg: ['Reason code from APEX.'],
+      note: 'A transfer fee is not part of the check. If a vendor bears the fee and its leg is smaller, its balance goes below zero and APEX recovers it from later payouts.', money: 'The whole advice is rejected, not only that leg.', fix: 'Correctable only with an UPDATE on the transaction date; otherwise the transaction is released after N days.', doc: ['6.5', 'amount-validation'], also: ['Try it in Money flow', 'money-flow.html#amount-validation'] },
     { id: 'amt-twice', s: 'amt', code: 'APEX single payout', title: 'A transaction would be paid out twice', out: 'ok', outT: 'Blocked by APEX',
       when: 'Any path that would pay the same transaction again.', msg: null, money: 'Blocked: a transaction is never paid out twice.', fix: '—', doc: ['6.5', 'amount-validation'] },
 
